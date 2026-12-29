@@ -102,21 +102,32 @@
     return `${y}-${m}-${d}`;
   }
   let AUTH_SESSION_TOKEN = sessionStorage.getItem('londonCabAuthSession') || '';
-  const GOOGLE_CLIENT_ID = '<?= googleClientId ?>';
+  // Set these two public configuration values before publishing on GitHub Pages.
+  const GOOGLE_CLIENT_ID = 'PASTE_YOUR_WEB_OAUTH_CLIENT_ID.apps.googleusercontent.com';
+  const API_ENDPOINT = 'https://damp-frost-3fd6.hatem-sayed173173.workers.dev/';
+  async function apiRequest(payload){
+    if(!API_ENDPOINT || API_ENDPOINT.startsWith('PASTE_')) throw new Error('إعداد API Endpoint غير مكتمل.');
+    const response = await fetch(API_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),credentials:'omit',cache:'no-store'});
+    if(!response.ok) throw new Error('تعذر الاتصال بخادم النظام ('+response.status+').');
+    const result = await response.json();
+    if(!result || result.success !== true) throw new Error(result && result.error ? result.error : 'استجابة غير صالحة من خادم النظام.');
+    return result.data;
+  }
   function call(fn,...args){
     if(!AUTH_SESSION_TOKEN)return Promise.reject(new Error('انتهت جلسة الدخول. سجّل الدخول مرة أخرى.'));
-    return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e.message||e))).apiCall(fn,args,AUTH_SESSION_TOKEN));
+    return apiRequest({action:'api',method:fn,args,sessionToken:AUTH_SESSION_TOKEN});
   }
   function setAuthError(message){const el=$('authError');if(el)el.textContent=message||'';}
   function handleGoogleCredential(response){
     setAuthError('Verifying Google account…');
-    google.script.run.withSuccessHandler(result=>{
+    apiRequest({action:'login',idToken:response.credential}).then(result=>{
       AUTH_SESSION_TOKEN=result.sessionToken;sessionStorage.setItem('londonCabAuthSession',AUTH_SESSION_TOKEN);
       startAuthenticatedApp();
-    }).withFailureHandler(error=>setAuthError(error.message||String(error))).loginWithGoogle(response.credential);
+    }).catch(error=>setAuthError(error.message||String(error)));
   }
   function initializeGoogleSignIn(){
-    if(!GOOGLE_CLIENT_ID){setAuthError('Google OAuth Client ID غير مضبوط. أضفه إلى Script Properties باسم GOOGLE_OAUTH_CLIENT_ID.');return;}
+    if(!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID.startsWith('PASTE_')){setAuthError('أضف Google OAuth Client ID في إعدادات index.html.');return;}
+    if(!API_ENDPOINT || API_ENDPOINT.startsWith('PASTE_')){setAuthError('أضف API Endpoint في إعدادات index.html.');return;}
     if(!window.google?.accounts?.id){setTimeout(initializeGoogleSignIn,250);return;}
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential,auto_select:false,cancel_on_tap_outside:true});
     google.accounts.id.renderButton($('googleSignInButton'),{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width:280});
