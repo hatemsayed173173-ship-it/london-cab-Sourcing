@@ -98,6 +98,16 @@
     const start=Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3]));
     return endOfDay?start+86400000-1:start;
   }
+  function normalizeEgyptPhone(value){
+    const digits=String(value||'').replace(/[٠-٩۰-۹]/g,ch=>{
+      const a='٠١٢٣٤٥٦٧٨٩'.indexOf(ch);return a>=0?String(a):String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch));
+    }).replace(/\D/g,'');
+    return /^01[0125]\d{8}$/.test(digits)?digits.slice(1):digits;
+  }
+  function formatSheetDateFromISO(value){
+    const m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m?`${m[2]}/${m[3]}/${m[1]}`:String(value||'');
+  }
   function localDateInputValue(date){
     const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
     return `${y}-${m}-${d}`;
@@ -464,7 +474,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     try{
       await call('updateInterview',row,payload);
       const x=DATA.interviews.find(v=>v.rowNumber===row);
-      if(x){Object.assign(x,{name:payload.name,phone:payload.phone,normalizedPhone:String(payload.phone||'').replace(/\D/g,''),date:payload.date,
+      if(x){Object.assign(x,{name:payload.name,phone:payload.phone,normalizedPhone:normalizeEgyptPhone(payload.phone),date:formatSheetDateFromISO(payload.date),dateTimestamp:Date.parse(payload.date+'T00:00:00'),phone:normalizeEgyptPhone(payload.phone),
         age:payload.age,address:payload.address,secondPhone:payload.secondPhone,source:payload.source,degree:payload.degree,education:payload.education,
         license:payload.license,acceptedAs:payload.technicalResult==='لائق'?payload.acceptedAs:'',technicalComment:payload.rejectionReason,
         rejectionReason:payload.rejectionReason,comment:payload.comment,englishScore:payload.englishScore,appearanceScore:payload.appearanceScore,
@@ -698,6 +708,10 @@ function normalizeMonth(v) {
     if(addToPipeline && !APP_USER?.isAdmin && !APP_USER?.permissions?.includes('pipeline')){$('formMessage').innerHTML='<div class="error">ليس لديك صلاحية الإضافة إلى Pipeline.</div>';b.disabled=false;return;}
     if(p.technicalResult==='غير لائق'&&!p.rejectionReason.trim()){$('formMessage').innerHTML='<div class="error">تعليق المقابلة مطلوب عند رفض المرشح.</div>';b.disabled=false;return;}
     try{
+      // Keep the same canonical phone representation used by the backend and
+      // duplicate matching: Egyptian mobile digits without the optional zero.
+      p.phone=normalizeEgyptPhone(p.phone);
+      p.secondPhone=p.secondPhone?normalizeEgyptPhone(p.secondPhone):'';
       p.addToPipeline=addToPipeline;
       const r=await call('addInterview',p);
       savedInterviewRow=r.rowNumber;
@@ -707,8 +721,8 @@ function normalizeMonth(v) {
       duplicateCandidate=null;
       // Patch the newly committed interview into the current browser dataset.
       const dateStamp=Date.parse(p.date+'T00:00:00');
-      const localInterview={id:r.rowNumber,rowNumber:r.rowNumber,name:p.name,phone:p.phone,normalizedPhone:digits(p.phone),
-        date:p.date,dateTimestamp:Number.isFinite(dateStamp)?dateStamp:0,dateValid:Number.isFinite(dateStamp),month:'',yearMonth:'',
+      const localInterview={id:r.rowNumber,rowNumber:r.rowNumber,name:p.name,phone:normalizeEgyptPhone(p.phone),normalizedPhone:normalizeEgyptPhone(p.phone),
+        date:formatSheetDateFromISO(p.date),dateTimestamp:Number.isFinite(dateStamp)?dateStamp:0,dateValid:Number.isFinite(dateStamp),month:'',yearMonth:'',
         age:p.age,address:p.address,education:p.education,secondPhone:p.secondPhone||'',candidateFlag:p.candidateFlag||'',flagNote:p.flagNote||'',
         feedback:p.technicalResult==='غير لائق'?'Not Qualified':(addToPipeline?'Qualified':'Waiting for Drive Test'),
         originalFeedback:p.technicalResult,rejectionReason:p.rejectionReason||'',acceptedAs:p.acceptedAs||'',
