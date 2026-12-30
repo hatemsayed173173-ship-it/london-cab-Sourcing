@@ -35,7 +35,35 @@
     .spark{display:block;width:100%;height:24px;margin-top:7px}.funnel{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px 8px 20px;max-width:900px;margin:0 auto}.funnel-row{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:82px;padding:8px 18px;color:#fff;text-align:center;font-weight:700;margin:0 auto}.funnel-row .funnel-stage{font-size:13px;line-height:1.2}.funnel-row strong{font-size:23px;line-height:1.12}.funnel-row small{font-size:10px;font-weight:500;line-height:1.2;opacity:.95}.funnel-row.stage-1{clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:#168bd2}.funnel-row.stage-2{clip-path:polygon(12% 0,88% 0,77% 100%,23% 100%);background:linear-gradient(90deg,#168bd2 0%,#278fc0 100%)}.funnel-row.stage-3{clip-path:polygon(23% 0,77% 0,66% 100%,34% 100%);background:linear-gradient(90deg,#278fc0 0%,#269b7a 100%)}.funnel-row.stage-4{clip-path:polygon(34% 0,66% 0,66% 100%,34% 100%);background:#16a34a}
     .modal-backdrop{position:fixed;inset:0;background:#10182099;display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}.modal{background:var(--white);color:var(--ink);width:min(620px,100%);border-radius:18px;padding:24px;box-shadow:0 20px 60px #0004}.modal h3{margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
     .table-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-    .hide-score-columns th:nth-child(n+13):nth-child(-n+21),.hide-score-columns td:nth-child(n+13):nth-child(-n+21){display:none}
+    .hide-score-columns th:nth-child(n+14):nth-child(-n+22),.hide-score-columns td:nth-child(n+14):nth-child(-n+22){display:none}
+    /* System-wide minimalist UI layer */
+    :root{--gold:#e87924;--bg:#f8f9fb;--line:#e7e9ed}
+    body{font-family:Inter,Arial,sans-serif;transition:none}
+    button,.panel,.metric{transition:background .14s ease,border-color .14s ease,color .14s ease,opacity .14s ease}
+    .metric:hover{transform:none}
+    .sidebar{box-shadow:none;border-right:1px solid #ffffff12}
+    .nav{gap:3px}.nav button{border-radius:8px;padding:10px 12px}
+    .main{padding:25px 30px}
+    .btn{border-radius:8px;padding:9px 13px;font-weight:600;box-shadow:none}
+    .btn.gold{background:#e87924;color:#fff}.btn.light{background:#f0f2f5;color:#29313b}
+    .metric,.panel{border-radius:12px;box-shadow:none}
+    .metric{padding:15px 16px}.panel{padding:17px}
+    .field input,.field select,.field textarea,.filter-dropdown summary{border-radius:8px;box-shadow:none}
+    th{background:#f5f6f8}.table-wrap{border-radius:9px}
+    .modal-backdrop{background:rgba(18,23,30,.48);backdrop-filter:blur(1.5px)}
+    .modal{border-radius:13px;box-shadow:0 16px 48px rgba(0,0,0,.18)}
+    .bulk-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;margin:10px 0;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+    .bulk-bar .bulk-count{font-weight:700;color:var(--ink);margin-right:auto}
+    .row-select{width:16px;height:16px;accent-color:var(--gold);cursor:pointer}
+    .search-shell{display:flex;align-items:center;gap:7px;min-width:42px}
+    .search-toggle{height:42px;width:42px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font-size:17px}
+    .search-shell input{width:0;min-width:0;opacity:0;padding-left:0;padding-right:0;border:0;transition:width .16s ease,opacity .16s ease,padding .16s ease}
+    .search-shell.expanded input{width:min(260px,48vw);opacity:1;padding:10px;border:1px solid #dce3eb}
+    .save-progress{display:inline-flex;align-items:center;gap:8px}.save-progress:before{content:'';width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:saveSpin .7s linear infinite}
+    @keyframes saveSpin{to{transform:rotate(360deg)}}
+    .modal-backdrop:has(.modal){isolation:isolate}
+    .dark-mode .bulk-bar{background:var(--white);border-color:var(--line)}
+    .dark-mode th{background:#252a31}
     .dark-mode h1,.dark-mode .panel h3,.dark-mode .metric .value{color:#f3f4f6}.dark-mode .sidebar{background:#101216}.dark-mode .chip,.dark-mode .pagination button{background:#1b2735;color:#e7edf5;border-color:#35475b}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
     .flag-blacklisted{background:#b00020;color:#fff;padding:4px 8px;border-radius:8px;font-weight:800}.flag-exceptional{background:#15803d;color:#fff;padding:4px 8px;border-radius:8px;font-weight:800}.flag-special-request{background:#168bd2;color:#fff;padding:4px 8px;border-radius:8px;font-weight:800}.flag-control{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}.flag-control select{max-width:118px;border:1px solid var(--line);border-radius:7px;padding:5px;background:var(--white);color:var(--ink);font-size:11px}.flag-icon{font-size:13px;line-height:1}.repeat-row{background:#fff8ed!important;box-shadow:inset 4px 0 #f28c28}.repeat-row:hover{background:#fff1dc!important}.status.Waiting-for-Drive-Test{background:#e9f1ff;color:#285a9b}.btn.small{padding:6px 9px;font-size:10px;background:#f28c28;color:#202a35}.dark-mode{--bg:#111923;--ink:#e7edf5;--muted:#a1adbc;--line:#2b3949;--white:#1b2735;--navy:#0d1723;--navy2:#25384c}.dark-mode th{background:#223143;color:#d2dbe6}.dark-mode .filter-dropdown summary{background:#172332;color:#e7edf5;border-color:#35475b}.dark-mode .field input,.dark-mode .field select,.dark-mode .field textarea{background:#172332;color:#e7edf5;border-color:#35475b}.dark-mode .repeat-row{background:#30291e!important}.dark-mode .notice{background:#382f20;color:#f4d99e;border-color:#66502a}
@@ -47,38 +75,6 @@
     button:focus-visible,.link:focus-visible{outline:3px solid #f5822080;outline-offset:2px}.btn{transition:transform .15s,filter .15s}.btn:hover:not(:disabled){filter:brightness(.97);transform:translateY(-1px)}
     .dark-mode .user-identity{background:#1b2735;color:#c8d3df;border-color:#35475b}.dark-mode tbody tr:hover{background:#223143}.dark-mode .link{color:#9bc8f5}.dark-mode .error{background:#45272b;color:#ffd6d6}
     @media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.wide,.field.full{grid-column:auto}.main{padding:13px}.panel{padding:14px;border-radius:14px}.top-actions .btn{padding:9px 11px;font-size:12px}.toolbar .field{min-width:100%}.modal-backdrop{padding:8px}.modal{padding:16px;max-height:94vh}}
-  
-    /* Unified minimalist layer: preserves existing theme variables and responsive layout. */
-    .metric,.panel{border-radius:12px;box-shadow:none}
-    .metric:hover{transform:none}
-    .btn{border-radius:8px;padding:9px 13px;transition:background .16s,border-color .16s,opacity .16s}
-    .field input,.field select,.field textarea,.filter-dropdown summary{border-radius:8px}
-    .modal{border-radius:12px;box-shadow:0 16px 44px #0003}
-    .modal-backdrop{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-    .bulk-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:10px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
-    .bulk-toolbar .bulk-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
-    .bulk-toolbar .bulk-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .bulk-toolbar select{min-width:175px;max-width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
-    .bulk-check{width:16px;height:16px;accent-color:var(--gold);cursor:pointer}
-    .bulk-check:disabled{cursor:not-allowed;opacity:.35}
-    .search-expand{display:flex;align-items:center;gap:7px;min-width:42px;max-width:100%;position:relative}
-    .search-expand .search-toggle,.search-expand .search-clear{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:8px;height:40px;min-width:40px;padding:0 10px}
-    .search-expand .search-input{width:0;min-width:0;max-width:0;opacity:0;padding:9px 0;border:0;transition:width .18s ease,max-width .18s ease,opacity .15s ease,padding .18s ease}
-    .search-expand.is-open .search-input{width:100%;min-width:140px;max-width:360px;opacity:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px}
-    .search-expand .search-clear{display:none}
-    .search-expand.is-open.has-value .search-clear{display:block}
-    .btn.is-loading{position:relative;pointer-events:none;padding-right:34px}
-    .btn.is-loading:after{content:"";position:absolute;right:12px;top:50%;width:13px;height:13px;margin-top:-7px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:lcSpin .7s linear infinite}
-    .btn.is-success{background:#167a4b!important;color:#fff!important}
-    .btn.is-error{background:#b42318!important;color:#fff!important}
-    @keyframes lcSpin{to{transform:rotate(360deg)}}
-    .modal-open .app{filter:none}
-    .dark-mode .bulk-toolbar{background:#20262e;border-color:#3a4654}
-    .dark-mode .bulk-toolbar select,.dark-mode .search-expand .search-toggle,.dark-mode .search-expand .search-clear,.dark-mode .search-expand .search-input{background:#20262e;color:#edf2f7;border-color:#3a4654}
-    .dark-mode .search-expand.is-open .search-input{border:1px solid #3a4654}
-    .dark-mode .field input,.dark-mode .field select,.dark-mode .field textarea{background:#20262e;color:#edf2f7;border-color:#3a4654}
-    @media(max-width:720px){.bulk-toolbar{align-items:stretch}.bulk-toolbar .bulk-actions{width:100%}.bulk-toolbar .bulk-actions select{flex:1;min-width:0}.search-expand.is-open .search-input{max-width:none}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
   </style>
 </head>
 <body>
@@ -118,8 +114,6 @@
 <script>
   let versionCheckInFlight=false;
   let APP_USER=null, DATA=null, PAGE='dashboard', chartsReady=false, pendingVersion='', dismissedVersion='', filteredInterviews=[], tablePage=1, pageSize=25, searchTimer=null, formDirty=false;
-  const bulkSelections={interviews:new Set(),pipeline:new Set(),notInterested:new Set(),hired:new Set()};
-  let bulkActionBusy=false, lastModalTrigger=null;
   google.charts.load('current',{packages:['corechart','bar']});
   google.charts.setOnLoadCallback(()=>{chartsReady=true;if(DATA)renderPage();});
   const $=id=>document.getElementById(id);
@@ -161,47 +155,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
   function call(fn,...args){
     if(!AUTH_SESSION_TOKEN)return Promise.reject(new Error('انتهت جلسة الدخول. سجّل الدخول مرة أخرى.'));
     return apiRequest({action:'api',method:fn,args,sessionToken:AUTH_SESSION_TOKEN});
-  }
-  function buttonProgress(button,state,normalLabel,loadingLabel){
-    if(!button)return;
-    button.classList.remove('is-loading','is-success','is-error');
-    button.removeAttribute('aria-busy');
-    if(state==='loading'){
-      button.disabled=true;button.classList.add('is-loading');button.setAttribute('aria-busy','true');
-      button.textContent=loadingLabel||normalLabel||button.textContent;
-    }else if(state==='success'){
-      button.disabled=true;button.classList.add('is-success');button.textContent=(normalLabel||button.textContent)+' ✓';
-    }else if(state==='error'){
-      button.disabled=false;button.classList.add('is-error');button.textContent='Retry';
-    }else{
-      button.disabled=false;if(normalLabel)button.textContent=normalLabel;
-    }
-  }
-  function searchControl(id,label,placeholder,handler){
-    return `<div class="field search-field"><label>${esc(label)}</label><div class="search-expand" id="searchWrap_${id}"><button class="search-toggle" type="button" aria-label="Expand search" aria-expanded="false" onclick="toggleSearchExpand('${id}')">⌕</button><input class="search-input" id="${id}" placeholder="${esc(placeholder)}" oninput="searchValueChanged('${id}',()=>${handler})"><button class="search-clear" type="button" aria-label="Clear search" onclick="clearExpandedSearch('${id}')">×</button></div></div>`;
-  }
-  function toggleSearchExpand(id){
-    const wrap=$('searchWrap_'+id),input=$(id);if(!wrap||!input)return;
-    const open=!wrap.classList.contains('is-open');if(!open&&input.value){notify('Clear the search query before collapsing this field.');return;}wrap.classList.toggle('is-open',open);
-    wrap.querySelector('.search-toggle')?.setAttribute('aria-expanded',String(open));
-    if(open){input.focus();}else if(!input.value){input.blur();}
-  }
-  function searchValueChanged(id,callback){
-    const wrap=$('searchWrap_'+id),input=$(id);if(wrap)wrap.classList.toggle('has-value',!!input?.value);
-    if(typeof callback==='function')callback();
-  }
-  function clearExpandedSearch(id){const input=$(id),wrap=$('searchWrap_'+id);if(!input)return;input.value='';wrap?.classList.remove('has-value');input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));}
-  document.addEventListener('click',event=>{
-    document.querySelectorAll('.search-expand.is-open').forEach(wrap=>{
-      if(wrap.contains(event.target))return;
-      const input=wrap.querySelector('input');
-      if(input&&!input.value){wrap.classList.remove('is-open');wrap.querySelector('.search-toggle')?.setAttribute('aria-expanded','false');}
-    });
-  });
-  function setModalFocus(){
-    lastModalTrigger=document.activeElement;
-    document.body.classList.add('modal-open');
-    requestAnimationFrame(()=>{const root=$('modalRoot');const target=root?.querySelector('input:not([type=hidden]),select,textarea,button');target?.focus();});
   }
   function setAuthError(message){const el=$('authError');if(el)el.textContent=message||'';}
   function handleGoogleCredential(response){
@@ -261,7 +214,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
         const el=$(id);if(!el)return;
         if(el.multiple)Array.from(el.options).forEach(o=>o.selected=v.includes(o.value));
         else el.value=v;
-        if(id==='q'||id==='profileSearch'||id==='lifeSearch'){const wrap=$('searchWrap_'+id);if(wrap){wrap.classList.toggle('is-open',!!v);wrap.classList.toggle('has-value',!!v);wrap.querySelector('.search-toggle')?.setAttribute('aria-expanded',String(!!v));}}
       });
       if(PAGE==='dashboard')applyDashboardFilters();
       if(PAGE==='candidates')filterCandidates();
@@ -410,7 +362,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     const count=k=>arr.filter(x=>x.feedback===k).length;
     const technicalPassed=arr.filter(x=>x.originalFeedback==='لائق').length;
     const drivePassed=arr.filter(x=>x.driveTest==='لائق').length;
-    const pendingDrive=arr.filter(x=>x.isAwaitingDriveTest===true).length;
+    const pendingDrive=arr.filter(x=>x.feedback==='Waiting for Drive Test').length;
     const pct=(n,d)=>d?Math.round(n/d*100):0;
     const dateKeys=new Set(arr.filter(x=>x.dateTimestamp).map(x=>toISODate(x.dateTimestamp)));
     const averageDaily=dateKeys.size?Math.round(arr.length/dateKeys.size*10)/10:0;
@@ -452,7 +404,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     $('pipelineMetrics').innerHTML=`${metric('Pipeline records',dashboardLifecycleFiltered.pipeline.length)}`;
     $('hiringMetrics').innerHTML=`${metric('Hired records',dashboardLifecycleFiltered.hired.length)}`;
     $('notInterestedMetrics').innerHTML=`${metric('Not Interested records',dashboardLifecycleFiltered.notInterested.length)}`;
-    const waiting=arr.filter(x=>x.isAwaitingDriveTest===true);
+    const waiting=arr.filter(x=>x.feedback==='Waiting for Drive Test');
     const now=Date.now(), aging=waiting.filter(x=>x.dateTimestamp&&now-x.dateTimestamp>7*86400000);
     if($('agingCallout')) $('agingCallout').innerHTML=waiting.length?`<div class="metric"><div class="label">Waiting for Drive Test</div><div class="value">${fmt(waiting.length)}</div><div class="hint">${fmt(aging.length)} interviews older than 7 days</div></div><button class="btn gold" style="margin-top:12px" onclick="navigate('candidates');setTimeout(()=>applyPreset('drive'),0)">Review waiting candidates</button>`:'<div class="empty">No candidates are currently waiting for a drive test.</div>';
     if($('latestInterviewTable')) $('latestInterviewTable').innerHTML=interviewTable(arr.slice().sort((a,b)=>b.dateTimestamp-a.dateTimestamp||b.rowNumber-a.rowNumber).slice(0,10));
@@ -505,30 +457,15 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     if($('sourceChart')&&!$('sourceChart').closest('.hidden')) new google.visualization.BarChart($('sourceChart')).draw(dt,{legend:{position:'none'},bars:'horizontal',chartArea:{width:'72%',height:'82%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10}}});
     const monthly={};arr.forEach(x=>{const t=Number(x.dateTimestamp)||0;if(!t)return;const d=new Date(t),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');monthly[k]=(monthly[k]||0)+1;});const trendRows=Object.keys(monthly).sort().slice(-12).map(k=>[k,monthly[k]]);['trendChart','interviewsTrendChart'].forEach(id=>{if($(id)&&!$(id).closest('.hidden')){const trend=google.visualization.arrayToDataTable([['Month','Interviews'],...trendRows]);new google.visualization.LineChart($(id)).draw(trend,{legend:{position:'none'},curveType:'function',pointSize:4,chartArea:{width:'88%',height:'75%'},hAxis:{textStyle:{fontSize:10}},vAxis:{minValue:0,textStyle:{fontSize:10}}});}});
   }
-  function normalizeLifecycleKey(value){
-    const digits=normalizeEgyptPhone(value);return digits.length===10?'0'+digits:digits;
-  }
-  function interviewAlreadyInActivePipeline(x){
-    const key=normalizeLifecycleKey(x.normalizedPhone||x.phone);
-    return !!key&&['pipeline','hired'].some(stage=>(LIFECYCLE_DATA?.[stage]||[]).some(r=>r.phoneKey===key||normalizeLifecycleKey(r.phone)===key));
-  }
-  function canSelectInterviewBulk(x){
-    const drive=APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('driveTest'))&&!!x.isAwaitingDriveTest;
-    const pipeline=APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('pipeline'))&&x.feedback==='Qualified'&&(x.driveTest==='لائق'||x.finalResult==='لائق')&&!interviewAlreadyInActivePipeline(x);
-    return !!(drive||pipeline);
-  }
-  function interviewTable(arr,selectable=false){
+  function interviewTable(arr){
     if(!arr.length)return '<div class="empty">No interviews found.</div>';
+    const activeLifecyclePhones=new Set([...(LIFECYCLE_DATA?.pipeline||[]),...(LIFECYCLE_DATA?.hired||[])].map(r=>r.phoneKey).filter(Boolean));
     const repeatPhones=new Set(DATA.candidates.filter(c=>c.totalInterviews>1).map(c=>c.normalizedPhone));
-    return `<div class="table-wrap"><table class="interview-table"><thead><tr>${selectable?'<th><input class="bulk-check" type="checkbox" aria-label="Select all visible records" title="Select all on this page" onclick="toggleVisibleInterviewRows(this.checked)"></th>':''}<th>Date</th><th>Name</th><th>Phone</th><th>Phone 2</th><th>Flag</th><th>Address</th><th>Source</th><th>Degree</th><th>License</th><th>SAP Code</th><th>Comment</th><th>Age</th><th>Age score</th><th>English</th><th>Appearance</th><th>Behavior</th><th>Navigation</th><th>Experience</th><th>License score</th><th>Education score</th><th>Total</th><th>Technical interview</th><th>Drive test</th><th>Interview result</th><th>Rejection reason</th><th>Accepted as</th><th>Action</th></tr></thead><tbody>${arr.map(x=>{
+    return `<div class="table-wrap"><table class="interview-table"><thead><tr><th><input class="row-select" type="checkbox" aria-label="Select visible interviews" onchange="toggleVisibleInterviewSelection(this.checked)"></th><th>Date</th><th>Name</th><th>Phone</th><th>Phone 2</th><th>Flag</th><th>Address</th><th>Source</th><th>Degree</th><th>License</th><th>SAP Code</th><th>Comment</th><th>Age</th><th>Age score</th><th>English</th><th>Appearance</th><th>Behavior</th><th>Navigation</th><th>Experience</th><th>License score</th><th>Education score</th><th>Total</th><th>Technical interview</th><th>Drive test</th><th>Interview result</th><th>Rejection reason</th><th>Accepted as</th><th>Action</th></tr></thead><tbody>${arr.map(x=>{
       const repeat=!!x.normalizedPhone&&repeatPhones.has(x.normalizedPhone);
-      const waiting=!!x.isAwaitingDriveTest;
+      const waiting=x.feedback==='Waiting for Drive Test';
       const canEdit=APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('interviews'));
-      const alreadyInPipeline=interviewAlreadyInActivePipeline(x);
-      const canAdd= x.feedback==='Qualified'&&(x.driveTest==='لائق'||x.finalResult==='لائق')&&!alreadyInPipeline&&APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('pipeline'));
-      const selected=bulkSelections.interviews.has(String(x.rowNumber));
-      const selectCell=selectable?`<td><input class="bulk-check" type="checkbox" aria-label="Select ${esc(x.name||'candidate')}" onchange="toggleBulkSelection('interviews','${x.rowNumber}',this.checked)" ${selected?'checked':''} ${canSelectInterviewBulk(x)?'':'disabled'}></td>`:'';
-      return `<tr class="${repeat?'repeat-row':''}">${selectCell}<td>${esc(x.date)}</td><td>${x.normalizedPhone?`<button class="link" onclick="showProfile('${esc(x.normalizedPhone)}')">${esc(x.name||'—')}</button>`:esc(x.name||'—')}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.secondPhone||'—')}</td><td>${flagControl(x.rowNumber,x.candidateFlag)}</td><td>${esc(x.address||'—')}</td><td>${esc(x.source||'—')}</td><td>${esc(x.degree||'—')}</td><td>${esc(normalizeLicense(x.license)||'—')}</td><td>${esc(x.sapCode||'—')}</td><td>${esc(x.comment||'—')}</td><td>${esc(x.age||'—')}</td><td>${esc(x.ageScore||'—')}</td><td>${esc(x.englishScore||'—')}</td><td>${esc(x.appearanceScore||'—')}</td><td>${esc(x.behaviorScore||'—')}</td><td>${esc(x.navigationScore||'—')}</td><td>${esc(x.experienceScore||'—')}</td><td>${esc(x.licenseScore||'—')}</td><td>${esc(x.educationScore||'—')}</td><td>${esc(x.totalScore||'—')}</td><td>${status(x.originalFeedback||x.feedback)}</td><td>${esc(x.driveTest|| (waiting?'Waiting':'—'))}</td><td>${status(x.feedback)}</td><td>${esc(x.rejectionReason||'—')}</td><td>${esc(x.acceptedAs||'—')}</td><td><div style="display:flex;gap:5px;align-items:center">${canEdit?`<button class="btn small" onclick="editInterview(${x.rowNumber})">Edit</button>`:''}${waiting&&APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('driveTest'))?`<button class="btn small" onclick="driveTest(${x.rowNumber})">Drive Test</button>`:''}${canAdd?`<button class="btn small" onclick="openPipelineAdd(${x.rowNumber})">Add to Pipeline</button>`:''}</div></td></tr>`;
+      return `<tr class="${repeat?'repeat-row':''}"><td><input class="row-select interview-row-select" type="checkbox" data-row="${x.rowNumber}" ${bulkSelection.has('i:'+x.rowNumber)?'checked':''} onchange="toggleInterviewSelection(${x.rowNumber},this.checked)" aria-label="Select ${esc(x.name||'candidate')}"></td><td>${esc(x.date)}</td><td>${x.normalizedPhone?`<button class="link" onclick="showProfile('${esc(x.normalizedPhone)}')">${esc(x.name||'—')}</button>`:esc(x.name||'—')}</td><td>${esc(x.phone||'—')}</td><td>${esc(x.secondPhone||'—')}</td><td>${flagControl(x.rowNumber,x.candidateFlag)}</td><td>${esc(x.address||'—')}</td><td>${esc(x.source||'—')}</td><td>${esc(x.degree||'—')}</td><td>${esc(normalizeLicense(x.license)||'—')}</td><td>${esc(x.sapCode||'—')}</td><td>${esc(x.comment||'—')}</td><td>${esc(x.age||'—')}</td><td>${esc(x.ageScore||'—')}</td><td>${esc(x.englishScore||'—')}</td><td>${esc(x.appearanceScore||'—')}</td><td>${esc(x.behaviorScore||'—')}</td><td>${esc(x.navigationScore||'—')}</td><td>${esc(x.experienceScore||'—')}</td><td>${esc(x.licenseScore||'—')}</td><td>${esc(x.educationScore||'—')}</td><td>${esc(x.totalScore||'—')}</td><td>${status(x.originalFeedback||x.feedback)}</td><td>${esc(x.driveTest|| (waiting?'Waiting':'—'))}</td><td>${status(x.feedback)}</td><td>${esc(x.rejectionReason||'—')}</td><td>${esc(x.acceptedAs||'—')}</td><td><div style="display:flex;gap:5px;align-items:center">${canEdit?`<button class="btn small" onclick="editInterview(${x.rowNumber})">Edit</button>`:''}${waiting?`<button class="btn small" onclick="driveTest(${x.rowNumber})">Drive Test</button>`:''}${x.feedback==='Qualified'&&!x.inPipeline&&!activeLifecyclePhones.has(x.normalizedPhone)&&APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('pipeline'))?`<button class="btn small" onclick="openPipelineAdd(${x.rowNumber})">Add to Pipeline</button>`:''}</div></td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
   function editInterview(row){
@@ -539,17 +476,17 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       <div class="form-grid">
         ${field('name','Candidate name',x.name)}${field('phone','Phone number',x.phone)}${field('date','Interview date',toISODate(x.dateTimestamp),'date')}
         ${field('age','Age',x.age,'number')}${field('address','Address',x.address)}${field('secondPhone','Second phone',x.secondPhone)}
-        ${select('source','Source',['','Ad','Facebook Ad','Referal','Contractor','old employee','Other'],x.source)}${select('degree','Degree',Array.from(new Set(['','عالي','فوق المتوسط','متوسط','أقل من المتوسط','بدون مؤهل','غير مسجل',...(x.degree&&!['عالي','فوق المتوسط','متوسط','أقل من المتوسط','بدون مؤهل','غير مسجل'].includes(x.degree)?[x.degree]:[])])),x.degree)}${field('education','Education',x.education||'')}
+        ${select('source','Source',['','Ad','Facebook Ad','Referal','Contractor','old employee','Other'],x.source)}${select('degree','Educational qualification',['','عالي','فوق المتوسط','متوسط','أقل من المتوسط','بدون مؤهل','غير مسجل'],x.degree||'غير مسجل')}${field('education','Education details',x.education||'')}
         ${select('license','License',['','اولي','ثانية','ثالثة','خاصة','دولية'],x.license)}
         ${select('acceptedAs','Accepted as',['','B2B','B2C','Special Project'],x.acceptedAs)}
         ${select('technicalResult','Technical result',['لائق','غير لائق'],x.originalFeedback==='غير لائق'?'غير لائق':'لائق')}
         ${field('englishScore','English score',x.englishScore,'number')}${field('appearanceScore','Appearance score',x.appearanceScore,'number')}
         ${field('behaviorScore','Behavior / Attitude',x.behaviorScore,'number')}${field('navigationScore','Navigation score',x.navigationScore,'number')}
-        ${field('experienceScore','Experience score',x.experienceScore,'number')}<div class="field full"><label><input id="edit_recalculateScore" type="checkbox"> Recalculate evaluation using the updated scoring rules (required when changing Degree or scoring inputs)</label></div>${field('sapCode','SAP Code',x.sapCode)}
+        ${field('experienceScore','Experience score',x.experienceScore,'number')}${field('sapCode','SAP Code',x.sapCode)}
         <div class="field full"><label>Technical interview comment / rejection reason</label><textarea id="edit_rejectionReason">${esc(x.rejectionReason)}</textarea></div>
-        <div class="field full"><label>Comment</label><textarea id="edit_comment">${esc(x.comment)}</textarea></div>
+        <div class="field full"><label>Comment</label><textarea id="edit_comment">${esc(x.comment)}</textarea></div><div class="field full"><label><input id="edit_recalculateScore" type="checkbox"> Recalculate historical evaluation using the updated inputs</label><small>Leave unchecked to preserve the stored historical score.</small></div>
       </div><div id="editError" class="error hidden"></div><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="saveEdit" onclick="saveInterviewEdit(${row})">Save changes</button></div>
-    </section></div>`;setModalFocus();
+    </section></div>`;
   }
   function toISODate(timestamp){
     if(!timestamp)return '';
@@ -561,44 +498,46 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       source:get('source'),degree:get('degree'),education:get('education'),license:get('license'),acceptedAs:get('acceptedAs'),technicalResult:get('technicalResult'),
       englishScore:get('englishScore'),appearanceScore:get('appearanceScore'),behaviorScore:get('behaviorScore'),
       navigationScore:get('navigationScore'),experienceScore:get('experienceScore'),sapCode:get('sapCode'),
-      recalculateScore:!!$('edit_recalculateScore')?.checked,rejectionReason:get('rejectionReason'),comment:get('comment')};
-    const btn=$('saveEdit');buttonProgress(btn,'loading','Save changes','Saving…');
+      rejectionReason:get('rejectionReason'),comment:get('comment'),recalculateScore:$('edit_recalculateScore')?.checked===true};
+    const btn=$('saveEdit');btn.disabled=true;btn.textContent='Saving…';
     try{
-      const updated=await call('updateInterview',row,payload);
+      const editResult=await call('updateInterview',row,payload);
       const x=DATA.interviews.find(v=>v.rowNumber===row);
-      if(x){const nextDriveTest=payload.technicalResult==='لائق'&&x.driveTest==='لم يجتاز الاختبار التقني'?'في انتظار اختبار القيادة':(payload.technicalResult==='لائق'?x.driveTest:'لم يجتاز الاختبار التقني');const nextAwaiting=['في انتظار اختبار القيادة','في انتظار اختبار السواقة','Waiting for Drive Test'].includes(nextDriveTest);const nextFeedback=payload.technicalResult==='غير لائق'?'Not Qualified':(nextDriveTest==='لائق'?'Qualified':(nextAwaiting?'Waiting for Drive Test':x.feedback));const nextFinal=payload.technicalResult==='غير لائق'?'غير لائق':(nextDriveTest==='لائق'?'لائق':(nextAwaiting?'لائق مؤقتاً لحين اختبار القيادة':x.finalResult));Object.assign(x,{name:payload.name,phone:payload.phone,normalizedPhone:normalizeEgyptPhone(payload.phone),date:formatSheetDateFromISO(payload.date),dateTimestamp:Date.parse(payload.date+'T00:00:00'),phone:normalizeEgyptPhone(payload.phone),
+      if(x){Object.assign(x,{name:payload.name,phone:payload.phone,normalizedPhone:normalizeEgyptPhone(payload.phone),date:formatSheetDateFromISO(payload.date),dateTimestamp:Date.parse(payload.date+'T00:00:00'),phone:normalizeEgyptPhone(payload.phone),
         age:payload.age,address:payload.address,secondPhone:payload.secondPhone,source:payload.source,degree:payload.degree,education:payload.education,
         license:payload.license,acceptedAs:payload.technicalResult==='لائق'?payload.acceptedAs:'',technicalComment:payload.rejectionReason,
         rejectionReason:payload.rejectionReason,comment:payload.comment,englishScore:payload.englishScore,appearanceScore:payload.appearanceScore,
-        behaviorScore:payload.behaviorScore,navigationScore:payload.navigationScore,experienceScore:payload.experienceScore,
-        ...(updated.recalculated?{ageScore:updated.scores?.ageScore,licenseScore:updated.scores?.licenseScore,educationScore:updated.scores?.educationScore,totalScore:updated.weightedScore}:{}),
-        feedback:nextFeedback,isAwaitingDriveTest:payload.technicalResult==='لائق'&&nextAwaiting,driveTest:nextDriveTest,finalResult:nextFinal});}
-      buttonProgress(btn,'success','Saved');await new Promise(resolve=>setTimeout(resolve,450));closeModal();if(PAGE==='candidates')filterCandidates();else renderPage();
-    }catch(e){$('editError').textContent=e.message;$('editError').classList.remove('hidden');buttonProgress(btn,'reset','Save changes');}
+        behaviorScore:payload.behaviorScore,navigationScore:payload.navigationScore,experienceScore:payload.experienceScore,ageScore:editResult.scores?.ageScore??x.ageScore,licenseScore:editResult.scores?.licenseScore??x.licenseScore,educationScore:editResult.scores?.educationScore??x.educationScore,totalScore:editResult.weightedScore??x.totalScore,
+        feedback:payload.technicalResult==='لائق'?(x.driveTest==='لائق'?'Qualified':'Waiting for Drive Test'):'Not Qualified',
+        driveTest:payload.technicalResult==='لائق'?(x.driveTest==='لائق'?'لائق':'في انتظار اختبار القيادة'):'لم يجتاز الاختبار التقني',
+        finalResult:payload.technicalResult==='لائق'?(x.driveTest==='لائق'?'لائق':'لائق مؤقتاً لحين اختبار القيادة'):'غير لائق'});}
+      closeModal();if(PAGE==='candidates')filterCandidates();else renderPage();
+    }catch(e){$('editError').textContent=e.message;$('editError').classList.remove('hidden');btn.disabled=false;btn.textContent='Save changes';}
   }
   function driveTest(row){
     $('modalRoot').innerHTML=`<div class="modal-backdrop" role="presentation" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="driveTitle"><h3 id="driveTitle">تسجيل نتيجة اختبار القيادة</h3>
       <div class="field"><label for="driveResult">نتيجة اختبار القيادة</label><select id="driveResult"><option value="">Choose result</option><option value="Passed">لائق</option><option value="Failed">غير لائق</option></select></div>
       <div class="field" style="margin-top:12px"><label for="driveNotes">ملاحظات (اختياري)</label><textarea id="driveNotes" placeholder="Add test notes…"></textarea></div>
       <div id="driveError" class="error hidden"></div><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="saveDrive" onclick="saveDriveTest(${row})">Save result</button></div></section></div>`;
-    setModalFocus();$('driveResult').focus();
+    $('driveResult').focus();
   }
-  function closeModal(){$('modalRoot').innerHTML='';document.body.classList.remove('modal-open');if(lastModalTrigger&&typeof lastModalTrigger.focus==='function')lastModalTrigger.focus();lastModalTrigger=null;}
+  let modalReturnFocus=null;
+  function closeModal(){$('modalRoot').innerHTML='';if(modalReturnFocus?.isConnected)modalReturnFocus.focus();modalReturnFocus=null;}
   async function saveDriveTest(row){
     const result=$('driveResult').value,notes=$('driveNotes').value;
     if(!result){$('driveError').textContent='اختر لائق أو غير لائق.';$('driveError').classList.remove('hidden');return;}
-    const btn=$('saveDrive');buttonProgress(btn,'loading','Save result','Saving…');
-    try{const r=await call('updateDriveTest',row,result,notes);const x=DATA.interviews.find(v=>v.rowNumber===row);if(x){x.driveTest=result==='passed'||result==='لائق'?'لائق':'غير لائق';x.finalResult=r.finalStatus;x.feedback=r.finalStatus==='لائق'?'Qualified':'Not Qualified';x.isAwaitingDriveTest=false;}buttonProgress(btn,'success','Saved');await new Promise(resolve=>setTimeout(resolve,450));closeModal();if(PAGE==='candidates')filterCandidates();else renderPage();alert('تم حفظ النتيجة. النتيجة النهائية: '+r.finalStatus);}
-    catch(e){$('driveError').textContent=e.message;$('driveError').classList.remove('hidden');buttonProgress(btn,'reset','Save result');}
+    const btn=$('saveDrive');btn.disabled=true;btn.textContent='Saving…';
+    try{const r=await call('updateDriveTest',row,result,notes);const x=DATA.interviews.find(v=>v.rowNumber===row);if(x){x.driveTest=result==='passed'||result==='لائق'?'لائق':'غير لائق';x.finalResult=r.finalStatus;x.feedback=r.finalStatus==='لائق'?'Qualified':'Not Qualified';}closeModal();if(PAGE==='candidates')filterCandidates();else renderPage();alert('تم حفظ النتيجة. النتيجة النهائية: '+r.finalStatus);}
+    catch(e){$('driveError').textContent=e.message;$('driveError').classList.remove('hidden');btn.disabled=false;btn.textContent='Save result';}
   }
   function candidatesPage(){
     title('Interviews','All interview records');
     $('content').innerHTML=`<section class="panel"><div class="toolbar">
-      ${searchControl('q','Search name or phone','Type a name or phone…','filterCandidates()')}
+      <div class="search-shell" id="candidateSearch"><button class="search-toggle" type="button" aria-label="Expand search" onclick="toggleSearch('candidateSearch','q')">⌕</button><input id="q" aria-label="Search name or phone" placeholder="Name or phone…" oninput="filterCandidates()"></div>
       <div class="field"><label>From date</label><input id="f_dateFrom" type="date" onchange="tablePage=1;filterCandidates()"></div><div class="field"><label>To date</label><input id="f_dateTo" type="date" onchange="tablePage=1;filterCandidates()"></div><div class="field"><label>Date order</label><select id="f_dateOrder" onchange="filterCandidates()"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></div>${selectFilter('source','Source',DATA.filters.sources)}${selectFilter('feedback','Interview result',DATA.filters.feedback.concat(['Waiting for Drive Test']))}${selectFilter('age','Age group',DATA.filters.ages)}${selectFilter('license','License',DATA.filters.licenses)}${selectFilter('acceptedAs','Accepted as',uniqueValues(DATA.interviews.map(x=>x.acceptedAs)))}
       <div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="clearFilters()">Clear filters</button></div>
-    </div><div class="chips"><button class="chip" onclick="applyPreset('drive')">Awaiting Drive Test</button><button class="chip" onclick="applyPreset('all')">All Interviews</button></div><div id="bulkToolbar_interviews"></div>
-    <div class="table-tools"><div id="candidateCount" class="subtitle"></div><div style="display:flex;gap:8px;align-items:center"><label class="subtitle">Rows <select id="pageSize" onchange="changePageSize(this.value)"><option>25</option><option>50</option><option>100</option></select></label><button class="btn light" onclick="toggleScoreColumns()">Column visibility</button><button class="btn light" onclick="exportCandidates()">Export CSV</button></div></div>
+    </div><div class="chips"><button class="chip" onclick="applyPreset('drive')">Awaiting Drive Test</button><button class="chip" onclick="applyPreset('all')">All Interviews</button></div>
+    <div class="bulk-bar"><span class="bulk-count" id="interviewSelectedCount">0 selected</span><button class="btn light" onclick="selectAllFilteredInterviews()">Select all filtered</button><button class="btn light" onclick="clearBulkSelection()">Clear selection</button><button class="btn gold" id="interviewBulkAction" onclick="openBulkAction('interviews')" disabled>Bulk action</button></div><div class="table-tools"><div id="candidateCount" class="subtitle"></div><div style="display:flex;gap:8px;align-items:center"><label class="subtitle">Rows <select id="pageSize" onchange="changePageSize(this.value)"><option>25</option><option>50</option><option>100</option></select></label><button class="btn light" onclick="toggleScoreColumns()">Column visibility</button><button class="btn light" onclick="exportCandidates()">Export CSV</button></div></div>
     <div class="notice">Highlighted rows indicate candidates with previous interviews. Drive-test actions are available for candidates awaiting the test.</div><div id="candidateTable"></div><div id="candidatePagination"></div></section>`;
     filterCandidates();
   }
@@ -673,8 +612,7 @@ function normalizeMonth(v) {
     tablePage=Math.min(tablePage,pages);
     const start=(tablePage-1)*pageSize,shown=filteredInterviews.slice(start,start+pageSize);
     $('candidateCount').textContent=`Showing ${total?start+1:0}–${Math.min(start+pageSize,total)} of ${fmt(total)} interviews`;
-    $('candidateTable').innerHTML=interviewTable(shown,true);
-    const bulkHost=$('bulkToolbar_interviews');if(bulkHost)bulkHost.innerHTML=bulkToolbarHtml('interviews',filteredInterviews);
+    $('candidateTable').innerHTML=interviewTable(shown);updateBulkSelectionUI('interviews');
     $('candidatePagination').innerHTML=`<div class="pagination"><span>Page ${tablePage} of ${pages}</span><div style="display:flex;gap:7px"><button ${tablePage<=1?'disabled':''} onclick="goPage(${tablePage-1})">Previous</button><button ${tablePage>=pages?'disabled':''} onclick="goPage(${tablePage+1})">Next</button></div></div>`;
   }
   function goPage(p){tablePage=p;renderCandidatePage();$('candidateTable').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -703,7 +641,7 @@ function normalizeMonth(v) {
     if($('f_dateOrder'))$('f_dateOrder').value='desc';filterCandidates();
   }
 
-  function profilesPage(){title('Driver Profiles','Search a driver and view all recorded interviews');$('content').innerHTML=`<section class="panel"><div class="toolbar">${searchControl('profileSearch','Search by name or phone number','Name or phone number','searchProfileList()')}<div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="exportProfiles()">Export CSV</button></div></div><div id="profileResults"></div></section>`;searchProfileList();}
+  function profilesPage(){title('Driver Profiles','Search a driver and view all recorded interviews');$('content').innerHTML=`<section class="panel"><div class="toolbar"><div class="field" style="max-width:440px"><label>Search by name or phone number</label><input id="profileSearch" placeholder="Name or phone number" oninput="searchProfileList()"></div><div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="exportProfiles()">Export CSV</button></div></div><div id="profileResults"></div></section>`;searchProfileList();}
   function searchProfileList(){if(!$('profileResults'))return;let q=($('profileSearch').value||'').toLowerCase();let arr=DATA.candidates.filter(c=>(c.displayName+' '+c.phone+' '+c.names.join(' ')).toLowerCase().includes(q)).slice(0,50);window.profileFilteredRows=arr;$('profileResults').innerHTML=arr.length?`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Total interviews</th><th>Latest result</th><th>Latest date</th><th></th></tr></thead><tbody>${arr.map(c=>`<tr><td>${esc(c.displayName)}</td><td>${esc(c.phone)}</td><td>${c.totalInterviews}</td><td>${status(c.currentFeedback)}</td><td>${esc(c.latestInterview.date)}</td><td><button class="link" onclick="showProfile('${esc(c.normalizedPhone)}','profiles')">View profile</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching profiles.</div>';}
   function showProfile(phone,sourcePage){window.currentProfilePhone=phone;window.profileReturnPage=sourcePage||PAGE||'profiles';const c=DATA.candidates.find(x=>x.normalizedPhone===phone);if(!c)return;PAGE='profile';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));title('Driver Profile','Complete interview history and latest recorded result');const x=c.latestInterview;$('content').innerHTML=`<section class="panel"><div class="profile-head"><div><div class="profile-name">${esc(c.displayName)}</div><div class="profile-meta">${esc(c.phone)} ${c.names.length>1?' • Names on record: '+esc(c.names.join(', ')):''}</div><div class="profile-kpis"><span>Interviews: <b>${c.totalInterviews}</b></span><span>Current result: ${status(c.currentFeedback)}</span><span>Accepted as: <b>${esc(c.acceptedAs||'—')}</b></span><span>Flag: ${flagControl(x.rowNumber,x.candidateFlag)}</span></div></div><button class="btn light" onclick="navigate(window.profileReturnPage==='candidates'?'candidates':'profiles')">Back</button></div></section>
     <section class="panel"><div class="panel-head"><h3>Latest interview details</h3><span class="subtitle">${esc(x.date)}</span></div><div class="cards">${metric('Age',x.age||'—')}${metric('Source',x.source||'—')}${metric('License',normalizeLicense(x.license)||'—')}${metric('Total score',x.totalScore||'—')}</div><div class="grid2"><div><b>Address</b><p>${esc(x.address||'—')}</p><b>Degree</b><p>${esc(x.degree||'—')}</p></div><div><b>Rejection reason</b><p>${esc(x.rejectionReason||'—')}</p><b>Comment</b><p>${esc(x.comment||'—')}</p></div></div></section>
@@ -728,16 +666,16 @@ function normalizeMonth(v) {
   function openAddForm(){PAGE='add';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));addForm();}
   function addForm(){
     title('Add Interview','Create a new technical interview record. Drive-test outcome is entered later from Candidates.');
-    $('content').innerHTML=`<div class="notice">This form appends a new interview row. A passed technical interview moves the candidate to Waiting for Drive Test. English, Appearance, Behavior, Navigation, Experience and Degree are scored on a 0–5 scale. Age and License scores are calculated automatically. Blank criteria are excluded from the total.</div>
+    $('content').innerHTML=`<div class="notice">This form appends a new interview row. A passed technical interview moves the candidate to Waiting for Drive Test. English, Appearance, Behavior, Navigation and Experience are scored 0–5. Age and License scores are calculated automatically. Blank criteria are excluded and the total is recalculated. Degree is scored using the approved education scale and contributes 5% to the overall evaluation.</div>
     <section class="panel"><form id="interviewForm" onsubmit="submitInterview(event)"><div class="form-grid">
       ${input('name','Candidate name',true)}<div class="field"><label>Phone number *</label><input id="i_phone" required onblur="checkDuplicatePhone()"><div id="duplicateWarning"></div></div>${input('date','Interview date',true,'date')}
       ${input('age','Age',true,'number')}${input('address','Address',true)}${selectInput('candidateHub','Candidate Hub',['','Maadi','Obour','Zayed','City Stars','Moshier','Roxy','Gouna','Sahel','Other'])}<div class="field full hidden" id="interviewOtherHubWrap"><label>Other Hub / Location *</label><textarea id="i_candidateHubNotes"></textarea></div>
       ${textarea('rejectionReason','تعليق المقابلة / سبب الرفض (إجباري عند عدم الاجتياز)')}${selectInput('acceptedAs','Accepted as / Department',['','B2B','B2C','Special Project'])}${selectInput('source','Source',['','Ad','Facebook Ad','Referal','Contractor','old employee','Other'])}
-      ${selectInput('license','License',['','اولي','ثانية','ثالثة','خاصة','دولية'])}${selectInput('degree','Degree',['عالي','فوق المتوسط','متوسط','أقل من المتوسط','بدون مؤهل','غير مسجل'])}
+      ${selectInput('license','License',['','اولي','ثانية','ثالثة','خاصة','دولية'])}${selectInput('degree','Educational qualification',['','عالي','فوق المتوسط','متوسط','أقل من المتوسط','بدون مؤهل','غير مسجل'])}
       ${input('sapCode','SAP Code')}${input('secondPhone','رقم الهاتف الثاني')}${selectInput('technicalResult','نتيجة المقابلة التقنية',['لائق','غير لائق'])}
       ${input('englishScore','English score (0–5) / NA')}${input('appearanceScore','Appearance score (0–5) / NA')}${input('behaviorScore','Behavior / Attitude (0–5) / NA')}${input('navigationScore','Navigation score (0–5) / NA')}${input('experienceScore','Experience score (0–5) / NA')}${textarea('comment','Comment')}${selectInput('candidateFlag','Candidate Flag',['','Blacklisted','Exceptional','Special request'])}${textarea('flagNote','ملاحظات العلامة')}
     </div><div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap"><button class="btn gold" id="saveInterview" type="submit" data-save-mode="interview">Save new interview</button><button class="btn gold" id="saveInterviewPipeline" type="button" onclick="submitInterviewAndPipeline()">Save &amp; Add to Pipeline</button><button class="btn light" type="button" onclick="clearInterviewDraft()">Clear draft</button><button class="btn light" type="button" onclick="navigate('dashboard')">Cancel</button></div><div id="draftStatus" class="subtitle"></div><div id="formMessage"></div></form></section>`;
-    $('i_date').value=localDateInputValue(new Date());$('i_degree').value='غير مسجل';
+    $('i_date').value=localDateInputValue(new Date());
     $('i_phone').setAttribute('maxlength','11');$('i_phone').setAttribute('minlength','10');$('i_phone').setAttribute('inputmode','numeric');$('i_phone').setAttribute('pattern','[0-9٠-٩۰-۹]{10,11}');
     $('i_secondPhone')?.setAttribute('maxlength','11');$('i_secondPhone')?.setAttribute('minlength','10');$('i_secondPhone')?.setAttribute('inputmode','numeric');$('i_secondPhone')?.setAttribute('pattern','[0-9٠-٩۰-۹]{10,11}');
     $('i_candidateHub').addEventListener('change',()=> $('interviewOtherHubWrap').classList.toggle('hidden',$('i_candidateHub').value!=='Other'));
@@ -787,28 +725,28 @@ function normalizeMonth(v) {
     let savedInterviewRow=null;
     const b=addToPipeline?$('saveInterviewPipeline'):$('saveInterview');
     if(b.disabled)return;
-    const normalLabel=addToPipeline?'Save & Add to Pipeline':'Save new interview';buttonProgress(b,'loading',normalLabel,addToPipeline?'Saving & adding…':'جارٍ الحفظ…');
+    b.disabled=true;b.innerHTML='<span class="save-progress">Saving…</span>';b.setAttribute('aria-busy','true');
     const ids=['name','phone','secondPhone','date','age','address','technicalResult','rejectionReason','acceptedAs','source','license','degree','sapCode','englishScore','appearanceScore','behaviorScore','navigationScore','experienceScore','comment','candidateFlag','flagNote','candidateHub','candidateHubNotes'];
     const p={};ids.forEach(k=>{const el=$('i_'+k);if(el)p[k]=el.value;});
-    if(p.candidateHub==='Other'&&!p.candidateHubNotes.trim()){$('formMessage').innerHTML='<div class="error">اكتب اسم الـ Hub أو الموقع في حقل Other.</div>';buttonProgress(b,'reset',normalLabel);return;}
+    if(p.candidateHub==='Other'&&!p.candidateHubNotes.trim()){$('formMessage').innerHTML='<div class="error">اكتب اسم الـ Hub أو الموقع في حقل Other.</div>';b.disabled=false;return;}
     const digits=v=>String(v||'').replace(/[٠-٩۰-۹]/g,ch=>'٠١٢٣٤٥٦٧٨٩'.indexOf(ch)>=0?String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)):String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))).replace(/\D/g,'');
-    if(!/^0?1[0125]\d{8}$/.test(digits(p.phone))){$('formMessage').innerHTML='<div class="error">رقم الهاتف غير صالح. أدخل رقم موبايل مصري من 10 أو 11 رقمًا.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(p.secondPhone&&!/^0?1[0125]\d{8}$/.test(digits(p.secondPhone))){$('formMessage').innerHTML='<div class="error">رقم الهاتف الثاني غير صالح.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(p.technicalResult==='لائق'&&!p.acceptedAs){$('formMessage').innerHTML='<div class="error">Accepted as مطلوب عند قبول المرشح.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(addToPipeline && p.technicalResult!=='لائق'){$('formMessage').innerHTML='<div class="error">لا يمكن الإضافة إلى Pipeline إلا بعد اجتياز المقابلة التقنية.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(addToPipeline && !p.candidateHub){$('formMessage').innerHTML='<div class="error">Candidate Hub مطلوب عند الإضافة المباشرة إلى Pipeline.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(addToPipeline && !APP_USER?.isAdmin && !APP_USER?.permissions?.includes('pipeline')){$('formMessage').innerHTML='<div class="error">ليس لديك صلاحية الإضافة إلى Pipeline.</div>';buttonProgress(b,'reset',normalLabel);return;}
-    if(p.technicalResult==='غير لائق'&&!p.rejectionReason.trim()){$('formMessage').innerHTML='<div class="error">تعليق المقابلة مطلوب عند رفض المرشح.</div>';buttonProgress(b,'reset',normalLabel);return;}
+    if(!/^0?1[0125]\d{8}$/.test(digits(p.phone))){$('formMessage').innerHTML='<div class="error">رقم الهاتف غير صالح. أدخل رقم موبايل مصري من 10 أو 11 رقمًا.</div>';b.disabled=false;return;}
+    if(p.secondPhone&&!/^0?1[0125]\d{8}$/.test(digits(p.secondPhone))){$('formMessage').innerHTML='<div class="error">رقم الهاتف الثاني غير صالح.</div>';b.disabled=false;return;}
+    if(p.technicalResult==='لائق'&&!p.acceptedAs){$('formMessage').innerHTML='<div class="error">Accepted as مطلوب عند قبول المرشح.</div>';b.disabled=false;return;}
+    if(addToPipeline && p.technicalResult!=='لائق'){$('formMessage').innerHTML='<div class="error">لا يمكن الإضافة إلى Pipeline إلا بعد اجتياز المقابلة التقنية.</div>';b.disabled=false;return;}
+    if(addToPipeline && !p.candidateHub){$('formMessage').innerHTML='<div class="error">Candidate Hub مطلوب عند الإضافة المباشرة إلى Pipeline.</div>';b.disabled=false;return;}
+    if(addToPipeline && !APP_USER?.isAdmin && !APP_USER?.permissions?.includes('pipeline')){$('formMessage').innerHTML='<div class="error">ليس لديك صلاحية الإضافة إلى Pipeline.</div>';b.disabled=false;return;}
+    if(p.technicalResult==='غير لائق'&&!p.rejectionReason.trim()){$('formMessage').innerHTML='<div class="error">تعليق المقابلة مطلوب عند رفض المرشح.</div>';b.disabled=false;return;}
     try{
       // Keep the same canonical phone representation used by the backend and
       // duplicate matching: Egyptian mobile digits without the optional zero.
       p.phone=normalizeEgyptPhone(p.phone);
+      if(!p.degree)p.degree='غير مسجل';
       p.secondPhone=p.secondPhone?normalizeEgyptPhone(p.secondPhone):'';
       p.addToPipeline=addToPipeline;
       const r=await call('addInterview',p);
       savedInterviewRow=r.rowNumber;
       if(addToPipeline&&!r.addedToPipeline)throw new Error('تم حفظ المقابلة لكن الخادم لم يؤكد الإضافة إلى Pipeline.');
-      buttonProgress(b,'success',normalLabel);await new Promise(resolve=>setTimeout(resolve,450));
       $('interviewForm').reset();$('interviewForm').querySelectorAll('input,select,textarea').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});localStorage.removeItem(DRAFT_KEY);formDirty=false;
       if($('draftStatus'))$('draftStatus').textContent='';
       duplicateCandidate=null;
@@ -817,16 +755,16 @@ function normalizeMonth(v) {
       const localInterview={id:r.rowNumber,rowNumber:r.rowNumber,name:p.name,phone:normalizeEgyptPhone(p.phone),normalizedPhone:normalizeEgyptPhone(p.phone),
         date:formatSheetDateFromISO(p.date),dateTimestamp:Number.isFinite(dateStamp)?dateStamp:0,dateValid:Number.isFinite(dateStamp),month:'',yearMonth:'',
         age:p.age,address:p.address,education:p.education,secondPhone:p.secondPhone||'',candidateFlag:p.candidateFlag||'',flagNote:p.flagNote||'',
-        feedback:p.technicalResult==='غير لائق'?'Not Qualified':(addToPipeline?'Qualified':'Waiting for Drive Test'),isAwaitingDriveTest:p.technicalResult==='لائق'&&!addToPipeline,
+        feedback:p.technicalResult==='غير لائق'?'Not Qualified':(addToPipeline?'Qualified':'Waiting for Drive Test'),
         originalFeedback:p.technicalResult,rejectionReason:p.rejectionReason||'',acceptedAs:p.acceptedAs||'',
         driveTest:p.technicalResult==='غير لائق'?'لم يجتاز الاختبار التقني':(addToPipeline?'لائق':'في انتظار اختبار القيادة'),
-        candidateHub:p.candidateHub||'',candidateHubNotes:p.candidateHubNotes||'',source:p.source||'',degree:p.degree||'',license:p.license||'',
+        candidateHub:p.candidateHub||'',candidateHubNotes:p.candidateHubNotes||'',source:p.source||'',degree:p.degree||'',license:p.license||'',inPipeline:addToPipeline,
         comment:p.comment||'',sapCode:p.sapCode||'',ageScore:r.scores?.ageScore??'',englishScore:p.englishScore||'',appearanceScore:p.appearanceScore||'',
         behaviorScore:p.behaviorScore||'',navigationScore:p.navigationScore||'',experienceScore:p.experienceScore||'',licenseScore:r.scores?.licenseScore??'',
         educationScore:r.scores?.educationScore??'',totalScore:r.weightedScore??'',technicalComment:p.rejectionReason||'',driveTestComment:'',
         finalResult:p.technicalResult==='غير لائق'?'غير لائق':(addToPipeline?'لائق':'لائق مؤقتاً لحين اختبار القيادة'),category:''};
       DATA.interviews.unshift(localInterview);DATA.interviews.sort((a,b)=>(b.dateTimestamp||0)-(a.dateTimestamp||0)||b.rowNumber-a.rowNumber);
-      if(DATA.summary){DATA.summary.totalInterviews=(DATA.summary.totalInterviews||0)+1;if(localInterview.isAwaitingDriveTest)DATA.summary.awaitingDriveTest=(DATA.summary.awaitingDriveTest||0)+1;}
+      if(DATA.summary){DATA.summary.totalInterviews=(DATA.summary.totalInterviews||0)+1;}
       if(DATA.filters){['sources','feedback','ages','licenses'].forEach(k=>{if(Array.isArray(DATA.filters[k])){const val=k==='sources'?localInterview.source:k==='feedback'?localInterview.feedback:k==='ages'?String(localInterview.age):localInterview.license;if(val&&!DATA.filters[k].includes(val))DATA.filters[k].push(val);}});}
       LIFECYCLE_STALE_STAGES.add('pipeline');
       navigate('candidates');
@@ -839,14 +777,60 @@ function normalizeMonth(v) {
         const msg=document.createElement('div');msg.className='error';msg.textContent=`تم حفظ المقابلة في الصف ${savedInterviewRow}، لكن الإضافة إلى Pipeline لم تكتمل: ${err.message}. استخدم Add to Pipeline من سجل المقابلة دون إعادة إنشاء المقابلة.`;$('content').prepend(msg);
       }else $('formMessage').innerHTML=`<div class="error">${esc(err.message)}</div>`;
     }
-    finally{if(!savedInterviewRow)buttonProgress(b,'reset',normalLabel);}
+    finally{b.disabled=false;b.removeAttribute('aria-busy');b.textContent=addToPipeline?'Save & Add to Pipeline':'Save new interview';}
+  }
+
+  // Shared bulk-selection model. Interview selection is row-based; lifecycle selection is stage + normalized phone.
+  const bulkSelection=new Map();
+  function toggleSearch(shellId,inputId){const shell=$(shellId),input=$(inputId);if(!shell||!input)return;if(shell.classList.contains('expanded')&&input.value.trim())return;shell.classList.toggle('expanded');if(shell.classList.contains('expanded'))input.focus();}
+  function toggleInterviewSelection(row,checked){const key='i:'+row;if(checked){const x=DATA.interviews.find(v=>v.rowNumber===row);if(x)bulkSelection.set(key,{key,rowNumber:row,name:x.name,phoneKey:x.normalizedPhone,phone:x.phone});}else bulkSelection.delete(key);updateBulkSelectionUI('interviews');}
+  function toggleVisibleInterviewSelection(checked){document.querySelectorAll('.interview-row-select').forEach(el=>{const row=Number(el.dataset.row);el.checked=checked;toggleInterviewSelection(row,checked);});}
+  function selectAllFilteredInterviews(){filteredInterviews.forEach(x=>bulkSelection.set('i:'+x.rowNumber,{key:'i:'+x.rowNumber,rowNumber:x.rowNumber,name:x.name,phoneKey:x.normalizedPhone,phone:x.phone}));renderCandidatePage();}
+  function toggleLifecycleSelection(stage,row,phoneKey,checked){const key='l:'+stage+':'+phoneKey,x=(LIFECYCLE_DATA?.[stage]||[]).find(v=>v.phoneKey===phoneKey);if(checked&&x)bulkSelection.set(key,{key,rowNumber:row,phoneKey,name:x.name,phone:x.phone});else bulkSelection.delete(key);updateBulkSelectionUI(stage);}
+  function toggleVisibleLifecycleSelection(stage,checked){document.querySelectorAll('.lifecycle-row-select').forEach(el=>{const key=el.dataset.phoneKey,row=Number(el.dataset.row||0);el.checked=checked;toggleLifecycleSelection(stage,row,key,checked);});}
+  function selectAllFilteredLifecycle(stage){(window.lifecycleFilteredRows||[]).forEach(x=>bulkSelection.set('l:'+stage+':'+x.phoneKey,{key:'l:'+stage+':'+x.phoneKey,rowNumber:x.rowNumber,phoneKey:x.phoneKey,name:x.name,phone:x.phone}));filterLifecycle(stage);}
+  function clearBulkSelection(){bulkSelection.clear();if(PAGE==='candidates')renderCandidatePage();else if(['pipeline','notInterested','hired'].includes(PAGE))filterLifecycle(PAGE);}
+  function updateBulkSelectionUI(stage){const prefix=stage==='interviews'?'i:':'l:'+stage+':';const count=Array.from(bulkSelection.keys()).filter(k=>k.startsWith(prefix)).length;const countEl=$(stage==='interviews'?'interviewSelectedCount':'lifecycleSelectedCount');const button=$(stage==='interviews'?'interviewBulkAction':'lifecycleBulkAction');if(countEl)countEl.textContent=count+' selected';if(button)button.disabled=count===0;}
+  function openBulkAction(stage){
+    const prefix=stage==='interviews'?'i:':'l:'+stage+':';const items=Array.from(bulkSelection.entries()).filter(([k])=>k.startsWith(prefix)).map(([,v])=>v);
+    if(!items.length){notify('Select at least one candidate.');return;}
+    const actions=stage==='interviews'?[['driveTest','Record Drive Test'],['addToPipeline','Add to Pipeline']]:stage==='pipeline'?[['hire','Hire'],['pipelineNotInterested','Not Interested']]:stage==='notInterested'?[['reactivate','Reactivate to Pipeline']]:[['returnHired','Return to Pipeline'],['hiredNotInterested','Not Interested']];
+    const actionOptions=actions.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+    const body=`<div class="field full"><label>Selected candidates</label><input value="${items.length} candidates" disabled></div><div class="field full"><label>Bulk action</label><select id="bulkActionChoice" onchange="renderBulkInputs()">${actionOptions}</select></div><div id="bulkActionInputs" class="field full"></div><div class="field full"><small>Each candidate is validated and processed independently. Failed candidates remain unchanged.</small></div>`;
+    openLifeModal('Bulk action',body,async()=>{
+      const action=$('bulkActionChoice').value, input={};
+      if(action==='driveTest'){input.result=$('bulkResult').value;input.notes=$('bulkNotes').value;}
+      if(action==='hire'||action==='returnHired')input.date=$('bulkDate').value;
+      if(['pipelineNotInterested','hiredNotInterested','reactivate','returnHired'].includes(action))input.reason=$('bulkReason').value.trim();
+      if(action==='reactivate'){input.hub=$('bulkHub').value;input.hubNotes=$('bulkHubNotes')?.value||'';}
+      if(action==='driveTest'&&!input.result)throw new Error('Choose a Drive Test result.');
+      if((action==='hire'||action==='returnHired')&&!input.date)throw new Error('Choose the required date.');
+      if(['pipelineNotInterested','hiredNotInterested','reactivate','returnHired'].includes(action)&&!input.reason)throw new Error('Enter a reason.');
+      if(action==='reactivate'&&input.hub==='Other'&&!input.hubNotes.trim())throw new Error('Enter the Other Hub details.');
+      const result=await call('bulkLifecycleAction',action,items,input,`bulk-${Date.now()}-${Math.random().toString(36).slice(2,9)}`);
+      const lines=result.results.map(x=>(x.success?'SUCCESS':'FAILED')+' · '+x.name+' · '+x.message);
+      closeModal();bulkSelection.clear();
+      const message=`Bulk action completed: ${result.successful}/${result.totalSelected} successful, ${result.failed} failed.`;
+      if(stage==='interviews'){if(result.successful){const successful=new Set(result.results.filter(x=>x.success).map(x=>x.rowNumber));if(action==='driveTest')DATA.interviews.forEach(x=>{if(successful.has(x.rowNumber)){x.driveTest=input.result==='Passed'||input.result==='لائق'?'لائق':'غير لائق';x.feedback=x.driveTest==='لائق'?'Qualified':'Not Qualified';}});if(action==='addToPipeline'){LIFECYCLE_STALE_STAGES.add('pipeline');DATA.interviews.forEach(x=>{if(successful.has(x.rowNumber))x.inPipeline=true;});}}filterCandidates();}
+      else {LIFECYCLE_STALE_STAGES.add('all');await loadLifecycle(true);renderLifecycleStage(stage,LIFECYCLE_DATA);}
+      notify(message);openLifeModal('Bulk action results',`<div class="field full"><div class="notice">${esc(message)}</div><div style="max-height:45vh;overflow:auto;white-space:pre-wrap">${lines.map(esc).join('<br>')}</div></div>`,async()=>closeModal());$('lifeModalSave').textContent='Close';
+    });
+    renderBulkInputs();
+  }
+  function renderBulkInputs(){const action=$('bulkActionChoice')?.value,host=$('bulkActionInputs');if(!host)return;let html='';
+    if(action==='driveTest')html='<label>Drive Test result</label><select id="bulkResult"><option value="">Choose result</option><option value="Passed">لائق</option><option value="Failed">غير لائق</option></select><label>Notes</label><textarea id="bulkNotes"></textarea>';
+    if(action==='hire')html='<label>Joining Date</label><input id="bulkDate" type="date">';
+    if(action==='pipelineNotInterested'||action==='hiredNotInterested')html='<label>Reason</label><textarea id="bulkReason"></textarea>';
+    if(action==='returnHired')html='<label>New Expected Joining Date</label><input id="bulkDate" type="date"><label>Reason</label><textarea id="bulkReason"></textarea>';
+    if(action==='reactivate')html=`<label>Hub</label><select id="bulkHub">${(LIFECYCLE_DATA?.hubs||[]).map(h=>`<option>${esc(h)}</option>`).join('')}</select><label>Other Hub details</label><textarea id="bulkHubNotes"></textarea><label>Reason</label><textarea id="bulkReason"></textarea>`;
+    host.innerHTML=html;
   }
 
   const APP_PERMISSIONS=[['dashboard','Dashboard'],['interviews','Interviews'],['addInterview','Add Interview'],['profiles','Driver Profiles'],['driveTest','Drive Test'],['reports','Reports'],['flags','Candidate Flags'],['pipeline','Pipeline'],['notInterested','Not Interested'],['hired','Hired Drivers'],['settings','Settings']];
   function settingsPage(){
     title('Settings','Manage access by Gmail address and permissions');
     if(!APP_USER||!APP_USER.isAdmin){$('content').innerHTML='<section class="panel"><div class="error">Settings متاحة للمدير الأساسي فقط.</div></section>';return;}
-    $('content').innerHTML=`<section class="panel"><h3>إضافة مستخدم أو تعديل صلاحياته</h3><div class="toolbar"><div class="field"><label>Gmail address</label><input id="accessEmail" type="email" placeholder="name@gmail.com"></div></div><div class="form-grid">${APP_PERMISSIONS.map(([k,l])=>`<label><input type="checkbox" class="access-permission" value="${k}"> ${l}</label>`).join('')}</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn gold" id="saveAccessUserButton" onclick="saveAccessUser()">حفظ الصلاحيات</button><button class="btn light" onclick="loadAccessUsers()">تحديث القائمة</button></div><div id="accessMessage"></div><div id="accessUsers" style="margin-top:18px"></div></section>`;
+    $('content').innerHTML=`<section class="panel"><h3>إضافة مستخدم أو تعديل صلاحياته</h3><div class="toolbar"><div class="field"><label>Gmail address</label><input id="accessEmail" type="email" placeholder="name@gmail.com"></div></div><div class="form-grid">${APP_PERMISSIONS.map(([k,l])=>`<label><input type="checkbox" class="access-permission" value="${k}"> ${l}</label>`).join('')}</div><div style="display:flex;gap:8px;margin-top:16px"><button class="btn gold" onclick="saveAccessUser()">حفظ الصلاحيات</button><button class="btn light" onclick="loadAccessUsers()">تحديث القائمة</button></div><div id="accessMessage"></div><div id="accessUsers" style="margin-top:18px"></div></section>`;
     loadAccessUsers();
   }
   async function loadAccessUsers(){
@@ -856,15 +840,14 @@ function normalizeMonth(v) {
   function editAccessUser(email){$('accessEmail').value=email;const p=(window.accessUsers||{})[email]||[];document.querySelectorAll('.access-permission').forEach(c=>c.checked=p.includes(c.value));}
   async function saveAccessUser(){
     const email=$('accessEmail').value.trim().toLowerCase();if(!email){$('accessMessage').textContent='أدخل البريد الإلكتروني.';return;}
-    const btn=$('saveAccessUserButton');buttonProgress(btn,'loading','حفظ الصلاحيات','جارٍ الحفظ…');
     const users=window.accessUsers||{};users[email]=Array.from(document.querySelectorAll('.access-permission:checked')).map(c=>c.value);
-    try{await call('saveAccessUsers',users);buttonProgress(btn,'success','حفظ الصلاحيات');$('accessMessage').textContent='تم حفظ الصلاحيات.';await loadAccessUsers();}
-    catch(e){buttonProgress(btn,'reset','حفظ الصلاحيات');$('accessMessage').innerHTML=`<div class="error">${esc(e.message)}</div>`;}
+    try{await call('saveAccessUsers',users);$('accessMessage').textContent='تم حفظ الصلاحيات.';loadAccessUsers();}
+    catch(e){$('accessMessage').innerHTML=`<div class="error">${esc(e.message)}</div>`;}
   }
 
   function showProfileFromRow(phone){showProfile(phone,'candidates');}
   try{if(localStorage.getItem('londonCabTheme')==='dark')document.body.classList.add('dark-mode');}catch(e){}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modalRoot')?.innerHTML)closeModal();if(e.key==='Tab'&&$('modalRoot')?.innerHTML){const modal=$('modalRoot').querySelector('[role=dialog]');if(modal){const nodes=[...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.offsetParent!==null);if(nodes.length){const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}}});
+  document.addEventListener('keydown',e=>{const modal=$('modalRoot')?.querySelector('[role="dialog"]');if(!modal)return;if(e.key==='Escape'){closeModal();return;}if(e.key==='Tab'){const nodes=Array.from(modal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(x=>x.offsetParent!==null);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
   window.addEventListener('load',()=>{initializeGoogleSignIn();if(AUTH_SESSION_TOKEN)startAuthenticatedApp();});
   window.setInterval(()=>{if(document.visibilityState==='visible'&&APP_USER)checkForUpdates();},60000);
 
@@ -889,119 +872,34 @@ function normalizeMonth(v) {
   function lifecycleTable(rows,stage){
     if(!rows.length)return '<div class="empty">No records found.</div>';
     const actions=(r)=>{
-      if(stage==='pipeline')return `<button class="btn small" onclick="editPipeline(${r.rowNumber})">Edit</button><button class="btn small" onclick="openHire(${r.rowNumber})">Hire</button><button class="btn small" onclick="openNotInterested('${stage}',${r.rowNumber})">Not Interested</button>`;
+      if(stage==='pipeline')return `<button class="btn small" onclick="editPipeline(${r.rowNumber})">Edit</button>
+        <button class="btn small" onclick="openHire(${r.rowNumber})">Hire</button>
+        <button class="btn small" onclick="openNotInterested('${stage}',${r.rowNumber})">Not Interested</button>`;
       if(stage==='notInterested')return `<button class="btn small" onclick="openReactivate(${r.rowNumber})">Reactivate to Pipeline</button>`;
       return `<button class="btn small" onclick="openReturnHired(${r.rowNumber})">Return to Pipeline</button><button class="btn small" onclick="openNotInterested('${stage}',${r.rowNumber})">Not Interested</button>`;
     };
-    return `<div class="table-wrap"><table><thead><tr><th><input class="bulk-check" type="checkbox" aria-label="Select all visible rows" title="Select all filtered rows" onclick="toggleVisibleLifecycleRows('${stage}',this.checked)"></th><th>Name</th><th>Phone</th><th>Hub</th><th>Type</th>${stage==='pipeline'?'<th>Acceptance Date</th><th>Aging</th><th>Status</th><th>Expected Joining</th>':''}${stage==='notInterested'?'<th>Reason</th><th>Acceptance / Follow-up</th>':''}${stage==='hired'?'<th>Joining Date</th><th>Referral</th>':''}<th>Actions</th></tr></thead><tbody>
-      ${rows.map(r=>{const selected=bulkSelections[stage].has(String(r.rowNumber));return `<tr><td><input class="bulk-check" type="checkbox" aria-label="Select ${esc(r.name||'candidate')}" onchange="toggleBulkSelection('${stage}','${r.rowNumber}',this.checked)" ${selected?'checked':''}></td><td>${esc(r.name||'—')}</td><td>${esc(r.phone||'—')}</td><td>${esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))} <button class="link" onclick="openHubEdit('${stage}',${r.rowNumber})">Edit Hub</button></td><td>${esc(r.type||'—')}</td>
+    return `<div class="table-wrap"><table><thead><tr><th><input class="row-select" type="checkbox" aria-label="Select visible candidates" onchange="toggleVisibleLifecycleSelection('${stage}',this.checked)"></th><th>Name</th><th>Phone</th><th>Hub</th><th>Type</th>${stage==='pipeline'?'<th>Acceptance Date</th><th>Aging</th><th>Status</th><th>Expected Joining</th>':''}${stage==='notInterested'?'<th>Reason</th><th>Acceptance / Follow-up</th>':''}${stage==='hired'?'<th>Joining Date</th><th>Referral</th>':''}<th>Actions</th></tr></thead><tbody>
+      ${rows.map(r=>`<tr><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="${r.rowNumber}" data-phone-key="${esc(r.phoneKey)}" ${bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':''} onchange="toggleLifecycleSelection('${stage}',${r.rowNumber},'${esc(r.phoneKey)}',this.checked)" aria-label="Select ${esc(r.name||'candidate')}"></td><td>${esc(r.name||'—')}</td><td>${esc(r.phone||'—')}</td><td>${esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))} <button class="link" onclick="openHubEdit('${stage}',${r.rowNumber})">Edit Hub</button></td><td>${esc(r.type||'—')}</td>
       ${stage==='pipeline'?`<td>${esc(r.acceptanceDate||'—')}</td><td>${r.acceptanceTimestamp?Math.max(0,Math.floor((Date.now()-r.acceptanceTimestamp)/86400000))+' days':'—'}</td><td>${esc(r.status||'—')}</td><td>${esc(r.expectedJoiningDate||'—')}</td>`:''}
       ${stage==='notInterested'?`<td>${esc(r.reason||'—')}</td><td style="white-space:normal;min-width:220px">${esc(r.acceptanceDate||'—')}</td>`:''}
       ${stage==='hired'?`<td>${esc(r.joiningDate||'—')}</td><td>${esc(r.referral||'—')}</td>`:''}
-      <td><div style="display:flex;gap:5px;flex-wrap:wrap">${actions(r)}</div></td></tr>`;}).join('')}</tbody></table></div>`;
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap">${actions(r)}</div></td></tr>`).join('')}</tbody></table></div>`;
   }
   function lifecycleToolbar(stage,rows){
-    return `<section class="panel"><div class="toolbar">${searchControl('lifeSearch','Search name or phone','Search...','filterLifecycle(\'${stage}\')')}
+    return `<section class="panel"><div class="toolbar"><div class="search-shell" id="lifeSearchShell"><button class="search-toggle" type="button" aria-label="Expand search" onclick="toggleSearch('lifeSearchShell','lifeSearch')">⌕</button><input id="lifeSearch" aria-label="Search name or phone" placeholder="Name or phone…" oninput="filterLifecycle('${stage}')"></div>
       <div class="field"><label>Hub</label><select id="lifeHub" onchange="filterLifecycle('${stage}')"><option value="">All Hubs</option>${LIFECYCLE_DATA.hubs.map(h=>`<option>${esc(h)}</option>`).join('')}</select></div>
       ${stage==='pipeline'?`<div class="field"><label>Pipeline Status</label><select id="lifeStatus" onchange="filterLifecycle('${stage}')"><option value="">All statuses</option>${Array.from(new Set(rows.map(r=>r.status).filter(Boolean))).sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></div>`:''}<div class="field"><label>Type</label><select id="lifeType" onchange="filterLifecycle('${stage}')"><option value="">All Types</option>${Array.from(new Set(rows.map(r=>r.type).filter(Boolean))).sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></div>
-      <div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="clearLifecycleFilters('${stage}')">Clear filters</button></div></div><div id="bulkToolbar_${stage}">${bulkToolbarHtml(stage,rows)}</div><div class="table-tools"><div class="subtitle">Export uses the currently applied filters.</div><button class="btn light" onclick="exportLifecycle('${stage}')">Export CSV</button></div><div id="lifeTable"></div><div id="lifeCount" class="subtitle"></div></section>`;
+      <div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="clearLifecycleFilters('${stage}')">Clear filters</button></div></div><div class="bulk-bar"><span class="bulk-count" id="lifecycleSelectedCount">0 selected</span><button class="btn light" onclick="selectAllFilteredLifecycle('${stage}')">Select all filtered</button><button class="btn light" onclick="clearBulkSelection()">Clear selection</button><button class="btn gold" id="lifecycleBulkAction" onclick="openBulkAction('${stage}')" disabled>Bulk action</button></div><div class="table-tools"><div class="subtitle">Export uses the currently applied filters.</div><button class="btn light" onclick="exportLifecycle(\'${stage}\')">Export CSV</button></div><div id="lifeTable"></div><div id="lifeCount" class="subtitle"></div></section>`;
   }
   function filterLifecycle(stage){
     if(!$('lifeTable'))return;
     const rows=LIFECYCLE_DATA[stage]||[],q=($('lifeSearch').value||'').toLowerCase(),hub=$('lifeHub').value,type=$('lifeType').value,status=$('lifeStatus')?.value||'';
     const filtered=rows.filter(r=>(!q||(r.name+' '+r.phone).toLowerCase().includes(q))&&(!hub||r.hub===hub)&&(!type||r.type===type)&&(!status||r.status===status));
     window.lifecycleFilteredRows=filtered;
-    $('lifeTable').innerHTML=lifecycleTable(filtered,stage);$('lifeCount').textContent=`${filtered.length} of ${rows.length} records`;
-    const bulkHost=$('bulkToolbar_'+stage);if(bulkHost)bulkHost.innerHTML=bulkToolbarHtml(stage,filtered);
+    $('lifeTable').innerHTML=lifecycleTable(filtered,stage);updateBulkSelectionUI(stage);$('lifeCount').textContent=`${filtered.length} of ${rows.length} records`;
   }
   function clearLifecycleFilters(stage){['lifeSearch','lifeHub','lifeType','lifeStatus'].forEach(id=>{if($(id))$(id).value='';});filterLifecycle(stage);}
 
-  const BULK_LIMIT=25;
-  function userCan(permission){return !!APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes(permission));}
-  function bulkActionsFor(stage){
-    if(stage==='interviews')return [{value:'driveTest',label:'Drive Test',permission:'driveTest'},{value:'addToPipeline',label:'Add to Pipeline',permission:'pipeline'}].filter(a=>userCan(a.permission));
-    if(stage==='pipeline')return [{value:'hire',label:'Hire',permission:'hired'},{value:'pipelineNotInterested',label:'Not Interested',permission:'pipeline'}].filter(a=>userCan(a.permission));
-    if(stage==='notInterested')return [{value:'reactivate',label:'Reactivate',permission:'notInterested'}].filter(a=>userCan(a.permission));
-    if(stage==='hired')return [{value:'returnHired',label:'Return to Pipeline',permission:'hired'},{value:'hiredNotInterested',label:'Not Interested',permission:'hired'}].filter(a=>userCan(a.permission));
-    return [];
-  }
-  function bulkToolbarHtml(stage,rows){
-    const count=bulkSelections[stage]?.size||0,actions=bulkActionsFor(stage);
-    if(!actions.length)return '';
-    return `<div class="bulk-toolbar"><div class="bulk-meta"><b>${count} selected</b><span>Select all applies to the current filtered results (maximum ${BULK_LIMIT} per operation).</span></div><div class="bulk-actions"><button class="btn light" type="button" onclick="selectAllFiltered('${stage}')">Select all filtered</button><select id="bulkAction_${stage}" aria-label="Bulk action"><option value="">Choose action…</option>${actions.map(a=>`<option value="${a.value}">${a.label}</option>`).join('')}</select><button class="btn gold" type="button" onclick="openBulkConfirmation('${stage}')" ${count?'':'disabled'}>Continue</button><button class="btn light" type="button" onclick="clearBulkSelection('${stage}')">Clear</button></div></div>`;
-  }
-  function toggleBulkSelection(stage,key,checked){
-    const set=bulkSelections[stage];if(!set)return;
-    if(checked){if(set.size>=BULK_LIMIT&&!set.has(String(key))){notify('Select up to '+BULK_LIMIT+' candidates per bulk operation.');if(stage==='interviews')renderCandidatePage();else if(PAGE===stage)filterLifecycle(stage);return;}set.add(String(key));}
-    else set.delete(String(key));
-    if(stage==='interviews'&&PAGE==='candidates')renderCandidatePage();
-    else if(PAGE===stage&&stage!=='interviews')filterLifecycle(stage);
-  }
-  function toggleVisibleInterviewRows(checked){
-    const rows=filteredInterviews.slice((tablePage-1)*pageSize,tablePage*pageSize).filter(canSelectInterviewBulk);
-    rows.forEach(x=>{if(checked&&bulkSelections.interviews.size<BULK_LIMIT)bulkSelections.interviews.add(String(x.rowNumber));else if(!checked)bulkSelections.interviews.delete(String(x.rowNumber));});renderCandidatePage();
-  }
-  function toggleVisibleLifecycleRows(stage,checked){
-    const rows=window.lifecycleFilteredRows||[];
-    rows.forEach(x=>{if(checked&&bulkSelections[stage].size<BULK_LIMIT)bulkSelections[stage].add(String(x.rowNumber));else if(!checked)bulkSelections[stage].delete(String(x.rowNumber));});if(checked&&rows.length>BULK_LIMIT)notify('The selection was limited to the first '+BULK_LIMIT+' filtered records.');filterLifecycle(stage);
-  }
-  function selectAllFiltered(stage){
-    const rows=stage==='interviews'?filteredInterviews:(window.lifecycleFilteredRows||[]);
-    const set=bulkSelections[stage];set.clear();
-    for(const row of rows){const eligible=stage==='interviews'?canSelectInterviewBulk(row):true;if(!eligible)continue;if(set.size>=BULK_LIMIT)break;set.add(String(stage==='interviews'?row.rowNumber:row.rowNumber));}
-    if(rows.filter(row=>stage!=='interviews'||canSelectInterviewBulk(row)).length>BULK_LIMIT)notify('The selection was limited to the first '+BULK_LIMIT+' eligible filtered records.');
-    if(stage==='interviews')renderCandidatePage();else filterLifecycle(stage);
-  }
-  function clearBulkSelection(stage){bulkSelections[stage]?.clear();if(stage==='interviews')renderCandidatePage();else filterLifecycle(stage);}
-  function selectedBulkItems(stage){
-    const selected=bulkSelections[stage];
-    if(stage==='interviews')return DATA.interviews.filter(x=>selected.has(String(x.rowNumber))).map(x=>({key:String(x.rowNumber),rowNumber:x.rowNumber,phone:x.phone,name:x.name}));
-    return (LIFECYCLE_DATA?.[stage]||[]).filter(x=>selected.has(String(x.rowNumber))).map(x=>({key:String(x.rowNumber),rowNumber:x.rowNumber,phone:x.phone,phoneKey:x.phoneKey,name:x.name}));
-  }
-  function bulkActionLabel(action){return ({driveTest:'Drive Test',addToPipeline:'Add to Pipeline',hire:'Hire',pipelineNotInterested:'Move to Not Interested',reactivate:'Reactivate',returnHired:'Return to Pipeline',hiredNotInterested:'Move to Not Interested'})[action]||action;}
-  function openBulkConfirmation(stage){
-    const action=$('bulkAction_'+stage)?.value,items=selectedBulkItems(stage);
-    if(!action){notify('Choose a bulk action first.');return;}
-    if(!items.length){notify('Select at least one candidate.');return;}
-    if(items.length>BULK_LIMIT){notify('Bulk operations are limited to '+BULK_LIMIT+' candidates.');return;}
-    let fields='';
-    if(action==='driveTest')fields=`<div class="field full"><label>Drive Test result *</label><select id="bulkResult"><option value="">Choose result…</option><option value="Passed">لائق</option><option value="Failed">غير لائق</option></select></div><div class="field full"><label>Notes (optional)</label><textarea id="bulkNotes"></textarea></div>`;
-    if(action==='hire')fields=`<div class="field full"><label>Joining Date *</label><input id="bulkDate" type="date"></div>`;
-    if(action==='returnHired')fields=`<div class="field full"><label>New Expected Joining Date *</label><input id="bulkDate" type="date"></div><div class="field full"><label>Reason *</label><textarea id="bulkReason"></textarea></div>`;
-    if(action==='pipelineNotInterested'||action==='hiredNotInterested'||action==='reactivate')fields=`<div class="field full"><label>${action==='reactivate'?'Reactivation reason':'Reason'} *</label><textarea id="bulkReason"></textarea></div>`;
-    if(action==='reactivate')fields+=`<div class="field"><label>Hub *</label><select id="bulkHub"><option value="">Select Hub…</option>${(LIFECYCLE_DATA?.hubs||[]).map(h=>`<option value="${esc(h)}">${esc(h)}</option>`).join('')}</select></div><div class="field"><label>Other Hub / Location</label><input id="bulkHubNotes" placeholder="Required when Hub is Other"></div>`;
-    if(action==='addToPipeline')fields=`<div class="notice field full">Each candidate’s Hub will be read from their original interview record. The bulk action does not accept or override Hub values.</div>`;
-    $('modalRoot').innerHTML=`<div class="modal-backdrop" role="presentation" onclick="if(event.target===this)closeModal()"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkTitle"><h3 id="bulkTitle">Confirm ${esc(bulkActionLabel(action))}</h3><p class="subtitle">${items.length} candidate${items.length===1?'':'s'} selected. Each candidate will be validated and processed independently. One failure will not stop the others.</p><div class="form-grid">${fields}</div><div id="bulkError" class="error hidden"></div><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="bulkConfirm" onclick="executeBulkAction('${stage}','${action}')">Confirm ${esc(bulkActionLabel(action))}</button></div></section></div>`;
-    setModalFocus();
-  }
-  async function executeBulkAction(stage,action){
-    if(bulkActionBusy)return;const items=selectedBulkItems(stage),input={};
-    if(action==='driveTest'){input.result=$('bulkResult')?.value;input.notes=$('bulkNotes')?.value||'';if(!input.result){$('bulkError').textContent='Choose a Drive Test result.';$('bulkError').classList.remove('hidden');return;}}
-    if(action==='hire'||action==='returnHired'){input.date=$('bulkDate')?.value||'';if(!input.date){$('bulkError').textContent='Enter the required date.';$('bulkError').classList.remove('hidden');return;}}
-    if(['pipelineNotInterested','hiredNotInterested','reactivate','returnHired'].includes(action)){input.reason=$('bulkReason')?.value.trim()||'';if(!input.reason){$('bulkError').textContent='A reason is required.';$('bulkError').classList.remove('hidden');return;}}
-    if(action==='reactivate'){input.hub=$('bulkHub')?.value||'';input.hubNotes=$('bulkHubNotes')?.value||'';if(!input.hub||(input.hub==='Other'&&!input.hubNotes.trim())){$('bulkError').textContent='Select a valid Hub and enter Other Hub details when required.';$('bulkError').classList.remove('hidden');return;}}
-    if(!items.length){$('bulkError').textContent='The selection is empty. Close this dialog and select candidates again.';$('bulkError').classList.remove('hidden');return;}
-    const button=$('bulkConfirm');buttonProgress(button,'loading','Confirm','Processing…');bulkActionBusy=true;
-    try{
-      const requestId=(window.crypto?.randomUUID?window.crypto.randomUUID():('bulk-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
-      const result=await call('bulkLifecycleAction',action,items,input,requestId);
-      buttonProgress(button,'success','Completed');await new Promise(resolve=>setTimeout(resolve,350));
-      bulkSelections[stage].clear();
-      if(action==='driveTest'){
-        (result.results||[]).filter(r=>r.success).forEach(r=>{const x=DATA.interviews.find(v=>v.rowNumber===Number(r.rowNumber));if(x){x.driveTest=input.result==='Passed'?'لائق':'غير لائق';x.finalResult=x.driveTest;x.feedback=input.result==='Passed'?'Qualified':'Not Qualified';x.isAwaitingDriveTest=false;}});
-        if(DATA.summary)DATA.summary.awaitingDriveTest=DATA.interviews.filter(x=>x.isAwaitingDriveTest).length;
-      }
-      if(action==='addToPipeline'||stage!=='interviews'){LIFECYCLE_STALE_STAGES.add('all');await loadLifecycle(true);}
-      if(PAGE==='candidates')renderCandidatePage();else if(PAGE===stage)renderLifecycleStage(stage,LIFECYCLE_DATA);
-      renderBulkResults(action,result);
-    }catch(e){const error=$('bulkError');if(error){error.textContent=e.message||String(e);error.classList.remove('hidden');}buttonProgress(button,'reset','Confirm '+bulkActionLabel(action));}
-    finally{bulkActionBusy=false;}
-  }
-  function renderBulkResults(action,result){
-    const rows=(result.results||[]).map(r=>`<tr><td>${esc(r.name||'—')}</td><td>${r.success?'<span class="status Qualified">Success</span>':'<span class="status Not-Qualified">Failed</span>'}</td><td>${esc(r.success?(r.message||'Completed'):(r.message||'Operation failed'))}</td></tr>`).join('');
-    $('modalRoot').innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="bulkResultsTitle"><h3 id="bulkResultsTitle">${esc(bulkActionLabel(action))} results</h3><div class="cards" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="metric"><div class="label">Selected</div><div class="value">${fmt(result.totalSelected)}</div></div><div class="metric"><div class="label">Successful</div><div class="value">${fmt(result.successful)}</div></div><div class="metric"><div class="label">Failed</div><div class="value">${fmt(result.failed)}</div></div></div><div class="table-wrap" style="max-height:55vh"><table style="min-width:500px"><thead><tr><th>Candidate</th><th>Result</th><th>Details</th></tr></thead><tbody>${rows}</tbody></table></div><div class="modal-actions"><button class="btn gold" onclick="closeModal()">Close</button></div></section></div>`;
-    setModalFocus();
-  }
   function exportLifecycle(stage){
     const rows=window.lifecycleFilteredRows||[];
     const cfg={pipeline:{headers:['Name','Phone','Hub','Type','Acceptance Date','Status','Expected Joining Date','Last Contact','Call Result'],keys:['name','phone','hub','type','acceptanceDate','status','expectedJoiningDate','lastContact','callResult']},notInterested:{headers:['Name','Phone','Hub','Type','Reason','Acceptance / Follow-up'],keys:['name','phone','hub','type','reason','acceptanceDate']},hired:{headers:['Name','Phone','Hub','Type','Joining Date','Referral'],keys:['name','phone','hub','type','joiningDate','referral']}}[stage];
@@ -1033,46 +931,47 @@ function normalizeMonth(v) {
   function toggleOtherHub(){const other=$('lifeHubInput')?.value==='Other';$('otherHubWrap')?.classList.toggle('hidden',!other);}
   async function openPipelineAdd(row){
     const x=DATA?.interviews?.find(v=>v.rowNumber===row);if(!x)return;
-    if(interviewAlreadyInActivePipeline(x)){notify('Candidate already has an active Pipeline record.');return;}
     const returnPage=PAGE;
     try{await loadLifecycle();if(PAGE!==returnPage)return;
-      openLifeModal('Add to Pipeline',`<div class="notice field full">The Hub will be inherited automatically from this candidate’s original interview record (${esc(x.candidateHub||'No Hub recorded')}). It cannot be overridden here.</div><div class="field full"><label>Other Hub notes</label><div>${esc(x.candidateHubNotes||'—')}</div></div><div class="field full"><label>Transition</label><div>Interview record remains unchanged. Pipeline Acceptance Date will be the transition date.</div></div>`,
-        async()=>{await call('addCandidateToPipeline',row);LIFECYCLE_STALE_STAGES.add('all');let refreshed=true;try{await loadLifecycle(true);}catch(refreshError){refreshed=false;}if(PAGE==='candidates')filterCandidates();else if(PAGE==='pipeline'&&LIFECYCLE_DATA)renderLifecycleStage('pipeline',LIFECYCLE_DATA);notify(refreshed?'Candidate added to Pipeline.':'Candidate added to Pipeline. Refresh failed; use Refresh data to synchronize.');});
+      const defaultHub=LIFECYCLE_DATA?.hubs?.includes(x.candidateHub)?x.candidateHub:'';
+      openLifeModal('Add to Pipeline',`${hubFields(defaultHub,x.candidateHubNotes||'')}<div class="notice">Interview record remains unchanged. Pipeline Acceptance Date will be the transition date.</div>`,
+        async()=>{const hub=$('lifeHubInput').value,notes=$('lifeHubNotes')?.value||'';const result=await call('addCandidateToPipeline',row,hub,notes);const record=DATA.interviews.find(v=>v.rowNumber===row);if(record)record.inPipeline=true;closeModal();lifecycleMarkTargetStale('pipeline');notify('Candidate added to Pipeline.');if(PAGE==='candidates')filterCandidates();});
     }catch(e){showError(e.message);}
   }
   function openLifeModal(titleText,body,saveFn){
+    modalReturnFocus=document.activeElement;
     $('modalRoot').innerHTML=`<div class="modal-backdrop" role="presentation" onclick="if(event.target===this)closeModal()"><section class="modal" style="width:min(650px,100%);max-height:90vh;overflow:auto" role="dialog" aria-modal="true"><h3>${esc(titleText)}</h3><div class="form-grid">${body}</div><div id="lifeModalError" class="error hidden"></div><div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="lifeModalSave">Save</button></div></section></div>`;
-    setModalFocus();
-    $('lifeModalSave').onclick=async()=>{const b=$('lifeModalSave');if(b.disabled)return;buttonProgress(b,'loading','Save','Saving…');try{await saveFn();if($('lifeModalSave')){buttonProgress($('lifeModalSave'),'success','Saved');setTimeout(()=>{if($('lifeModalSave')===b)closeModal();},650);}}catch(e){$('lifeModalError').textContent=e.message;$('lifeModalError').classList.remove('hidden');buttonProgress(b,'reset','Save');}};
+    const first=$('modalRoot').querySelector('input:not([disabled]),select,textarea,button');if(first)first.focus();
+    $('lifeModalSave').onclick=async()=>{const b=$('lifeModalSave');b.disabled=true;b.innerHTML='<span class="save-progress">Saving…</span>';b.setAttribute('aria-busy','true');try{await saveFn();}catch(e){$('lifeModalError').textContent=e.message;$('lifeModalError').classList.remove('hidden');b.disabled=false;b.removeAttribute('aria-busy');b.textContent='Save';}};
   }
   function editPipeline(row){
     const x=LIFECYCLE_DATA.pipeline.find(r=>r.rowNumber===row);if(!x)return;
     const field=(id,label,value='')=>`<div class="field"><label>${label}</label><input id="life_${id}" value="${esc(value)}"></div>`;
     openLifeModal('Edit Pipeline Candidate',`${hubFields(x.hub,x.hubNotes)}<div class="field"><label>Status</label><select id="life_status">${['Waiting for hiring docs to be sent','Might be Ready','pending ( Still Preparing )','Ready to Sign'].map(v=>`<option ${x.status===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>${field('expected','Expected Joining Date',x.expectedJoiningDate)}${field('last','Last Contact',x.lastContact)}${field('call','Call Result',x.callResult)}${field('feedback','Feedback',x.feedback)}`,
-      async()=>{const patch={hub:$('lifeHubInput').value,hubNotes:$('lifeHubNotes')?.value||'',status:$('life_status').value,expectedJoiningDate:$('life_expected').value,lastContact:$('life_last').value,callResult:$('life_call').value,feedback:$('life_feedback').value};await call('updatePipelineCandidate',row,patch);lifecyclePatchLocal('pipeline',row,patch);});
+      async()=>{const patch={hub:$('lifeHubInput').value,hubNotes:$('lifeHubNotes')?.value||'',status:$('life_status').value,expectedJoiningDate:$('life_expected').value,lastContact:$('life_last').value,callResult:$('life_call').value,feedback:$('life_feedback').value};await call('updatePipelineCandidate',row,patch);closeModal();lifecyclePatchLocal('pipeline',row,patch);});
   }
   function openNotInterested(stage,row){
     openLifeModal('Move to Not Interested',`<div class="field full"><label>Reason *</label><textarea id="lifeReason" required></textarea></div>`,
-      async()=>{const reason=$('lifeReason').value.trim();if(!reason)throw new Error('Reason is required.');await call(stage==='pipeline'?'movePipelineToNotInterested':'moveHiredToNotInterested',row,reason);lifecycleRemoveLocal(stage,row);lifecycleMarkTargetStale('notInterested');});
+      async()=>{const reason=$('lifeReason').value.trim();if(!reason)throw new Error('Reason is required.');await call(stage==='pipeline'?'movePipelineToNotInterested':'moveHiredToNotInterested',row,reason);closeModal();lifecycleRemoveLocal(stage,row);lifecycleMarkTargetStale('notInterested');});
   }
   function openHire(row){
     openLifeModal('Confirm Hiring',`<div class="field"><label>Joining Date *</label><input id="lifeJoiningDate" type="date" required></div>`,
-      async()=>{const d=$('lifeJoiningDate').value;if(!d)throw new Error('Joining Date is required.');await call('hirePipelineCandidate',row,d);lifecycleRemoveLocal('pipeline',row);lifecycleMarkTargetStale('hired');});
+      async()=>{const d=$('lifeJoiningDate').value;if(!d)throw new Error('Joining Date is required.');await call('hirePipelineCandidate',row,d);closeModal();lifecycleRemoveLocal('pipeline',row);lifecycleMarkTargetStale('hired');});
   }
   function openReturnHired(row){
     const x=LIFECYCLE_DATA?.hired?.find(r=>r.rowNumber===row);if(!x)return;
     openLifeModal('Return Hired Candidate to Pipeline',`${hubFields(x.hub,x.hubNotes)}<div class="field"><label>New Expected Joining Date *</label><input id="lifeExpectedReturn" type="date" required></div><div class="field full"><label>Reason *</label><textarea id="lifeReturnReason" required></textarea></div>`,
-      async()=>{const d=$('lifeExpectedReturn').value,reason=$('lifeReturnReason').value.trim();if(!d||!reason)throw new Error('Expected Joining Date and reason are required.');await call('returnHiredToPipeline',row,d,reason);lifecycleRemoveLocal('hired',row);lifecycleMarkTargetStale('pipeline');});
+      async()=>{const d=$('lifeExpectedReturn').value,reason=$('lifeReturnReason').value.trim();if(!d||!reason)throw new Error('Expected Joining Date and reason are required.');await call('returnHiredToPipeline',row,d,reason);closeModal();lifecycleRemoveLocal('hired',row);lifecycleMarkTargetStale('pipeline');});
   }
   function openReactivate(row){
     const x=LIFECYCLE_DATA.notInterested.find(r=>r.rowNumber===row);if(!x)return;
     openLifeModal('Reactivate Candidate',`${hubFields(x.hub,x.hubNotes)}<div class="field full"><label>Reactivation reason *</label><textarea id="lifeReason"></textarea></div>`,
-      async()=>{const reason=$('lifeReason').value.trim();if(!reason)throw new Error('Reactivation reason is required.');await call('reactivateNotInterested',row,$('lifeHubInput').value,$('lifeHubNotes')?.value||'',reason);lifecycleMarkTargetStale('pipeline');});
+      async()=>{const reason=$('lifeReason').value.trim();if(!reason)throw new Error('Reactivation reason is required.');await call('reactivateNotInterested',row,$('lifeHubInput').value,$('lifeHubNotes')?.value||'',reason);closeModal();lifecycleMarkTargetStale('pipeline');});
   }
   function openHubEdit(stage,row){
     const rows=LIFECYCLE_DATA[stage]||[],x=rows.find(r=>r.rowNumber===row);if(!x)return;
     openLifeModal('Update Candidate Hub',hubFields(x.hub,x.hubNotes),
-      async()=>{const hub=$('lifeHubInput').value,hubNotes=$('lifeHubNotes')?.value||'';await call('updateLifecycleHub',stage,row,hub,hubNotes);lifecyclePatchLocal(stage,row,{hub,hubNotes});});
+      async()=>{const hub=$('lifeHubInput').value,hubNotes=$('lifeHubNotes')?.value||'';await call('updateLifecycleHub',stage,row,hub,hubNotes);closeModal();lifecyclePatchLocal(stage,row,{hub,hubNotes});});
   }
 
 </script>
