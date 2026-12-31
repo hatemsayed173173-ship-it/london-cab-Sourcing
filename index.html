@@ -29,7 +29,6 @@
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px;flex-wrap:wrap}
     .top-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
     .user-identity{font-size:12px;color:var(--muted);margin-right:8px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
     .btn{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--ink);color:var(--surface);transition:transform .18s var(--ease),filter .18s,background .18s,border-color .18s,opacity .18s}
     .btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}.btn:active:not(:disabled){transform:scale(.97)}
     .btn:disabled{opacity:.45}
@@ -37,13 +36,11 @@
     .btn.light{background:transparent;color:var(--ink);border-color:var(--line)}.btn.light:hover:not(:disabled){background:var(--surface2)}
     .btn.small{padding:5px 10px;font-size:11.5px;border-radius:8px;background:var(--surface2);color:var(--ink)}
     .btn.small:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
-    /* Button-to-progress */
     .btn::before{content:'';position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(var(--p,0));background:rgba(0,0,0,.24);opacity:0;transition:transform .25s linear,opacity .2s}
     .btn.light::before,.btn.small::before{background:color-mix(in srgb,var(--accent) 28%,transparent)}
     .btn::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:currentColor;opacity:0;transition:width .25s linear,opacity .2s}
     .btn.in-progress,.btn.in-progress:disabled{opacity:1;cursor:progress;min-width:130px}
     .btn.in-progress::before{opacity:1}.btn.in-progress::after{opacity:.8}
-
     .panel,.metric{background:var(--surface);border:1px solid var(--line);border-radius:16px}
     .panel{padding:18px;margin-bottom:16px;min-width:0}
     .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
@@ -51,7 +48,6 @@
     .metric{padding:16px;transition:border-color .2s,transform .25s var(--ease)}.metric:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
     .metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:4px;overflow-wrap:anywhere}.metric .hint{font-size:11px;color:var(--muted)}
     .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.chart{width:100%;height:285px}
-
     .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:flex-end}
     .field{display:flex;flex-direction:column;gap:5px;min-width:150px;flex:1}
     .field>label{font-size:12px;font-weight:600;color:var(--muted)}.field small{color:var(--muted)}
@@ -62,12 +58,11 @@
     input[type=checkbox]{accent-color:var(--accent)}.row-select{width:16px;height:16px;cursor:pointer}
     .filter-dropdown{position:relative;min-width:170px;flex:1}.filter-dropdown summary{list-style:none;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.filter-dropdown summary::-webkit-details-marker{display:none}
     .filter-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:240px;z-index:60;max-height:280px;overflow-y:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0002}
-    .filter-dropdown[open] .filter-menu{position:fixed;top:auto;left:auto;width:280px;max-width:calc(100vw - 24px);z-index:200;animation:pop .2s var(--ease)}
+    .filter-dropdown[open] .filter-menu{visibility:hidden}
+    .filter-dropdown.filter-ready[open] .filter-menu{visibility:visible}
     .filter-menu label{display:flex;gap:9px;align-items:center;padding:7px 6px;font-size:12px;border-radius:7px;cursor:pointer}.filter-menu label:hover{background:var(--surface2)}
     .filter-actions{display:flex;gap:6px;padding-bottom:7px;margin-bottom:4px;border-bottom:1px solid var(--line)}
     .filter-actions button{border:0;background:var(--surface2);border-radius:7px;padding:4px 9px;font-size:11px}
-
-    /* Search expand */
     .search-expand{display:flex;align-items:center;width:40px;height:40px;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden;transition:width .42s var(--ease),border-color .25s,box-shadow .25s}
     .search-expand.expanded{width:min(320px,100%);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
     .search-expand button{flex:0 0 38px;height:38px;border:0;background:none;display:grid;place-items:center;color:var(--muted)}
@@ -75,7 +70,6 @@
     .search-expand input{flex:1;min-width:0;width:0;border:0;outline:0;background:none;opacity:0;pointer-events:none;transition:opacity .25s}
     .search-expand.expanded input{opacity:1;pointer-events:auto}
     .search-expand .search-close{visibility:hidden}.search-expand.expanded .search-close{visibility:visible}
-
     .table-wrap{overflow:auto;max-height:70vh;max-width:100%;border:1px solid var(--line);border-radius:12px}
     table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
     th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12.5px}
@@ -91,7 +85,6 @@
     .link{border:0;background:none;padding:0;color:var(--ink);font-weight:600}.link:hover{color:var(--accent)}
     .flag-blacklisted,.flag-exceptional,.flag-special-request{display:inline-block;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:700;color:#fff;background:#b00020}.flag-exceptional{background:#15803d}.flag-special-request{background:#2563eb}
     .flag-control{display:inline-flex;gap:5px;align-items:center}.flag-control select{max-width:110px;border:1px solid var(--line);border-radius:7px;padding:4px;background:var(--surface);font-size:11px}
-
     .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 13px;font-size:12px;font-weight:600;transition:all .2s}.chip:hover{border-color:var(--accent)}
     .dashboard-tabs .chip.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
     .bulk-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;transition:border-color .25s,background .25s}
@@ -108,12 +101,9 @@
     .funnel{display:flex;flex-direction:column;gap:6px;max-width:820px;margin:14px auto 0}
     .funnel-row{display:grid;justify-items:center;align-self:center;padding:10px;border-radius:12px;color:#fff;background:var(--accent);animation:grow .6s var(--ease) both;transform-origin:center}
     .funnel-row strong{font-size:21px;line-height:1.2}.funnel-row small{font-size:10px}.stage-1{width:100%}.stage-2{width:82%;filter:brightness(.93)}.stage-3{width:64%;filter:brightness(.86)}.stage-4{width:46%;background:var(--green)}
-
     .auth-screen{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
     .auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:32px;text-align:center;animation:rise .5s var(--ease)}
     .auth-brand{font-weight:800;letter-spacing:.1em;color:var(--accent);margin-bottom:12px}.auth-error{margin-top:14px;color:var(--red);font-size:13px}
-
-    /* Stage the focus: the page steps back, the dialog takes the stage */
     .main,.sidebar{transition:transform .42s var(--ease),filter .42s var(--ease)}
     body.staged{overflow:hidden}
     body.staged .main,body.staged .sidebar{transform:scale(.965);filter:blur(4px) saturate(.6) brightness(.85)}
@@ -125,12 +115,10 @@
     .result-list{max-height:40vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
     .result-row{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px}.result-row:last-child{border:0}
     .result-row b.ok{color:var(--green)}.result-row b.bad{color:var(--red)}.result-row b.skip{color:var(--muted)}
-
     .toast{position:fixed;left:50%;bottom:24px;z-index:150;max-width:min(440px,calc(100vw - 32px));padding:11px 18px;border-radius:99px;background:var(--ink);color:var(--surface);box-shadow:0 12px 36px #0004;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .35s var(--ease)}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .sync-pill{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 36px #0003;animation:rise .4s var(--ease)}
     .sync-close{border:0;background:none;width:26px;height:26px}
-
     .enter>*{animation:rise .45s var(--ease) both}.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(n+4){animation-delay:.14s}
     [data-dash-panel]:not(.hidden){animation:rise .4s var(--ease)}
     #candidateTable tbody tr,#lifeTable tbody tr{animation:fade .3s both}
@@ -141,12 +129,35 @@
     @keyframes grow{from{opacity:0;transform:scaleX(.6)}}
     @keyframes slide{from{background-position:-150% 0}to{background-position:250% 0}}
     @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-
     @media(max-width:1050px){.grid2{grid-template-columns:1fr}.main{padding:22px}.form-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:767px){.sidebar{position:sticky;top:0;width:100%;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}.brand small{display:none}.mobile-menu{display:block;border:1px solid var(--line);background:none;border-radius:9px;padding:6px 12px}.nav{display:none;flex-basis:100%}.nav.nav-open{display:flex;animation:pop .25s var(--ease)}.main{width:100%;margin:0;padding:16px}.user-identity{flex-basis:100%}
       .interview-table th:nth-child(3),.interview-table td:nth-child(3){position:static}}
     @media(max-width:520px){.form-grid{grid-template-columns:1fr}.toolbar .field{min-width:100%}.search-expand.expanded{width:100%}.modal{padding:16px}.panel{padding:13px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+    /* ============ NEW: Glass Popover & Kebab ============ */
+    .glass-menu{position:fixed;z-index:1000;min-width:220px;max-width:min(320px,calc(100vw - 20px));padding:8px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 18px 50px rgba(15,23,42,.18),inset 0 1px 0 rgba(255,255,255,.7);transform-origin:top right;transition:opacity .16s var(--ease),transform .16s var(--ease)}
+    .dark-mode .glass-menu{background:rgba(23,24,27,.82);border-color:rgba(255,255,255,.12);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+    .glass-menu[hidden]{display:none}
+    .glass-menu:not(.open){opacity:0;transform:translateY(-4px) scale(.98)}
+    .glass-menu.open{opacity:1;transform:none}
+    .menu-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:11px;color:var(--ink);font-size:13px;font-weight:600}
+    .menu-item:hover{background:rgba(0,0,0,.05)}
+    .dark-mode .menu-item:hover{background:rgba(255,255,255,.06)}
+    .menu-sep{height:1px;background:var(--line);margin:6px 4px}
+    .kebab-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);font-weight:800;line-height:1;padding:0;flex:0 0 auto}
+    .kebab-btn:hover{background:var(--surface2);color:var(--ink)}
+    .kebab-btn[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+    /* ============ NEW: Dashboard insights cards ============ */
+    .dash-insights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+    .glass-card{padding:16px;border:1px solid rgba(255,255,255,.6);border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(15,23,42,.08)}
+    .dark-mode .glass-card{background:rgba(23,24,27,.72);border-color:rgba(255,255,255,.1)}
+    .kpi{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .kpi-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+    .kpi-sub{font-size:12px;color:var(--muted);margin-top:4px}
+    @media(max-width:900px){.dash-insights{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.dash-insights{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -186,6 +197,11 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="syncPill" class="sync-pill hidden"><span>New sheet data available</span><button class="btn gold" onclick="refreshData()">Refresh</button><button class="sync-close" aria-label="Dismiss notification" onclick="dismissSyncNotice()">×</button></div>
 <div id="modalRoot"></div>
+<div id="driverActionsMenu" class="glass-menu" role="menu" hidden>
+  <button class="menu-item" data-driver-action="edit" role="menuitem">✎ Edit</button>
+  <button class="menu-item" data-driver-action="flag" role="menuitem">⚑ Flag</button>
+  <button class="menu-item" data-driver-action="hub" role="menuitem">📍 Edit Hub</button>
+</div>
 <script>
   let versionCheckInFlight=false;
   let APP_USER=null, DATA=null, PAGE='dashboard', chartsReady=false, pendingVersion='', dismissedVersion='', filteredInterviews=[], tablePage=1, pageSize=25, searchTimer=null, formDirty=false;
@@ -207,7 +223,6 @@
     }).replace(/\D/g,'');
     return /^01[0125]\d{8}$/.test(digits)?digits.slice(1):digits;
   }
-  // ===== Display labels (the sheet keeps its original values) =====
   const LABELS={'لائق':'Passed','غير لائق':'Failed','في انتظار اختبار السواقة':'Awaiting drive test','في انتظار اختبار القيادة':'Awaiting drive test','لم يجتاز الاختبار التقني':'Failed technical interview','رفض اختبار قيادة':'Failed drive test','لائق مؤقتاً لحين اختبار القيادة':'Passed pending drive test','عالي':'Higher education','فوق المتوسط':'Above intermediate','متوسط':'Intermediate','أقل من المتوسط':'Below intermediate','بدون مؤهل':'No qualification','غير مسجل':'Not recorded','اولي':'First class','اولى':'First class','أولى':'First class','ثانية':'Second class','ثالثة':'Third class','ثالثه':'Third class','خاصة':'Private','دولية':'International','Qualified':'Passed','Not Qualified':'Failed','Waiting for Drive Test':'Awaiting drive test','No Feedback':'Not evaluated','Waiting List':'Waiting list','Referal':'Referral','Ad':'Ad','old employee':'Former employee'};
   const L=v=>LABELS[String(v??'').trim()]||String(v??'');
   const DRIVE_WAITING=['في انتظار اختبار السواقة','في انتظار اختبار القيادة'];
@@ -217,7 +232,6 @@
   const can=p=>!!APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes(p));
   const delay=ms=>new Promise(r=>setTimeout(r,ms));
 
-  // ===== Button to progress =====
   function startProgress(btn,label='Saving…'){
     const original=btn.innerHTML;let p=.06;
     btn.disabled=true;btn.classList.add('in-progress');btn.setAttribute('aria-busy','true');btn.textContent=label;btn.style.setProperty('--p',p);
@@ -230,7 +244,6 @@
     };
   }
 
-  // ===== Stage the focus (all dialogs) =====
   let modalReturnFocus=null,modalBusy=false,modalOnClose=null;
   function showModal(html){
     if(!$('modalRoot').firstElementChild)modalReturnFocus=document.activeElement;
@@ -265,7 +278,6 @@
     });
   }
 
-  // ===== Search expand =====
   function searchBox(id,handler,value=''){
     return `<div class="search-expand ${value?'expanded':''}"><button type="button" aria-label="Search" onclick="openSearch(this)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><input id="${id}" dir="auto" autocomplete="off" aria-label="Search name or phone" placeholder="Search name or phone" value="${esc(value)}" ${value?'':'tabindex="-1"'} oninput="${handler}" onkeydown="if(event.key==='Escape')closeSearch(this)" onblur="if(!this.value)collapseSearch(this)"><button type="button" class="search-close" aria-label="Clear search" onmousedown="event.preventDefault()" onclick="closeSearch(this)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
   }
@@ -273,7 +285,6 @@
   function collapseSearch(input){input.closest('.search-expand').classList.remove('expanded');input.tabIndex=-1;}
   function closeSearch(el){const input=el.closest('.search-expand').querySelector('input');if(input.value){input.value='';input.dispatchEvent(new Event('input'));}collapseSearch(input);input.blur();}
 
-  // ===== Keep filters while re-rendering the same page =====
   function captureFilters(){
     const s={values:{},checked:[]};
     document.querySelectorAll('#content .toolbar input[id],#content .toolbar select[id],#pageSize').forEach(el=>s.values[el.id]=el.value);
@@ -294,8 +305,7 @@
     return `${y}-${m}-${d}`;
   }
   let AUTH_SESSION_TOKEN = sessionStorage.getItem('londonCabAuthSession') || '';
-  // Set these two public configuration values before publishing on GitHub Pages.
-const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.googleusercontent.com';
+  const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.googleusercontent.com';
   const API_ENDPOINT = 'https://damp-frost-3fd6.hatem-sayed173173.workers.dev/';
   async function apiRequest(payload){
     if(!API_ENDPOINT || API_ENDPOINT.startsWith('PASTE_')) throw new Error('API endpoint is not configured.');
@@ -384,6 +394,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
   async function updateFlagFromSelect(row,flag,el){const record=DATA.interviews.find(x=>x.rowNumber===row);const note=record?.flagNote||'';if(flag==='Blacklisted'&&!await confirmDialog('Blacklist this driver?',`${record?.name||'This driver'} will be blocked from new interviews.`,'Blacklist')){el.value=record?.candidateFlag||'';return;}el.disabled=true;try{await call('updateCandidateFlag',row,flag,note);const key=record?.normalizedPhone||record?.phoneKey||record?.phone;DATA.interviews.forEach(x=>{if(x.rowNumber===row||((x.normalizedPhone||x.phoneKey||x.phone)===key)){x.candidateFlag=flag;x.flagNote=note;}});if(PAGE==='candidates')filterCandidates(true);else renderPage();}catch(e){notify(e.message);el.disabled=false;}}
   function status(s){const key={'لائق':'Qualified','Passed':'Qualified','غير لائق':'Not Qualified','Failed':'Not Qualified'}[s]||(DRIVE_WAITING.includes(s)?'Waiting for Drive Test':s);return `<span class="status ${esc(String(key).replace(/\s/g,'-'))}">${esc(s?L(s):'—')}</span>`;}
   function renderPage(){if(!DATA)return;if(PAGE==='settings')settingsPage();if(PAGE==='dashboard')dashboard();if(PAGE==='candidates')candidatesPage();if(PAGE==='profiles')profilesPage();if(PAGE==='reports')reportsPage();if(PAGE==='pipeline')pipelinePage();if(PAGE==='notInterested')notInterestedPage();if(PAGE==='hired')hiredPage();if(PAGE==='add')addForm();if(PAGE==='profile'&&window.currentProfilePhone)showProfile(window.currentProfilePhone,window.profileReturnPage);}
+
   let dashboardFiltered=null;
   let DASH_CATEGORY='interviews';
   function dashboardCategory(category){
@@ -454,7 +465,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       drawBarChart('notInterestedReasonChart','Records',countBy(ni.filter(r=>{const v=String(r.reason||'').trim().toLowerCase();return v&&v!=='no reason'&&v!=='no reason provided'&&v!=='no reason.';}),'reason').slice(0,10));
       drawBarChart('notInterestedTypeChart','Records',countBy(ni,'type'));
     }
-
   }
   function dashboard(){
     title('Dashboard','Recruitment performance overview');
@@ -472,7 +482,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
         <button class="chip" data-dash-category="hiring" onclick="dashboardCategory('hiring')">Hiring</button>
         <button class="chip" data-dash-category="notInterested" onclick="dashboardCategory('notInterested')">Not Interested</button>
       </div>
-      <section data-dash-panel="interviews"><div id="dashboardMetrics"></div><section class="panel"><h3>Recruitment Funnel</h3><div id="lifecycleFunnel"></div></section><div class="grid2"><section class="panel"><h3>Interview Results</h3><div id="interviewsResultsChart" class="chart"></div></section><section class="panel"><h3>Recruitment Sources</h3><div id="sourceChart" class="chart"></div></section></div><section class="panel"><h3>Interview Trend</h3><div id="interviewsTrendChart" class="chart"></div></section></section>
+      <section data-dash-panel="interviews"><div id="dashboardMetrics"></div><section class="panel"><h3>Recruitment Funnel</h3><div id="lifecycleFunnel"></div></section><div class="grid2"><section class="panel"><h3>Interview Results</h3><div id="interviewsResultsChart" class="chart"></div></section><section class="panel"><h3>Recruitment Sources</h3><div id="sourceChart" class="chart"></div></section></div><div class="grid2"><section class="panel"><h3>Aging — Pending Drive Tests</h3><div id="agingChart" class="chart"></div></section><section class="panel"><h3>Source Quality</h3><div id="sourceQualityChart" class="chart"></div></section></div><section class="panel"><h3>Interview Trend</h3><div id="interviewsTrendChart" class="chart"></div></section></section>
       <section data-dash-panel="pipeline" class="hidden"><div class="cards" id="pipelineMetrics"></div><div class="grid2"><section class="panel"><h3>Acceptance Trend</h3><div id="pipelineTrendChart" class="chart"></div></section><section class="panel"><h3>Pipeline Status</h3><div id="pipelineStatusChart" class="chart"></div></section></div><div class="grid2"><section class="panel"><h3>Pipeline by Hub</h3><div id="pipelineHubChart" class="chart"></div></section><section class="panel"><h3>Expected Joining Dates</h3><div id="pipelineExpectedJoiningTable"></div></section></div></section>
       <section data-dash-panel="hiring" class="hidden"><div class="cards" id="hiringMetrics"></div><div class="grid2"><section class="panel"><h3>Hiring Trend</h3><div id="hiringTrendChart" class="chart"></div></section><section class="panel"><h3>Hires by Hub</h3><div id="hiringHubChart" class="chart"></div></section></div><section class="panel"><h3>Hires by Type</h3><div id="hiringTypeChart" class="chart"></div></section></section>
       <section data-dash-panel="notInterested" class="hidden"><div class="cards" id="notInterestedMetrics"></div><div class="grid2"><section class="panel"><h3>Not Interested Trend</h3><div id="notInterestedTrendChart" class="chart"></div></section><section class="panel"><h3>Most Common Reasons</h3><div id="notInterestedReasonChart" class="chart"></div></section></div><section class="panel"><h3>Not Interested by Type</h3><div id="notInterestedTypeChart" class="chart"></div></section></section>`;
@@ -485,7 +495,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     ['dashSource','dashResult'].forEach(id=>setFilterAll(id,false));if($('dashPipelineStatus'))$('dashPipelineStatus').value='';
     applyDashboardFilters();
   }
-
   function dashboardPreset(which){
     resetDashboardFilters();
     if(which==='drive'){setFilterAll('dashResult',false);const box=document.querySelector('[data-filter-id="dashResult"][value="Waiting for Drive Test"]');if(box)box.checked=true;filterSelectionChanged('dashResult');}
@@ -529,6 +538,34 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       ['This Year vs Last Year',yearCount,`Last year: ${fmt(lastYearCount)}`]
     ];
     $('dashboardMetrics').innerHTML=`<div class="cards">${kpis.filter(k=>k[0]!=='Waiting More Than 7 Days'&&k[0]!=='Unique Candidates').map(k=>`<div class="metric"><div class="label">${esc(k[0])}</div><div class="value">${typeof k[1]==='number'?fmt(k[1]):esc(k[1])}</div><div class="hint">${esc(k[2])}</div></div>`).join('')}</div>`;
+
+    // NEW: Aging + Source Quality + Data Quality
+    const waiting=arr.filter(isAwaitingDrive);
+    const nowTs=Date.now();
+    const agingBuckets={'0-3 days':0,'4-7 days':0,'8-14 days':0,'15+ days':0,'Unknown':0};
+    waiting.forEach(x=>{
+      const ts=Number(x.dateTimestamp);
+      if(!ts)return agingBuckets['Unknown']++;
+      const days=Math.floor((nowTs-ts)/86400000);
+      if(days<=3)agingBuckets['0-3 days']++;
+      else if(days<=7)agingBuckets['4-7 days']++;
+      else if(days<=14)agingBuckets['8-14 days']++;
+      else agingBuckets['15+ days']++;
+    });
+    const sourceQuality={};
+    arr.forEach(x=>{
+      const s=L(x.source)||'Blank';
+      const o=sourceQuality[s]||{total:0,technicalPassed:0,drivePassed:0,qualified:0};
+      o.total++;
+      if(x.originalFeedback==='لائق')o.technicalPassed++;
+      if(x.driveTest==='لائق')o.drivePassed++;
+      if(x.feedback==='Qualified')o.qualified++;
+      sourceQuality[s]=o;
+    });
+    const sourceQualityRows=Object.entries(sourceQuality).map(([s,o])=>({source:s,...o})).sort((a,b)=>b.total-a.total);
+    const dataQualityIssues={missingPhone:DATA.summary?.interviewsWithoutPhone||0,invalidDates:DATA.summary?.invalidDates||0,duplicateCandidates:DATA.summary?.candidatesWithMultipleInterviews||0,flagged:arr.filter(x=>x.candidateFlag||x.flagNote).length,blacklisted:(DATA.candidates||[]).filter(c=>c.candidateFlag==='Blacklisted').length};
+    window.dashboardInsights={agingBuckets,sourceQualityRows,dataQualityIssues};
+
     const fromTs=from||0,toTs=to||Infinity;
     const life=LIFECYCLE_DATA||{pipeline:[],notInterested:[],hired:[]};
     const inDateRange=ts=>(!fromTs||Number(ts||0)>=fromTs)&&(!to||Number(ts||0)<=toTs);
@@ -545,14 +582,13 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     $('pipelineMetrics').innerHTML=`${metric('Pipeline records',dashboardLifecycleFiltered.pipeline.length)}`;
     $('hiringMetrics').innerHTML=`${metric('Hired records',dashboardLifecycleFiltered.hired.length)}`;
     $('notInterestedMetrics').innerHTML=`${metric('Not Interested records',dashboardLifecycleFiltered.notInterested.length)}`;
-    const waiting=arr.filter(x=>x.feedback==='Waiting for Drive Test');
-    const now=Date.now(), aging=waiting.filter(x=>x.dateTimestamp&&now-x.dateTimestamp>7*86400000);
-    if($('agingCallout')) $('agingCallout').innerHTML=waiting.length?`<div class="metric"><div class="label">Waiting for Drive Test</div><div class="value">${fmt(waiting.length)}</div><div class="hint">${fmt(aging.length)} interviews older than 7 days</div></div><button class="btn gold" style="margin-top:12px" onclick="navigate('candidates');setTimeout(()=>applyPreset('drive'),0)">Review waiting candidates</button>`:'<div class="empty">No candidates are currently waiting for a drive test.</div>';
+    const waiting2=arr.filter(x=>x.feedback==='Waiting for Drive Test');
+    const aging2=waiting2.filter(x=>x.dateTimestamp&&now-x.dateTimestamp>7*86400000);
+    if($('agingCallout')) $('agingCallout').innerHTML=waiting2.length?`<div class="metric"><div class="label">Waiting for Drive Test</div><div class="value">${fmt(waiting2.length)}</div><div class="hint">${fmt(aging2.length)} interviews older than 7 days</div></div><button class="btn gold" style="margin-top:12px" onclick="navigate('candidates');setTimeout(()=>applyPreset('drive'),0)">Review waiting candidates</button>`:'<div class="empty">No candidates are currently waiting for a drive test.</div>';
     if($('latestInterviewTable')) $('latestInterviewTable').innerHTML=interviewTable(arr.slice().sort((a,b)=>b.dateTimestamp-a.dateTimestamp||b.rowNumber-a.rowNumber).slice(0,10));
     drawCharts();
     drawDashboardLifecycleCharts();
   }
-
 
   function downloadCsv(filename,headers,rows){
     const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
@@ -571,7 +607,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       downloadCsv('London_Cab_Dashboard_'+stage+'.csv',headers,rows.map(r=>keys.map(k=>r[k])));
     }
   }
-
   function waitingCountOver7_(arr){const cutoff=Date.now()-7*86400000;return arr.filter(x=>x.feedback==='Waiting for Drive Test'&&x.dateTimestamp&&x.dateTimestamp<cutoff).length;}
   function drawCharts(){
     if(!chartsReady)return;
@@ -588,6 +623,23 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
     const dt=google.visualization.arrayToDataTable([['Source','Interviews'],...sources]);
     if($('sourceChart')&&!$('sourceChart').closest('.hidden')) new google.visualization.BarChart($('sourceChart')).draw(dt,chartTheme({legend:{position:'none'},bars:'horizontal',chartArea:{width:'72%',height:'82%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10}}}));
     const monthly={};arr.forEach(x=>{const t=Number(x.dateTimestamp)||0;if(!t)return;const d=new Date(t),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');monthly[k]=(monthly[k]||0)+1;});const trendRows=Object.keys(monthly).sort().slice(-12).map(k=>[k,monthly[k]]);['trendChart','interviewsTrendChart'].forEach(id=>{if($(id)&&!$(id).closest('.hidden')){const trend=google.visualization.arrayToDataTable([['Month','Interviews'],...trendRows]);new google.visualization.LineChart($(id)).draw(trend,chartTheme({legend:{position:'none'},curveType:'function',pointSize:4,chartArea:{width:'88%',height:'75%'},hAxis:{textStyle:{fontSize:10}},vAxis:{minValue:0,textStyle:{fontSize:10}}}));}});
+
+    // NEW: Aging + Source Quality charts
+    const ins=window.dashboardInsights;
+    if(ins){
+      const agingRows=Object.entries(ins.agingBuckets).filter(([k,v])=>v>0);
+      const agingEl=$('agingChart');
+      if(agingEl&&!agingEl.closest('.hidden')&&agingRows.length){
+        const adt=google.visualization.arrayToDataTable([['Days waiting','Count'],...agingRows]);
+        new google.visualization.ColumnChart(agingEl).draw(adt,chartTheme({legend:{position:'none'},colors:['#3b82f6'],chartArea:{width:'75%',height:'78%'},hAxis:{textStyle:{fontSize:11}},vAxis:{minValue:0,textStyle:{fontSize:10},gridlines:{count:4}}}));
+      }
+      const sqEl=$('sourceQualityChart');
+      if(sqEl&&!sqEl.closest('.hidden')&&ins.sourceQualityRows.length){
+        const rows2=ins.sourceQualityRows.slice(0,9);
+        const sqdt=google.visualization.arrayToDataTable([['Source','Total','Technical Passed','Qualified'],...rows2.map(r=>[r.source,r.total,r.technicalPassed,r.qualified])]);
+        new google.visualization.ColumnChart(sqEl).draw(sqdt,chartTheme({legend:{position:'bottom',textStyle:{fontSize:11}},colors:['#94a3b8','#3b82f6','#16a34a'],chartArea:{width:'78%',height:'72%'},hAxis:{textStyle:{fontSize:10}},vAxis:{minValue:0,textStyle:{fontSize:10}}}));
+      }
+    }
   }
   function interviewTable(arr){
     if(!arr.length)return '<div class="empty">No interviews found.</div>';
@@ -597,7 +649,7 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
       const repeat=!!x.normalizedPhone&&repeatPhones.has(x.normalizedPhone);
       const waiting=isAwaitingDrive(x);
       const canEdit=can('interviews');
-      return `<tr class="${repeat?'repeat-row':''}"><td><input class="row-select interview-row-select" type="checkbox" data-row="${x.rowNumber}" ${bulkSelection.has('i:'+x.rowNumber)?'checked':''} onchange="toggleInterviewSelection(${x.rowNumber},this.checked)" aria-label="Select ${esc(x.name||'candidate')}"></td><td>${esc(x.date)}</td><td>${x.normalizedPhone?`<button class="link" onclick="showProfile('${esc(x.normalizedPhone)}')">${esc(x.name||'—')}</button>`:esc(x.name||'—')}</td><td>${esc(x.phone||'—')}</td><td class="x" dir="auto">${esc(x.secondPhone||'—')}</td><td>${flagControl(x.rowNumber,x.candidateFlag)}</td><td class="x" dir="auto">${esc(x.address||'—')}</td><td>${esc(L(x.source)||'—')}</td><td class="x" dir="auto">${esc(L(x.degree)||'—')}</td><td class="x" dir="auto">${esc(L(normalizeLicense(x.license))||'—')}</td><td class="x" dir="auto">${esc(x.sapCode||'—')}</td><td class="x" dir="auto">${esc(x.comment||'—')}</td><td class="x" dir="auto">${esc(x.age||'—')}</td><td class="x" dir="auto">${esc(x.ageScore||'—')}</td><td class="x" dir="auto">${esc(x.englishScore||'—')}</td><td class="x" dir="auto">${esc(x.appearanceScore||'—')}</td><td class="x" dir="auto">${esc(x.behaviorScore||'—')}</td><td class="x" dir="auto">${esc(x.navigationScore||'—')}</td><td class="x" dir="auto">${esc(x.experienceScore||'—')}</td><td class="x" dir="auto">${esc(x.licenseScore||'—')}</td><td class="x" dir="auto">${esc(x.educationScore||'—')}</td><td>${esc(x.totalScore||'—')}</td><td class="x" dir="auto">${status(x.originalFeedback||x.feedback)}</td><td>${esc(L(x.driveTest)||'—')}</td><td>${status(x.feedback)}</td><td class="x" dir="auto">${esc(x.rejectionReason||'—')}</td><td>${esc(x.acceptedAs||'—')}</td><td><div style="display:flex;gap:5px;align-items:center">${canEdit?`<button class="btn small" onclick="editInterview(${x.rowNumber})">Edit</button>`:''}${waiting&&can('driveTest')?`<button class="btn small" onclick="driveTest(${x.rowNumber})">Drive Test</button>`:''}${x.feedback==='Qualified'&&!x.inPipeline&&!activeLifecyclePhones.has(x.normalizedPhone)&&APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('pipeline'))?`<button class="btn small" onclick="openPipelineAdd(${x.rowNumber})">Add to Pipeline</button>`:''}</div></td></tr>`;
+      return `<tr class="${repeat?'repeat-row':''}"><td><input class="row-select interview-row-select" type="checkbox" data-row="${x.rowNumber}" ${bulkSelection.has('i:'+x.rowNumber)?'checked':''} onchange="toggleInterviewSelection(${x.rowNumber},this.checked)" aria-label="Select ${esc(x.name||'candidate')}"></td><td>${esc(x.date)}</td><td>${x.normalizedPhone?`<button class="link" onclick="showProfile('${esc(x.normalizedPhone)}')">${esc(x.name||'—')}</button>`:esc(x.name||'—')}</td><td>${esc(x.phone||'—')}</td><td class="x" dir="auto">${esc(x.secondPhone||'—')}</td><td>${flagBadge(x.candidateFlag)}</td><td class="x" dir="auto">${esc(x.address||'—')}</td><td>${esc(L(x.source)||'—')}</td><td class="x" dir="auto">${esc(L(x.degree)||'—')}</td><td class="x" dir="auto">${esc(L(normalizeLicense(x.license))||'—')}</td><td class="x" dir="auto">${esc(x.sapCode||'—')}</td><td class="x" dir="auto">${esc(x.comment||'—')}</td><td class="x" dir="auto">${esc(x.age||'—')}</td><td class="x" dir="auto">${esc(x.ageScore||'—')}</td><td class="x" dir="auto">${esc(x.englishScore||'—')}</td><td class="x" dir="auto">${esc(x.appearanceScore||'—')}</td><td class="x" dir="auto">${esc(x.behaviorScore||'—')}</td><td class="x" dir="auto">${esc(x.navigationScore||'—')}</td><td class="x" dir="auto">${esc(x.experienceScore||'—')}</td><td class="x" dir="auto">${esc(x.licenseScore||'—')}</td><td class="x" dir="auto">${esc(x.educationScore||'—')}</td><td>${esc(x.totalScore||'—')}</td><td class="x" dir="auto">${status(x.originalFeedback||x.feedback)}</td><td>${esc(L(x.driveTest)||'—')}</td><td>${status(x.feedback)}</td><td class="x" dir="auto">${esc(x.rejectionReason||'—')}</td><td>${esc(x.acceptedAs||'—')}</td><td><div style="display:flex;gap:5px;align-items:center">${waiting&&can('driveTest')?`<button class="btn small" onclick="driveTest(${x.rowNumber})">Drive Test</button>`:''}${x.feedback==='Qualified'&&!x.inPipeline&&!activeLifecyclePhones.has(x.normalizedPhone)&&APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('pipeline'))?`<button class="btn small" onclick="openPipelineAdd(${x.rowNumber})">Add to Pipeline</button>`:''}${canEdit?kebabButton({row:x.rowNumber,stage:'interviews',phone:x.normalizedPhone||x.phone,name:x.name}):''}</div></td></tr>`;
     }).join('')}</tbody></table></div>`;
   }
   function editInterview(row){
@@ -641,7 +693,6 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
         rejectionReason:payload.rejectionReason,comment:payload.comment,englishScore:payload.englishScore,appearanceScore:payload.appearanceScore,
         behaviorScore:payload.behaviorScore,navigationScore:payload.navigationScore,experienceScore:payload.experienceScore,ageScore:editResult.scores?.ageScore??x.ageScore,licenseScore:editResult.scores?.licenseScore??x.licenseScore,educationScore:editResult.scores?.educationScore??x.educationScore,totalScore:editResult.weightedScore??x.totalScore,
         originalFeedback:payload.technicalResult});
-        // Mirrors the server: the drive test only changes when the technical result flips.
         if(payload.technicalResult!=='لائق')Object.assign(x,{driveTest:'لم يجتاز الاختبار التقني',finalResult:'غير لائق',feedback:'Not Qualified'});
         else if(x.driveTest==='لم يجتاز الاختبار التقني')Object.assign(x,{driveTest:DRIVE_WAITING[0],finalResult:'لائق مؤقتاً لحين اختبار القيادة',feedback:'Waiting for Drive Test'});}
       await progress.done();modalBusy=false;closeModal();if(PAGE==='candidates')filterCandidates(true);else renderPage();notify('Interview updated.');
@@ -676,50 +727,52 @@ const GOOGLE_CLIENT_ID = '178125879559-9cmrejlpi10b6d7fhqrheimn8tdobs8k.apps.goo
   function filterDropdown(id,values){values=Array.from(new Set(values));return `<details class="filter-dropdown" id="wrap_${id}" ontoggle="positionFilterMenu(this)"><summary id="summary_${id}">Select values</summary><div class="filter-menu"><div class="filter-actions"><button type="button" onclick="setFilterAll('${id}',true)">Select all</button><button type="button" onclick="setFilterAll('${id}',false)">Clear</button></div>${values.map((v,i)=>`<label><input type="checkbox" data-filter-id="${id}" value="${esc(v)}" onchange="filterSelectionChanged('${id}')"><span>${esc(L(v))}</span></label>`).join('')}</div></details>`;}
   function selectFilter(id,label,values){return `<div class="field"><label>${label}</label>${filterDropdown('f_'+id,values)}</div>`;}
   function positionFilterMenu(details){
-    if(!details?.open)return;
-    const summary=details.querySelector('summary'),menu=details.querySelector('.filter-menu');if(!summary||!menu)return;
-    const r=summary.getBoundingClientRect(),w=Math.min(280,window.innerWidth-24);
-    const left=Math.max(12,Math.min(r.left,window.innerWidth-w-12));
-    const estimated=Math.min(280,menu.scrollHeight||280),below=window.innerHeight-r.bottom-12;
-    const top=below>=Math.min(estimated,180)?r.bottom+5:Math.max(12,r.top-Math.min(estimated,280)-5);
-    menu.style.left=left+'px';menu.style.top=top+'px';menu.style.width=w+'px';
+    if(!details)return;
+    const menu=details.querySelector('.filter-menu');
+    if(!menu)return;
+    if(!details.open){details.classList.remove('filter-ready');menu.style.cssText='';return;}
+    const summary=details.querySelector('summary');
+    if(!summary)return;
+    if(menu.parentElement!==document.body)document.body.appendChild(menu);
+    const r=summary.getBoundingClientRect();
+    const w=Math.min(280,window.innerWidth-24);
+    const gap=10,pad=12,maxH=340;
+    const natural=Math.min(menu.scrollHeight||280,maxH);
+    const spaceBelow=window.innerHeight-r.bottom-gap-pad;
+    const spaceAbove=r.top-gap-pad;
+    const openUp=spaceBelow<natural&&spaceAbove>spaceBelow;
+    const avail=Math.max(140,Math.min(maxH,openUp?spaceAbove:spaceBelow));
+    const h=Math.min(menu.scrollHeight||280,avail);
+    let left=Math.min(r.left,window.innerWidth-w-12);
+    left=Math.max(pad,left);
+    const top=openUp?Math.max(pad,r.top-gap-h):Math.min(window.innerHeight-pad-h,r.bottom+gap);
+    menu.style.position='fixed';
+    menu.style.width=w+'px';
+    menu.style.left=left+'px';
+    menu.style.top=top+'px';
+    menu.style.maxHeight=avail+'px';
+    menu.style.overflowY='auto';
+    menu.style.zIndex='1200';
+    menu.style.visibility='visible';
+    details.classList.add('filter-ready');
   }
   function updateFilterSummary(id){const chosen=selectedValues(id),el=$('summary_'+id);if(el)el.textContent=chosen.length?`${chosen.length} selected: ${chosen.slice(0,2).map(L).join(', ')}${chosen.length>2?'…':''}`:'Select values';}
   function filterSelectionChanged(id){updateFilterSummary(id);if(id.startsWith('f_'))filterCandidates();else if(id.startsWith('dash'))applyDashboardFilters();}
   function setFilterAll(id,on){document.querySelectorAll(`[data-filter-id="${id}"]`).forEach(x=>x.checked=on);filterSelectionChanged(id);}
 
-
   function normalizeSearchDigits_(v){const a='٠١٢٣٤٥٦٧٨٩',e='۰۱۲۳۴۵۶۷۸۹';return String(v||'').replace(/[٠-٩۰-۹]/g,ch=>{const i=a.indexOf(ch);return String(i>=0?i:e.indexOf(ch));}).replace(/\D/g,'');}
-  function normalizeLicense(v) {
-  if (!v) return '';
-  const value = String(v).trim();
-
-  if (['اولي', 'اولى'].includes(value)) return 'أولى';
-  if (['ثالثه', 'ثالثة'].includes(value)) return 'ثالثة';
-
-  return value;
-}
-
-function normalizeMonth(v) {
-  const value = String(v || '').trim().toLowerCase();
-
-  const months = {
-    jan: 'January', january: 'January',
-    feb: 'February', february: 'February',
-    mar: 'March', march: 'March',
-    apr: 'April', april: 'April',
-    may: 'May',
-    jun: 'June', june: 'June',
-    jul: 'July', july: 'July',
-    aug: 'August', august: 'August',
-    sep: 'September', sept: 'September', september: 'September',
-    oct: 'October', october: 'October',
-    nov: 'November', november: 'November',
-    dec: 'December', december: 'December'
-  };
-
-  return months[value] || String(v || '').trim();
-}
+  function normalizeLicense(v){
+    if(!v)return '';
+    const value=String(v).trim();
+    if(['اولي','اولى'].includes(value))return 'أولى';
+    if(['ثالثه','ثالثة'].includes(value))return 'ثالثة';
+    return value;
+  }
+  function normalizeMonth(v){
+    const value=String(v||'').trim().toLowerCase();
+    const months={jan:'January',january:'January',feb:'February',february:'February',mar:'March',march:'March',apr:'April',april:'April',may:'May',jun:'June',june:'June',jul:'July',july:'July',aug:'August',august:'August',sep:'September',sept:'September',september:'September',oct:'October',october:'October',nov:'November',november:'November',dec:'December',december:'December'};
+    return months[value]||String(v||'').trim();
+  }
   function ageGroup(v){let a=Number(v);if(!a)return 'Unknown';if(a<25)return 'Under 25';if(a<=30)return '25–30';if(a<=35)return '31–35';if(a<=40)return '36–40';if(a<=45)return '41–45';if(a<=50)return '46–50';return 'Over 50';}
   function filterCandidates(keepPage=false){
     if(!$('candidateTable'))return;
@@ -738,7 +791,6 @@ function normalizeMonth(v) {
     filteredInterviews.sort((a,b)=>order==='asc'?(a.dateTimestamp-b.dateTimestamp||a.rowNumber-b.rowNumber):(b.dateTimestamp-a.dateTimestamp||b.rowNumber-a.rowNumber));
     if(keepPage!==true)tablePage=1;renderCandidatePage();
   }
-
   function renderCandidatePage(){
     const total=filteredInterviews.length,pages=Math.max(1,Math.ceil(total/pageSize));
     tablePage=Math.min(tablePage,pages);
@@ -753,7 +805,6 @@ function normalizeMonth(v) {
     clearFilters();
     if(which==='drive'){document.querySelectorAll('[data-filter-id="f_feedback"]').forEach(o=>o.checked=o.value==='Waiting for Drive Test');filterSelectionChanged('f_feedback');}
   }
-
   let showAllColumns=false;
   function toggleScoreColumns(){showAllColumns=$('candidateTable').classList.toggle('show-all');$('columnsButton').textContent=showAllColumns?'Fewer columns':'All columns';}
   function interviewExportColumns(){
@@ -771,7 +822,6 @@ function normalizeMonth(v) {
     ['f_source','f_feedback','f_age','f_license','f_acceptedAs'].forEach(id=>setFilterAll(id,false));
     if($('f_dateOrder'))$('f_dateOrder').value='desc';filterCandidates();
   }
-
   function profilesPage(){title('Driver Profiles','Search a driver and view all recorded interviews');$('content').innerHTML=`<section class="panel"><div class="toolbar">${searchBox('profileSearch','searchProfileList()')}<div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="exportProfiles()">Export CSV</button></div></div><div id="profileResults"></div></section>`;searchProfileList();}
   function searchProfileList(){if(!$('profileResults'))return;let q=($('profileSearch').value||'').toLowerCase();let arr=DATA.candidates.filter(c=>(c.displayName+' '+c.phone+' '+c.names.join(' ')).toLowerCase().includes(q)).slice(0,50);window.profileFilteredRows=arr;$('profileResults').innerHTML=arr.length?`<div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Total interviews</th><th>Latest result</th><th>Latest date</th><th></th></tr></thead><tbody>${arr.map(c=>`<tr><td>${esc(c.displayName)}</td><td>${esc(c.phone)}</td><td>${c.totalInterviews}</td><td>${status(c.currentFeedback)}</td><td>${esc(c.latestInterview.date)}</td><td><button class="link" onclick="showProfile('${esc(c.normalizedPhone)}','profiles')">View profile</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching profiles.</div>';}
   function showProfile(phone,sourcePage){window.currentProfilePhone=phone;window.profileReturnPage=sourcePage||PAGE||'profiles';const c=DATA.candidates.find(x=>x.normalizedPhone===phone);if(!c)return;PAGE='profile';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));title('Driver Profile','Complete interview history and latest recorded result');const x=c.latestInterview;$('content').innerHTML=`<section class="panel"><div class="profile-head"><div><div class="profile-name" dir="auto">${esc(c.displayName)}</div><div class="profile-meta">${esc(c.phone)} ${c.names.length>1?' • Names on record: '+esc(c.names.join(', ')):''}</div><div class="profile-kpis"><span>Interviews: <b>${c.totalInterviews}</b></span><span>Current result: ${status(c.currentFeedback)}</span><span>Accepted as: <b>${esc(c.acceptedAs||'—')}</b></span><span>Flag: ${flagControl(x.rowNumber,x.candidateFlag)}</span></div></div><button class="btn light" onclick="navigate(window.profileReturnPage==='candidates'?'candidates':'profiles')">Back</button></div></section>
@@ -789,10 +839,8 @@ function normalizeMonth(v) {
     $('content').innerHTML=`<div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn light" onclick="exportReports()">Export CSV</button></div><div class="cards">${metric('Total interviews',DATA.summary.totalInterviews)}${metric('Unique candidates',DATA.summary.uniqueCandidates)}${metric('Repeat candidates',DATA.summary.candidatesWithMultipleInterviews)}${metric('Interviews without phone',DATA.summary.interviewsWithoutPhone)}${metric('Invalid / blank dates',DATA.summary.invalidDates)}</div>
     <div class="grid2"><section class="panel"><h3>Results</h3>${simpleTable(by('feedback'))}</section><section class="panel"><h3>Recruitment sources</h3>${simpleTable(by('source'))}</section><section class="panel"><h3>Age groups</h3>${simpleTable(Object.entries(age).sort((a,b)=>b[1]-a[1]))}</section><section class="panel"><h3>License types</h3>${simpleTable(by('license').map(([k,v])=>[normalizeLicense(k),v]))}</section><section class="panel"><h3>Interviews by Month &amp; Year</h3>${simpleTable(monthYearRows)}</section></div>`;
   }
-
   function exportProfiles(){const rows=window.profileFilteredRows||[];downloadCsv('London_Cab_Profiles.csv',['Name','Phone','Total interviews','Latest result','Latest date'],rows.map(c=>[c.displayName,c.phone,c.totalInterviews,c.currentFeedback,c.latestInterview?.date]));}
   function exportReports(){const rows=DATA.interviews||[];downloadCsv('London_Cab_Reports_Interviews.csv',['Date','Name','Phone','Source','Interview Result','Accepted as'],rows.map(r=>[r.date,r.name,r.phone,r.source,r.feedback,r.acceptedAs]));}
-
   function simpleTable(rows){return `<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Category</th><th>Interviews</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td dir="auto">${esc(L(k)||'Blank')}</td><td>${fmt(v)}</td></tr>`).join('')}</tbody></table></div>`;}
   function openAddForm(){PAGE='add';document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));addForm();animatePage();}
   function addForm(){
@@ -819,7 +867,6 @@ function normalizeMonth(v) {
     $('interviewForm').addEventListener('input',saveInterviewDraft);
     $('interviewForm').addEventListener('change',saveInterviewDraft);
   }
-
   const DRAFT_KEY='londonCabInterviewDraftV3';
   function saveInterviewDraft(){
     const form=$('interviewForm');if(!form)return;
@@ -836,7 +883,6 @@ function normalizeMonth(v) {
     localStorage.removeItem(DRAFT_KEY);$('interviewForm').reset();formDirty=false;duplicateCandidate=null;
     $('duplicateWarning').innerHTML='';$('draftStatus').textContent='Draft cleared.';
   }
-
   function input(id,label,required=false,type='text'){return `<div class="field"><label>${label}${required?' *':''}</label><input id="i_${id}" dir="auto" type="${type}" ${type==='number'?(id==='age'?'min="18" max="80" step="1"':'min="0" max="5" step="0.1"'):''} ${required?'required':''}></div>`;}
   function selectInput(id,label,opts){return `<div class="field"><label>${label}</label><select id="i_${id}">${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o?L(o):'Select…'];return `<option value="${esc(v)}">${esc(t)}</option>`;}).join('')}</select></div>`;}
   function textarea(id,label){return `<div class="field full"><label>${label}</label><textarea id="i_${id}" dir="auto"></textarea></div>`;}
@@ -874,8 +920,6 @@ function normalizeMonth(v) {
     if(addToPipeline && !APP_USER?.isAdmin && !APP_USER?.permissions?.includes('pipeline')){$('formMessage').innerHTML='<div class="error">You do not have permission to add to the Pipeline.</div>';return;}
     if(p.technicalResult==='غير لائق'&&!p.rejectionReason.trim()){$('formMessage').innerHTML='<div class="error">An interview comment is required when the candidate fails.</div>';return;}
     try{
-      // Keep the same canonical phone representation used by the backend and
-      // duplicate matching: Egyptian mobile digits without the optional zero.
       p.phone=normalizeEgyptPhone(p.phone);
       if(!p.degree)p.degree='غير مسجل';
       p.secondPhone=p.secondPhone?normalizeEgyptPhone(p.secondPhone):'';
@@ -887,7 +931,6 @@ function normalizeMonth(v) {
       $('interviewForm').reset();$('interviewForm').querySelectorAll('input,select,textarea').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});localStorage.removeItem(DRAFT_KEY);formDirty=false;
       if($('draftStatus'))$('draftStatus').textContent='';
       duplicateCandidate=null;
-      // Patch the newly committed interview into the current browser dataset.
       const dateStamp=dateInputTimestamp(p.date);
       const localInterview={id:r.rowNumber,rowNumber:r.rowNumber,name:p.name,phone:normalizeEgyptPhone(p.phone),normalizedPhone:normalizeEgyptPhone(p.phone),
         date:formatSheetDateFromISO(p.date),dateTimestamp:Number.isFinite(dateStamp)?dateStamp:0,dateValid:Number.isFinite(dateStamp),month:'',yearMonth:'',
@@ -917,8 +960,6 @@ function normalizeMonth(v) {
     }
     finally{progress?.fail();}
   }
-
-  // Shared bulk-selection model. Interview selection is row-based; lifecycle selection is stage + normalized phone.
   const bulkSelection=new Map();
   function toggleInterviewSelection(row,checked){const key='i:'+row;if(checked){const x=DATA.interviews.find(v=>v.rowNumber===row);if(x)bulkSelection.set(key,{key,rowNumber:row,name:x.name,phoneKey:x.normalizedPhone,phone:x.phone});}else bulkSelection.delete(key);updateBulkSelectionUI('interviews');}
   function toggleVisibleInterviewSelection(checked){document.querySelectorAll('.interview-row-select').forEach(el=>{const row=Number(el.dataset.row);el.checked=checked;toggleInterviewSelection(row,checked);});}
@@ -928,7 +969,6 @@ function normalizeMonth(v) {
   function selectAllFilteredLifecycle(stage){(window.lifecycleFilteredRows||[]).forEach(x=>bulkSelection.set('l:'+stage+':'+x.phoneKey,{key:'l:'+stage+':'+x.phoneKey,rowNumber:x.rowNumber,phoneKey:x.phoneKey,name:x.name,phone:x.phone}));filterLifecycle(stage);}
   function clearBulkSelection(){bulkSelection.clear();if(PAGE==='candidates')renderCandidatePage();else if(['pipeline','notInterested','hired'].includes(PAGE))filterLifecycle(PAGE);}
   function updateBulkSelectionUI(stage){const prefix=stage==='interviews'?'i:':'l:'+stage+':';const count=Array.from(bulkSelection.keys()).filter(k=>k.startsWith(prefix)).length;const countEl=$(stage==='interviews'?'interviewSelectedCount':'lifecycleSelectedCount');const button=$(stage==='interviews'?'interviewBulkAction':'lifecycleBulkAction');if(countEl){countEl.textContent=count+' selected';countEl.closest('.bulk-bar').classList.toggle('has-selection',count>0);}if(button)button.disabled=count===0;}
-  // ===== Bulk actions: choose → review & confirm → results =====
   const BULK_ACTIONS={
     interviews:[['driveTest','Record drive test','driveTest'],['addToPipeline','Add to Pipeline','pipeline']],
     pipeline:[['hire','Hire','hired'],['pipelineNotInterested','Move to Not Interested','pipeline']],
@@ -937,7 +977,6 @@ function normalizeMonth(v) {
   };
   const phoneId=v=>normalizeEgyptPhone(v);
   const inStage=(stage,key)=>(LIFECYCLE_DATA?.[stage]||[]).some(r=>phoneId(r.phoneKey)===phoneId(key));
-  // Returns the reason an item cannot be processed, or '' when eligible. The server re-checks everything.
   function bulkBlocker(action,item){
     if(action==='driveTest'){const x=DATA.interviews.find(v=>v.rowNumber===item.rowNumber);return x&&isAwaitingDrive(x)?'':'Not awaiting a drive test';}
     if(action==='addToPipeline'){
@@ -1002,7 +1041,6 @@ function normalizeMonth(v) {
   async function runBulk(stage,action,label,input,eligible,skipped){
     modalBusy=true;$('bulkCancel').disabled=true;
     const progress=startProgress($('bulkRun'),`0 / ${eligible.length}`);
-    // Highest rows first: moving a record shifts the rows below it.
     const queue=eligible.slice().sort((a,b)=>b.rowNumber-a.rowNumber),results=[];
     for(let i=0;i<queue.length;i+=25){
       const batch=queue.slice(i,i+25);
@@ -1028,7 +1066,6 @@ function normalizeMonth(v) {
       }else{await loadLifecycle(true);renderLifecycleStage(stage,LIFECYCLE_DATA);}
     }catch(e){notify(e.message);}
   }
-
   const APP_PERMISSIONS=[['dashboard','Dashboard'],['interviews','Interviews'],['addInterview','Add Interview'],['profiles','Driver Profiles'],['driveTest','Drive Test'],['reports','Reports'],['flags','Candidate Flags'],['pipeline','Pipeline'],['notInterested','Not Interested'],['hired','Hired Drivers'],['settings','Settings']];
   function settingsPage(){
     title('Settings','Manage access by Gmail address and permissions');
@@ -1049,14 +1086,11 @@ function normalizeMonth(v) {
     try{await call('saveAccessUsers',users);await progress.done();$('accessMessage').textContent='Permissions saved.';loadAccessUsers();}
     catch(e){progress.fail();$('accessMessage').innerHTML=`<div class="error">${esc(e.message)}</div>`;}
   }
-
   function showProfileFromRow(phone){showProfile(phone,'candidates');}
   try{if(localStorage.getItem('londonCabTheme')==='dark')document.body.classList.add('dark-mode');}catch(e){}
   document.addEventListener('keydown',e=>{const modal=$('modalRoot')?.querySelector('[role="dialog"]');if(!modal)return;if(e.key==='Escape'){closeModal();return;}if(e.key==='Tab'){const nodes=Array.from(modal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(x=>x.offsetParent!==null);if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
   window.addEventListener('load',()=>{initializeGoogleSignIn();if(AUTH_SESSION_TOKEN)startAuthenticatedApp();});
   window.setInterval(()=>{if(document.visibilityState==='visible'&&APP_USER)checkForUpdates();},60000);
-
-  // Lifecycle pages – loaded independently from the interview cache.
   let LIFECYCLE_DATA=null, lifecycleLoadPromise=null, lifecycleRenderToken=0;
   const LIFECYCLE_STALE_STAGES=new Set();
   async function loadLifecycle(force=false){
@@ -1069,7 +1103,6 @@ function normalizeMonth(v) {
   function lifecycleRemoveLocal(stage,row){if(!LIFECYCLE_DATA)return;LIFECYCLE_DATA[stage]=(LIFECYCLE_DATA[stage]||[]).filter(x=>x.rowNumber!==row);LIFECYCLE_STALE_STAGES.add('all');if(PAGE===stage)renderLifecycleStage(stage,LIFECYCLE_DATA);}
   function lifecyclePatchLocal(stage,row,patch){const x=(LIFECYCLE_DATA?.[stage]||[]).find(v=>v.rowNumber===row);if(x)Object.assign(x,patch);if(PAGE===stage)renderLifecycleStage(stage,LIFECYCLE_DATA);}
   function lifecycleMarkTargetStale(stage){LIFECYCLE_STALE_STAGES.add(stage);}
-
   function renderLifecycleStage(stage,data){
     if(PAGE!==stage)return;
     const rows=data[stage]||[],filters=$('lifeTable')?captureFilters():null;$('content').innerHTML=lifecycleToolbar(stage,rows);if(filters)restoreFilters(filters);filterLifecycle(stage);
@@ -1077,24 +1110,23 @@ function normalizeMonth(v) {
   function lifecycleTable(rows,stage){
     if(!rows.length)return '<div class="empty">No records found.</div>';
     const actions=(r)=>{
-      if(stage==='pipeline')return `<button class="btn small" onclick="editPipeline(${r.rowNumber})">Edit</button>
-        <button class="btn small" onclick="openHire(${r.rowNumber})">Hire</button>
+      if(stage==='pipeline')return `<button class="btn small" onclick="openHire(${r.rowNumber})">Hire</button>
         <button class="btn small" onclick="openNotInterested('${stage}',${r.rowNumber})">Not Interested</button>`;
       if(stage==='notInterested')return `<button class="btn small" onclick="openReactivate(${r.rowNumber})">Reactivate to Pipeline</button>`;
       return `<button class="btn small" onclick="openReturnHired(${r.rowNumber})">Return to Pipeline</button><button class="btn small" onclick="openNotInterested('${stage}',${r.rowNumber})">Not Interested</button>`;
     };
     return `<div class="table-wrap"><table><thead><tr><th><input class="row-select" type="checkbox" aria-label="Select visible candidates" onchange="toggleVisibleLifecycleSelection('${stage}',this.checked)"></th><th>Name</th><th>Phone</th><th>Hub</th><th>Type</th>${stage==='pipeline'?'<th>Acceptance Date</th><th>Aging</th><th>Status</th><th>Expected Joining</th>':''}${stage==='notInterested'?'<th>Reason</th><th>Acceptance / Follow-up</th>':''}${stage==='hired'?'<th>Joining Date</th><th>Referral</th>':''}<th>Actions</th></tr></thead><tbody>
-      ${rows.map(r=>`<tr><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="${r.rowNumber}" data-phone-key="${esc(r.phoneKey)}" ${bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':''} onchange="toggleLifecycleSelection('${stage}',${r.rowNumber},'${esc(r.phoneKey)}',this.checked)" aria-label="Select ${esc(r.name||'candidate')}"></td><td dir="auto">${esc(r.name||'—')}</td><td>${esc(r.phone||'—')}</td><td>${esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))} <button class="link" onclick="openHubEdit('${stage}',${r.rowNumber})">Edit Hub</button></td><td>${esc(r.type||'—')}</td>
+      ${rows.map(r=>`<tr><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="${r.rowNumber}" data-phone-key="${esc(r.phoneKey)}" ${bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':''} onchange="toggleLifecycleSelection('${stage}',${r.rowNumber},'${esc(r.phoneKey)}',this.checked)" aria-label="Select ${esc(r.name||'candidate')}"></td><td dir="auto">${esc(r.name||'—')}</td><td>${esc(r.phone||'—')}</td><td>${esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))}</td><td>${esc(r.type||'—')}</td>
       ${stage==='pipeline'?`<td>${esc(r.acceptanceDate||'—')}</td><td>${r.acceptanceTimestamp?Math.max(0,Math.floor((Date.now()-r.acceptanceTimestamp)/86400000))+' days':'—'}</td><td>${esc(r.status||'—')}</td><td>${esc(r.expectedJoiningDate||'—')}</td>`:''}
       ${stage==='notInterested'?`<td dir="auto">${esc(r.reason||'—')}</td><td style="white-space:normal;min-width:220px">${esc(r.acceptanceDate||'—')}</td>`:''}
       ${stage==='hired'?`<td>${esc(r.joiningDate||'—')}</td><td>${esc(r.referral||'—')}</td>`:''}
-      <td><div style="display:flex;gap:5px;flex-wrap:wrap">${actions(r)}</div></td></tr>`).join('')}</tbody></table></div>`;
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">${actions(r)}${kebabButton({row:r.rowNumber,stage:stage,phone:r.phoneKey||r.phone,name:r.name})}</div></td></tr>`).join('')}</tbody></table></div>`;
   }
   function lifecycleToolbar(stage,rows){
     return `<section class="panel"><div class="toolbar">${searchBox('lifeSearch',`filterLifecycle('${stage}')`)}
       <div class="field"><label>Hub</label><select id="lifeHub" onchange="filterLifecycle('${stage}')"><option value="">All Hubs</option>${LIFECYCLE_DATA.hubs.map(h=>`<option>${esc(h)}</option>`).join('')}</select></div>
       ${stage==='pipeline'?`<div class="field"><label>Pipeline Status</label><select id="lifeStatus" onchange="filterLifecycle('${stage}')"><option value="">All statuses</option>${Array.from(new Set(rows.map(r=>r.status).filter(Boolean))).sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></div>`:''}<div class="field"><label>Type</label><select id="lifeType" onchange="filterLifecycle('${stage}')"><option value="">All Types</option>${Array.from(new Set(rows.map(r=>r.type).filter(Boolean))).sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></div>
-      <div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="clearLifecycleFilters('${stage}')">Clear filters</button></div></div><div class="bulk-bar"><span class="bulk-count" id="lifecycleSelectedCount">0 selected</span><button class="btn light" onclick="selectAllFilteredLifecycle('${stage}')">Select all filtered</button><button class="btn light" onclick="clearBulkSelection()">Clear selection</button><button class="btn gold" id="lifecycleBulkAction" onclick="openBulkAction('${stage}')" disabled>Bulk action</button></div><div class="table-tools"><div class="subtitle">Export uses the currently applied filters.</div><button class="btn light" onclick="exportLifecycle(\'${stage}\')">Export CSV</button></div><div id="lifeTable"></div><div id="lifeCount" class="subtitle"></div></section>`;
+      <div class="field" style="flex:0 0 auto;justify-content:end"><label>&nbsp;</label><button class="btn light" onclick="clearLifecycleFilters('${stage}')">Clear filters</button></div></div><div class="bulk-bar"><span class="bulk-count" id="lifecycleSelectedCount">0 selected</span><button class="btn light" onclick="selectAllFilteredLifecycle('${stage}')">Select all filtered</button><button class="btn light" onclick="clearBulkSelection()">Clear selection</button><button class="btn gold" id="lifecycleBulkAction" onclick="openBulkAction('${stage}')" disabled>Bulk action</button></div><div class="table-tools"><div class="subtitle">Export uses the currently applied filters.</div><button class="btn light" onclick="exportLifecycle('${stage}')">Export CSV</button></div><div id="lifeTable"></div><div id="lifeCount" class="subtitle"></div></section>`;
   }
   function filterLifecycle(stage){
     if(!$('lifeTable'))return;
@@ -1104,13 +1136,11 @@ function normalizeMonth(v) {
     $('lifeTable').innerHTML=lifecycleTable(filtered,stage);updateBulkSelectionUI(stage);$('lifeCount').textContent=`${filtered.length} of ${rows.length} records`;
   }
   function clearLifecycleFilters(stage){['lifeSearch','lifeHub','lifeType','lifeStatus'].forEach(id=>{if($(id))$(id).value='';});$('lifeSearch').closest('.search-expand').classList.remove('expanded');filterLifecycle(stage);}
-
   function exportLifecycle(stage){
     const rows=window.lifecycleFilteredRows||[];
     const cfg={pipeline:{headers:['Name','Phone','Hub','Type','Acceptance Date','Status','Expected Joining Date','Last Contact','Call Result'],keys:['name','phone','hub','type','acceptanceDate','status','expectedJoiningDate','lastContact','callResult']},notInterested:{headers:['Name','Phone','Hub','Type','Reason','Acceptance / Follow-up'],keys:['name','phone','hub','type','reason','acceptanceDate']},hired:{headers:['Name','Phone','Hub','Type','Joining Date','Referral'],keys:['name','phone','hub','type','joiningDate','referral']}}[stage];
     if(cfg)downloadCsv('London_Cab_'+stage+'.csv',cfg.headers,rows.map(r=>cfg.keys.map(k=>r[k])));
   }
-
   async function pipelinePage(force=false){
     const token=++lifecycleRenderToken;title('Accepted Drivers / Pipeline','Manage candidates after successful interview and drive test.');
     $('content').innerHTML='<div class="loading">Loading Pipeline…</div>';
@@ -1140,7 +1170,7 @@ function normalizeMonth(v) {
     try{await loadLifecycle();if(PAGE!==returnPage)return;
       const defaultHub=LIFECYCLE_DATA?.hubs?.includes(x.candidateHub)?x.candidateHub:'';
       openLifeModal('Add to Pipeline',`${hubFields(defaultHub,x.candidateHubNotes||'')}<div class="notice">Interview record remains unchanged. Pipeline Acceptance Date will be the transition date.</div>`,
-        async()=>{const hub=$('lifeHubInput').value,notes=$('lifeHubNotes')?.value||'';const result=await call('addCandidateToPipeline',row,hub,notes);const record=DATA.interviews.find(v=>v.rowNumber===row);if(record)record.inPipeline=true;lifecycleMarkTargetStale('pipeline');if(PAGE==='candidates')filterCandidates(true);});
+        async()=>{const hub=$('lifeHubInput').value,notes=$('lifeHubNotes')?.value||'';await call('addCandidateToPipeline',row,hub,notes);const record=DATA.interviews.find(v=>v.rowNumber===row);if(record)record.inPipeline=true;lifecycleMarkTargetStale('pipeline');if(PAGE==='candidates')filterCandidates(true);});
     }catch(e){showError(e.message);}
   }
   function openLifeModal(titleText,body,saveFn,okLabel='Save'){
@@ -1181,6 +1211,171 @@ function normalizeMonth(v) {
       async()=>{const hub=$('lifeHubInput').value,hubNotes=$('lifeHubNotes')?.value||'';await call('updateLifecycleHub',stage,row,hub,hubNotes);lifecyclePatchLocal(stage,row,{hub,hubNotes});});
   }
 
+  /* ============ NEW: Space-aware popover engine ============ */
+  let activeMenu=null,activeTrigger=null;
+  function positionPopover(trigger,menu){
+    if(menu.parentElement!==document.body)document.body.appendChild(menu);
+    menu.hidden=false;menu.style.visibility='hidden';menu.style.maxHeight='none';
+    const gap=10,pad=10,maxH=340;
+    const r=trigger.getBoundingClientRect();
+    const natural=Math.min(menu.scrollHeight,maxH);
+    const spaceBelow=window.innerHeight-r.bottom-gap-pad;
+    const spaceAbove=r.top-gap-pad;
+    const openUp=spaceBelow<natural&&spaceAbove>spaceBelow;
+    const avail=Math.max(140,Math.min(maxH,openUp?spaceAbove:spaceBelow));
+    menu.style.maxHeight=avail+'px';menu.style.overflowY='auto';
+    const h=Math.min(menu.scrollHeight,avail);
+    const top=openUp?Math.max(pad,r.top-gap-h):Math.min(window.innerHeight-pad-h,r.bottom+gap);
+    let left=r.right-menu.offsetWidth;
+    if(left<pad)left=Math.min(r.left,window.innerWidth-pad-menu.offsetWidth);
+    left=Math.max(pad,Math.min(left,window.innerWidth-pad-menu.offsetWidth));
+    menu.style.top=Math.round(top)+'px';
+    menu.style.left=Math.round(left)+'px';
+    menu.style.transformOrigin=openUp?'bottom right':'top right';
+    menu.style.visibility='visible';
+  }
+  function closePopover(){
+    if(!activeMenu)return;
+    activeMenu.classList.remove('open');
+    if(activeTrigger)activeTrigger.setAttribute('aria-expanded','false');
+    const menu=activeMenu;
+    setTimeout(()=>{if(activeMenu!==menu)menu.hidden=true;},160);
+    activeMenu=null;activeTrigger=null;
+  }
+  function togglePopover(trigger,menu){
+    if(activeMenu===menu&&activeTrigger===trigger)return closePopover();
+    closePopover();
+    activeMenu=menu;activeTrigger=trigger;
+    trigger.setAttribute('aria-expanded','true');
+    menu.hidden=false;
+    positionPopover(trigger,menu);
+    requestAnimationFrame(()=>menu.classList.add('open'));
+  }
+  document.addEventListener('click',e=>{
+    const trigger=e.target.closest('[data-menu-trigger]');
+    if(trigger){
+      e.preventDefault();
+      const menu=document.querySelector(trigger.dataset.menuTarget);
+      if(menu)togglePopover(trigger,menu);
+      return;
+    }
+    if(activeMenu&&!e.target.closest('.glass-menu'))closePopover();
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopover();});
+  window.addEventListener('resize',()=>activeMenu&&positionPopover(activeTrigger,activeMenu));
+  window.addEventListener('scroll',()=>activeMenu&&positionPopover(activeTrigger,activeMenu),true);
+
+  /* ============ NEW: Kebab button helper ============ */
+  function kebabButton(ctx){
+    return `<button class="kebab-btn"
+      data-menu-trigger
+      data-menu-target="#driverActionsMenu"
+      data-driver-row="${esc(ctx.row)}"
+      data-driver-stage="${esc(ctx.stage||'interviews')}"
+      data-driver-phone="${esc(ctx.phone||'')}"
+      data-driver-name="${esc(ctx.name||'')}"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="Driver actions">⋮</button>`;
+  }
+
+  /* ============ NEW: Driver action dispatch ============ */
+  document.addEventListener('click',async e=>{
+    const item=e.target.closest('[data-driver-action]');
+    if(!item||!activeTrigger)return;
+    const action=item.dataset.driverAction;
+    const ctx={
+      row:Number(activeTrigger.dataset.driverRow),
+      stage:activeTrigger.dataset.driverStage||'interviews',
+      phone:activeTrigger.dataset.driverPhone||'',
+      name:activeTrigger.dataset.driverName||''
+    };
+    closePopover();
+    await runDriverAction(action,ctx);
+  });
+
+  async function runDriverAction(action,ctx){
+    if(action==='edit'){
+      if(ctx.stage==='interviews')return editInterview(ctx.row);
+      if(ctx.stage==='pipeline')return editPipeline(ctx.row);
+      notify('Edit not available for this stage.');
+      return;
+    }
+    if(action==='flag')return openFlagDialog(ctx);
+    if(action==='hub')return openHubDialog(ctx);
+  }
+
+  async function openFlagDialog(ctx){
+    const phoneKey=normalizeEgyptPhone(ctx.phone);
+    const cand=(DATA.candidates||[]).find(c=>c.normalizedPhone===phoneKey);
+    const current=cand?.candidateFlag||'';
+    const note=cand?.flagNote||'';
+    const options=['','Blacklisted','Exceptional','Special request'];
+    showModal(`<section class="modal narrow" role="dialog" aria-modal="true">
+      <h3>Flag — ${esc(ctx.name||ctx.phone)}</h3>
+      <div class="field"><label>Flag</label><select id="flagSelect">${options.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${v?esc(v):'(no flag)'}</option>`).join('')}</select></div>
+      <div class="field" style="margin-top:12px"><label>Note</label><textarea id="flagNote">${esc(note)}</textarea></div>
+      <div id="flagError" class="error hidden"></div>
+      <div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="saveFlag" onclick="saveFlagDialog('${esc(ctx.phone)}')">Save flag</button></div>
+    </section>`);
+  }
+  async function saveFlagDialog(phone){
+    const flag=$('flagSelect').value,note=$('flagNote').value;
+    if(!phone){$('flagError').textContent='Phone number required.';$('flagError').classList.remove('hidden');return;}
+    const progress=startProgress($('saveFlag'));modalBusy=true;
+    try{
+      await call('updateCandidateFlagByPhone',phone,flag,note);
+      const key=normalizeEgyptPhone(phone);
+      (DATA.interviews||[]).forEach(x=>{
+        if(normalizeEgyptPhone(x.phone)===key||x.normalizedPhone===key){x.candidateFlag=flag;x.flagNote=note;}
+      });
+      (DATA.candidates||[]).forEach(c=>{
+        if(c.normalizedPhone===key){c.candidateFlag=flag;c.flagNote=note;}
+      });
+      await progress.done();modalBusy=false;closeModal();renderPage();notify('Flag updated.');
+    }catch(err){progress.fail();modalBusy=false;$('flagError').textContent=err.message;$('flagError').classList.remove('hidden');}
+  }
+
+  async function openHubDialog(ctx){
+    const hubs=['Maadi','Obour','Zayed','City Stars','Moshier','Roxy','Gouna','Sahel','Other'];
+    let current='',currentNotes='';
+    if(ctx.stage==='interviews'){
+      const record=(DATA.interviews||[]).find(x=>x.rowNumber===ctx.row);
+      current=record?.candidateHub||'';currentNotes=record?.candidateHubNotes||'';
+    }else{
+      const record=(window.LIFECYCLE_DATA?.[ctx.stage]||[]).find(x=>x.rowNumber===ctx.row);
+      current=record?.hub||'';currentNotes=record?.hubNotes||'';
+    }
+    showModal(`<section class="modal narrow" role="dialog" aria-modal="true">
+      <h3>Edit Hub — ${esc(ctx.name||ctx.phone)}</h3>
+      <div class="field"><label>Hub</label><select id="hubSelect" onchange="$('hubOtherWrap').classList.toggle('hidden',this.value!=='Other')">
+        <option value="">Select hub…</option>
+        ${hubs.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('')}
+      </select></div>
+      <div class="field ${current!=='Other'?'hidden':''}" id="hubOtherWrap" style="margin-top:12px"><label>Other hub name</label><input id="hubOtherNotes" value="${esc(currentNotes)}"></div>
+      <div id="hubError" class="error hidden"></div>
+      <div class="modal-actions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn gold" id="saveHub" onclick="saveHubDialog(${ctx.row},'${esc(ctx.stage)}')">Save hub</button></div>
+    </section>`);
+  }
+  async function saveHubDialog(row,stage){
+    const hub=$('hubSelect').value;
+    const other=$('hubOtherNotes')?.value||'';
+    if(!hub){$('hubError').textContent='Choose a hub.';$('hubError').classList.remove('hidden');return;}
+    if(hub==='Other'&&!other.trim()){$('hubError').textContent='Enter the hub name.';$('hubError').classList.remove('hidden');return;}
+    const progress=startProgress($('saveHub'));modalBusy=true;
+    try{
+      if(stage==='interviews'){
+        await call('updateInterviewHub',row,hub,other);
+        const record=(DATA.interviews||[]).find(x=>x.rowNumber===row);
+        if(record){record.candidateHub=hub;record.candidateHubNotes=hub==='Other'?other:'';}
+      }else{
+        await call('updateLifecycleHub',stage,row,hub,other);
+        const record=(window.LIFECYCLE_DATA?.[stage]||[]).find(x=>x.rowNumber===row);
+        if(record){record.hub=hub;record.hubNotes=hub==='Other'?other:'';}
+      }
+      await progress.done();modalBusy=false;closeModal();renderPage();notify('Hub updated.');
+    }catch(err){progress.fail();modalBusy=false;$('hubError').textContent=err.message;$('hubError').classList.remove('hidden');}
+  }
 </script>
 </body>
 </html>
