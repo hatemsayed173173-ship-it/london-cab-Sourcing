@@ -1,0 +1,31 @@
+pipeline:
+  id: pipeline_hatemsayed173173_ship_it_london_cab_Sourcing_build_d7a7
+  name: pipeline_hatemsayed173173_ship_it_london_cab_Sourcing_build_d7a7
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Validate HTML
+          id: validate_html
+          run:
+            shell: bash
+            script: |-
+              echo "Validating repository contents..."
+              if [ -f "index.html" ]; then
+                echo "index.html found"
+                head -20 index.html
+                echo "HTML file exists and is readable"
+              else
+                echo "ERROR: index.html not found"
+                exit 1
+              fi
+  tags:
+    onboarding: "true"
