@@ -422,6 +422,92 @@
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
 
+    /* ---------- perceived speed: skeletons, cache banner, row saving ---------- */
+    .skel{background:linear-gradient(90deg,var(--surface-2) 25%,var(--line-2) 37%,var(--surface-2) 63%);background-size:400% 100%;animation:skelShine 1.5s ease-in-out infinite;border-radius:8px}
+    @keyframes skelShine{0%{background-position:100% 0}100%{background-position:0 0}}
+    .skel-card{padding:16px 18px}
+    .skel-line{height:10px;margin-bottom:9px}
+    .skel-line.tall{height:24px;margin-bottom:10px}
+    .skel-row{height:32px;margin:9px 0}
+    .skel-bar{height:42px}
+    .w30{width:30%}.w40{width:40%}.w50{width:50%}.w60{width:60%}
+    tr.row-saving td{opacity:.5}
+    .saving-tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+    .saving-tag::before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spinSave .7s linear infinite}
+    @keyframes spinSave{to{transform:rotate(360deg)}}
+    .cache-banner{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:12px;font-weight:550}
+    .cache-banner.hidden{display:none}
+    .cache-banner .cb-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;animation:pulseDot 1.6s ease-in-out infinite}
+    .cache-banner.warn{border-color:color-mix(in srgb,var(--danger,#dc2626) 35%,var(--line));background:color-mix(in srgb,var(--danger,#dc2626) 7%,var(--surface));color:var(--ink-2)}
+    .cache-banner.warn .cb-dot{background:#dc2626;animation:none}
+    @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.35}}
+    .notice-stack{display:grid;gap:10px;margin-bottom:14px}
+    .notice-stack.hidden{display:none}
+    .notice-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1)}
+    .notice-card .n-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+    .notice-card .n-body{flex:1;min-width:0}
+    .notice-card .n-title{font-size:12.8px;font-weight:650;color:var(--ink)}
+    .notice-card .n-text{font-size:11.8px;color:var(--muted);margin-top:2px}
+    .notice-card .n-actions{display:flex;gap:7px;flex:0 0 auto}
+    @media(max-width:640px){
+      .notice-card{flex-wrap:wrap}
+      .notice-card .n-actions{width:100%}
+      .notice-card .n-actions .btn{flex:1}
+    }
+
+    /* ---------- drive test page (mobile first) ---------- */
+    .dt-panel{padding:14px}
+    .dt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .dt-head h3{margin:0;font-size:15px}
+    .dt-list{display:grid;gap:8px}
+    .dt-card{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;transition:background .15s,border-color .15s}
+    .dt-card:hover{background:var(--surface-2);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+    .dt-card.expired{opacity:.82}
+    .dt-avatar{width:36px;height:36px;flex:0 0 auto;border-radius:11px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12.5px;letter-spacing:.02em}
+    .dt-avatar.big{width:46px;height:46px;border-radius:14px;font-size:15px}
+    .dt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .dt-name{font-size:13.5px;font-weight:640;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dt-name.big{font-size:16px}
+    .dt-meta{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dt-wait{flex:0 0 auto;font-size:11px;font-weight:650;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:4px 8px;border-radius:99px}
+    .dt-expired{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+    .dt-expired-head{font-size:11.5px;font-weight:650;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+    .dt-expired .dt-card{margin-bottom:8px}
+    .dt-form{display:grid;gap:14px}
+    .dt-back{justify-self:start;text-align:left;background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:600;padding:2px 0;cursor:pointer}
+    .dt-back:hover{color:var(--ink)}
+    .dt-person{display:flex;align-items:center;gap:12px}
+    .dt-score{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line)}
+    .dt-score-num{font-size:30px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .dt-score-label{font-size:12px;color:var(--muted);font-weight:600}
+    .dt-crits{display:grid;gap:14px}
+    .dt-crit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+    .dt-crit-head label{font-size:12.8px;font-weight:640;color:var(--ink-2)}
+    .dt-crit-val{font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;min-width:26px;text-align:right}
+    .dt-crit input[type=range]{width:100%;height:30px;accent-color:var(--accent);cursor:pointer}
+    .dt-crit-hint{font-size:11px;color:var(--faint);margin-top:2px}
+    .dt-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .dt-field label{display:block;font-size:12.5px;font-weight:640;color:var(--ink-2);margin-bottom:7px}
+    .dt-seg{display:flex;gap:6px;flex-wrap:wrap}
+    .dt-seg.stack{display:grid;grid-template-columns:1fr;gap:7px}
+    .dt-seg-btn{flex:1 1 auto;min-height:42px;padding:9px 12px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s}
+    .dt-seg-btn:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+    .dt-seg-btn.active{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:var(--accent);color:var(--ink)}
+    .dt-field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-family:inherit;resize:vertical}
+    .dt-savebar{position:sticky;bottom:0;padding:10px 0 2px;background:linear-gradient(to top,var(--bg) 70%,transparent)}
+    .dt-savebar .btn{width:100%;min-height:46px;font-size:13.5px}
+    @media(min-width:760px){
+      .dt-panel{padding:18px}
+      .dt-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .dt-form{max-width:560px}
+      .dt-two{grid-template-columns:1fr 1fr}
+    }
+
+    /* drive test: profile panel + funnel branch */
+    .funnel-row.branch .f-stage{color:var(--muted);font-style:italic}
+    .funnel-row.branch .f-conv{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+    .dt-of{font-size:11px;color:var(--muted);font-weight:600}
+
   </style>
 </head>
 <body>
@@ -447,6 +533,7 @@
       <button data-page="candidates" data-tip="Interviews" onclick="navigate('candidates')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span><span class="nav-text">Interviews</span></button>
       <button data-page="profiles" data-tip="Driver Profiles" onclick="navigate('profiles')"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.4"/><path d="M6 17c.6-1.8 1.8-2.6 3-2.6s2.4.8 3 2.6"/><path d="M15 9h3M15 13h3"/></svg></span><span class="nav-text">Driver Profiles</span></button>
       <div class="nav-group-label">Lifecycle</div>
+      <button data-page="driveTest" data-tip="Drive Tests" onclick="navigate('driveTest')"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><span class="nav-text">Drive Tests</span></button>
       <button data-page="pipeline" data-tip="Pipeline" onclick="navigate('pipeline')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></span><span class="nav-text">Pipeline</span></button>
       <button data-page="notInterested" data-tip="Not Interested" onclick="navigate('notInterested')"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><span class="nav-text">Not Interested</span></button>
       <button data-page="hired" data-tip="Hired Drivers" onclick="navigate('hired')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span class="nav-text">Hired Drivers</span></button>
@@ -1673,6 +1760,16 @@
   window.__origNavigate=window.navigate;
   window.__origApplyAccessUI=window.applyAccessUI;
   window.__origToggleTheme=window.toggleTheme;
+  window.__origRefreshData=window.refreshData;
+  window.__origCandidatesPage=window.candidatesPage;
+  window.__origCountBy=window.countBy;
+  window.__origDrawCharts=window.drawCharts;
+  window.__origUpdateFlagFromSelect=window.updateFlagFromSelect;
+  window.__origCanOpenPage=window.canOpenPage;
+  window.__origReportsPage=window.reportsPage;
+  window.__origCall=window.call;
+  window.__origShowProfile=window.showProfile;
+  window.__origStartAuthenticatedApp=window.startAuthenticatedApp;
 </script>
 <script>
 /* ===== Redesign layer: shell ===== */
@@ -1840,7 +1937,7 @@ document.addEventListener('click',function(e){
   }
 },true);
 async function runDriverAction(action,ctx){
-  if(action==='driveTest')return driveTest(ctx.row);
+  if(action==='driveTest')return openDriveTestFor(ctx.row);
   if(action==='pipeline')return openPipelineAdd(ctx.row);
   if(action==='hire')return openHire(ctx.row);
   if(action==='notInterested')return openNotInterested(ctx.stage,ctx.row);
@@ -1891,7 +1988,7 @@ function interviewTable(arr){
     arr.map(function(x){
       var repeat=!!x.normalizedPhone&&repeatPhones.has(x.normalizedPhone);
       var canEdit=can('interviews')||can('driveTest')||can('pipeline')||can('flags');
-      return '<tr class="'+(repeat?'repeat-row':'')+'"><td><input class="row-select interview-row-select" type="checkbox" data-row="'+x.rowNumber+'" '+(bulkSelection.has('i:'+x.rowNumber)?'checked':'')+' onchange="toggleInterviewSelection('+x.rowNumber+',this.checked)" aria-label="Select '+esc(x.name||'candidate')+'"></td><td>'+esc(x.date)+'</td><td>'+(x.normalizedPhone?'<button class="link" onclick="showProfile(\''+esc(x.normalizedPhone)+'\')">'+esc(x.name||'—')+'</button>':esc(x.name||'—'))+'</td><td>'+esc(x.phone||'—')+'</td><td class="x" dir="auto">'+esc(x.secondPhone||'—')+'</td><td>'+flagBadge(x.candidateFlag)+'</td><td class="x" dir="auto">'+esc(x.address||'—')+'</td><td>'+esc(L(x.source)||'—')+'</td><td class="x" dir="auto">'+esc(L(x.degree)||'—')+'</td><td class="x" dir="auto">'+esc(L(normalizeLicense(x.license))||'—')+'</td><td class="x" dir="auto">'+esc(x.sapCode||'—')+'</td><td class="x" dir="auto">'+esc(x.comment||'—')+'</td><td class="x" dir="auto">'+esc(x.age||'—')+'</td><td class="x" dir="auto">'+esc(x.ageScore||'—')+'</td><td class="x" dir="auto">'+esc(x.englishScore||'—')+'</td><td class="x" dir="auto">'+esc(x.appearanceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.behaviorScore||'—')+'</td><td class="x" dir="auto">'+esc(x.navigationScore||'—')+'</td><td class="x" dir="auto">'+esc(x.experienceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.licenseScore||'—')+'</td><td class="x" dir="auto">'+esc(x.educationScore||'—')+'</td><td class="x">'+esc(x.totalScore||'—')+'</td><td class="x" dir="auto">'+status(x.originalFeedback||x.feedback)+'</td><td>'+esc(L(x.driveTest)||'—')+'</td><td>'+status(x.feedback)+'</td><td class="x" dir="auto">'+esc(x.rejectionReason||'—')+'</td><td class="x">'+esc(x.acceptedAs||'—')+'</td><td><div class="row-actions">'+(canEdit?kebabButton({row:x.rowNumber,stage:'interviews',phone:x.normalizedPhone||x.phone,name:x.name}):'—')+'</div></td></tr>';
+      return '<tr data-row="'+x.rowNumber+'" class="'+(repeat?'repeat-row':'')+'"><td><input class="row-select interview-row-select" type="checkbox" data-row="'+x.rowNumber+'" '+(bulkSelection.has('i:'+x.rowNumber)?'checked':'')+' onchange="toggleInterviewSelection('+x.rowNumber+',this.checked)" aria-label="Select '+esc(x.name||'candidate')+'"></td><td>'+esc(x.date)+'</td><td>'+(x.normalizedPhone?'<button class="link" onclick="showProfile(\''+esc(x.normalizedPhone)+'\')">'+esc(x.name||'—')+'</button>':esc(x.name||'—'))+'</td><td>'+esc(x.phone||'—')+'</td><td class="x" dir="auto">'+esc(x.secondPhone||'—')+'</td><td>'+flagBadge(x.candidateFlag)+'</td><td class="x" dir="auto">'+esc(x.address||'—')+'</td><td>'+esc(L(x.source)||'—')+'</td><td class="x" dir="auto">'+esc(L(x.degree)||'—')+'</td><td class="x" dir="auto">'+esc(L(normalizeLicense(x.license))||'—')+'</td><td class="x" dir="auto">'+esc(x.sapCode||'—')+'</td><td class="x" dir="auto">'+esc(x.comment||'—')+'</td><td class="x" dir="auto">'+esc(x.age||'—')+'</td><td class="x" dir="auto">'+esc(x.ageScore||'—')+'</td><td class="x" dir="auto">'+esc(x.englishScore||'—')+'</td><td class="x" dir="auto">'+esc(x.appearanceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.behaviorScore||'—')+'</td><td class="x" dir="auto">'+esc(x.navigationScore||'—')+'</td><td class="x" dir="auto">'+esc(x.experienceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.licenseScore||'—')+'</td><td class="x" dir="auto">'+esc(x.educationScore||'—')+'</td><td class="x">'+esc(x.totalScore||'—')+'</td><td class="x" dir="auto">'+status(x.originalFeedback||x.feedback)+'</td><td>'+esc(L(x.driveTest)||'—')+'</td><td>'+status(x.feedback)+'</td><td class="x" dir="auto">'+esc(x.rejectionReason||'—')+'</td><td class="x">'+esc(x.acceptedAs||'—')+'</td><td><div class="row-actions">'+(canEdit?kebabButton({row:x.rowNumber,stage:'interviews',phone:x.normalizedPhone||x.phone,name:x.name}):'—')+'</div></td></tr>';
     }).join('')+'</tbody></table></div>';
 }
 function lifecycleTable(rows,stage){
@@ -1904,7 +2001,7 @@ function lifecycleTable(rows,stage){
     rows.map(function(r){
       var days=r.acceptanceTimestamp?Math.max(0,Math.floor((Date.now()-r.acceptanceTimestamp)/86400000)):null;
       var aging=days===null?'—':'<span class="status'+(days>21?' Waiting-List':'')+'">'+days+' days</span>';
-      return '<tr><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="'+r.rowNumber+'" data-phone-key="'+esc(r.phoneKey)+'" '+(bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':'')+' onchange="toggleLifecycleSelection(\''+stage+'\','+r.rowNumber+',\''+esc(r.phoneKey)+'\',this.checked)" aria-label="Select '+esc(r.name||'candidate')+'"></td><td dir="auto">'+esc(r.name||'—')+'</td><td>'+esc(r.phone||'—')+'</td><td>'+esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))+'</td><td>'+esc(r.type||'—')+'</td>'+
+      return '<tr data-row="'+r.rowNumber+'"><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="'+r.rowNumber+'" data-phone-key="'+esc(r.phoneKey)+'" '+(bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':'')+' onchange="toggleLifecycleSelection(\''+stage+'\','+r.rowNumber+',\''+esc(r.phoneKey)+'\',this.checked)" aria-label="Select '+esc(r.name||'candidate')+'"></td><td dir="auto">'+esc(r.name||'—')+'</td><td>'+esc(r.phone||'—')+'</td><td>'+esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))+'</td><td>'+esc(r.type||'—')+'</td>'+
         (stage==='pipeline'?'<td>'+esc(r.acceptanceDate||'—')+'</td><td>'+aging+'</td><td>'+esc(r.status||'—')+'</td><td>'+esc(r.expectedJoiningDate||'—')+'</td>':'')+
         (stage==='notInterested'?'<td dir="auto">'+esc(r.reason||'—')+'</td><td style="white-space:normal;min-width:220px">'+esc(r.acceptanceDate||'—')+'</td>':'')+
         (stage==='hired'?'<td>'+esc(r.joiningDate||'—')+'</td><td>'+esc(r.referral||'—')+'</td>':'')+
@@ -2006,11 +2103,19 @@ function renderDashboardExtras(){
     var qualified=arr.filter(function(x){return x.feedback==='Qualified';}).length;
     var repeat=(DATA.summary&&DATA.summary.candidatesWithMultipleInterviews)||0;
     var days=new Set(arr.filter(function(x){return x.dateTimestamp;}).map(function(x){return toISODate(x.dateTimestamp);})).size;
-    var nowD=new Date(),mNow=nowD.getUTCMonth(),yNow=nowD.getUTCFullYear();
-    var thisMonth=arr.filter(function(x){return x.dateTimestamp&&new Date(x.dateTimestamp).getUTCFullYear()===yNow&&new Date(x.dateTimestamp).getUTCMonth()===mNow;}).length;
-    var prev=new Date(Date.UTC(yNow,mNow-1,1));
-    var lastMonth=arr.filter(function(x){return x.dateTimestamp&&new Date(x.dateTimestamp).getUTCFullYear()===prev.getUTCFullYear()&&new Date(x.dateTimestamp).getUTCMonth()===prev.getUTCMonth();}).length;
-    var delta=lastMonth?Math.round((thisMonth-lastMonth)/lastMonth*100):null;
+    var nowD=new Date(),mNow=nowD.getUTCMonth(),yNow=nowD.getUTCFullYear(),dNow=nowD.getUTCDate();
+    var startCur=Date.UTC(yNow,mNow,1);
+    var startPrev=Date.UTC(yNow,mNow-1,1);
+    var prevMonthDays=new Date(Date.UTC(yNow,mNow,0)).getUTCDate();
+    var sameDays=Math.min(dNow,prevMonthDays);
+    var endPrev=Date.UTC(yNow,mNow-1,sameDays+1)-1;
+    var thisMonth=arr.filter(function(x){return x.dateTimestamp&&x.dateTimestamp>=startCur&&x.dateTimestamp<=Date.now();}).length;
+    var lastMonth=arr.filter(function(x){return x.dateTimestamp&&x.dateTimestamp>=startPrev&&x.dateTimestamp<=endPrev;}).length;
+    var monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var prevName=monthNames[mNow===0?11:mNow-1];
+    var fair=dNow>=7&&lastMonth>=5;
+    var delta=fair?Math.round((thisMonth-lastMonth)/lastMonth*100):null;
+    var monthHint='vs '+prevName+' to day '+sameDays+': '+fmt(lastMonth)+(fair?'':' · too early for a rate');
     var card=function(label,value,hint,badge,badgeClass){
       return '<div class="metric"><div class="label">'+esc(label)+(badge?'<span class="badge '+(badgeClass||'')+'">'+esc(badge)+'</span>':'')+'</div><div class="value">'+(typeof value==='number'?fmt(value):esc(value))+'</div><div class="hint">'+esc(hint)+'</div></div>';
     };
@@ -2022,24 +2127,26 @@ function renderDashboardExtras(){
       card('Drive tests pending',arr.filter(isAwaitingDrive).length,'Passed the technical interview',arr.filter(isAwaitingDrive).length?'Needs action':'',arr.filter(isAwaitingDrive).length?'warn':'')+
       card('Technical pass',pct(techPassed,arr.length)+'%',techPassed+' of '+arr.length+' interviews')+
       card('Drive test pass',pct(drivePassed,techPassed)+'%',drivePassed+' of '+techPassed+' technical passes')+
-      card('This month',thisMonth,'Last month: '+fmt(lastMonth),delta===null?'':(delta>=0?'+'+delta+'%':delta+'%'),delta===null?'':(delta>=0?'up':'bad'))+
+      card('This month to date',thisMonth,monthHint,delta===null?'':(delta>=0?'+'+delta+'%':delta+'%'),delta===null?'':(delta>=0?'up':'bad'))+
       '</div>';
   }
   /* funnel */
-  var stages=[['Interviews',arr.length],['Unique candidates',unique.size],['Technical pass',techPassed],['Drive test pass',drivePassed],['Accepted to pipeline',acceptedTotal],['Hired',life.hired.length]];
+  var directHired=arr.filter(function(x){return String(x.driveTest||'').trim()==='تم التوظيف مباشرة';}).length;
+  var stages=[['Interviews',arr.length],['Unique candidates',unique.size],['Technical pass',techPassed],['Drive test pass',drivePassed],['Hired directly, no drive test',directHired,true],['Accepted to pipeline',acceptedTotal],['Hired',life.hired.length]];
   var max=Math.max(1,arr.length);
   var funnel=$('lifecycleFunnel');
   if(funnel){
     funnel.innerHTML='<div class="funnel">'+stages.map(function(s,i){
       var conv=i?pct(s[1],stages[i-1][1]):null;
-      var convLabel=i?(conv<=100?'→ '+conv+'%':'—'):'';
-      return '<div class="funnel-row"><span class="f-stage"><span class="f-idx">'+(i+1)+'</span>'+esc(s[0])+'</span><span class="f-track"><i style="width:'+Math.max(2,Math.round(s[1]/max*100))+'%"></i></span><span class="f-val">'+fmt(s[1])+'</span><span class="f-conv">'+convLabel+'</span></div>';
+      var convLabel=s[2]?'branch':(i?(conv<=100?'→ '+conv+'%':'—'):'');
+      return '<div class="funnel-row'+(s[2]?' branch':'')+'"><span class="f-stage"><span class="f-idx">'+(i+1)+'</span>'+esc(s[0])+'</span><span class="f-track"><i style="width:'+Math.max(2,Math.round(s[1]/max*100))+'%"></i></span><span class="f-val">'+fmt(s[1])+'</span><span class="f-conv">'+convLabel+'</span></div>';
     }).join('')+'</div><div class="panel-note" style="margin-top:8px">Interviews and unique candidates use the interview date filter. Pipeline and hired counts use their own stage dates, so they are shown without a stage-to-stage rate.</div>';
   }
   /* source performance */
   var bySource={};
   arr.forEach(function(x){
-    var s=L(x.source)||'Not specified';
+    if(isBlankSource(x.source))return;
+    var s=L(x.source)||String(x.source).trim();
     var o=bySource[s]||(bySource[s]={name:s,total:0,tech:0,drive:0,pipeline:0,hired:0});
     o.total++;
     if(x.originalFeedback==='لائق')o.tech++;
@@ -2048,7 +2155,9 @@ function renderDashboardExtras(){
   var pipelinePhones=new Set(life.pipeline.map(function(r){return normalizeEgyptPhone(r.phoneKey);}));
   var hiredPhones=new Set(life.hired.map(function(r){return normalizeEgyptPhone(r.phoneKey);}));
   arr.forEach(function(x){
-    var s=L(x.source)||'Not specified',o=bySource[s],k=normalizeEgyptPhone(x.normalizedPhone||x.phone);
+    if(isBlankSource(x.source))return;
+    var s=L(x.source)||String(x.source).trim(),o=bySource[s],k=normalizeEgyptPhone(x.normalizedPhone||x.phone);
+    if(!o)return;
     if(!k)return;
     if(pipelinePhones.has(k))o.pipeline++;
     if(hiredPhones.has(k))o.hired++;
@@ -2068,10 +2177,10 @@ function renderDashboardExtras(){
     var waiting=arr.filter(isAwaitingDrive);
     var stale=waiting.filter(function(x){return x.dateTimestamp&&Date.now()-x.dateTimestamp>14*86400000;});
     var noFeedback=arr.filter(function(x){return !x.feedback||x.feedback==='No Feedback';});
-    var missing=arr.filter(function(x){return !x.phone||!x.source||!x.dateTimestamp;});
+    var missing=arr.filter(function(x){return !x.phone||isBlankSource(x.source)||!x.dateTimestamp;});
     var longStage=life.pipeline.filter(function(r){return r.acceptanceTimestamp&&Date.now()-r.acceptanceTimestamp>30*86400000;});
     var soon=life.pipeline.filter(function(r){var d=Date.parse(r.expectedJoiningDate||'');return !Number.isNaN(d)&&d-Date.now()<14*86400000&&d-Date.now()>-86400000;});
-    var cards=[['Waiting for drive test',waiting.length,stale.length+' over 14 days'],['No interview feedback',noFeedback.length,'recorded without a result'],['Incomplete records',missing.length,'missing phone, source or date'],['30+ days in pipeline',longStage.length,'of '+life.pipeline.length+' pipeline candidates'],['Joining within 14 days',soon.length,'expected joining dates']];
+    var cards=[['Waiting for drive test',waiting.length,stale.length+' over 14 days'],['30+ days in pipeline',longStage.length,'of '+life.pipeline.length+' pipeline candidates'],['Joining within 14 days',soon.length,'expected joining dates']];
     health.innerHTML='<div class="health-grid">'+cards.map(function(c){
       return '<div class="health-item"><div class="h-label">'+esc(c[0])+'</div><div class="h-value">'+fmt(c[1])+'</div><div class="h-note">'+esc(c[2])+'</div></div>';
     }).join('')+'</div>';
@@ -2148,7 +2257,10 @@ function drawTrendCombo(arr,life){
 function renderPage(){
   closeLayer();
   purgeLayer();
+  if(!DATA){renderSkeleton();return;}
+  if(typeof normalizeCandidates==='function')normalizeCandidates();
   if(window.__origRenderPage)window.__origRenderPage();
+  if(PAGE==='driveTest'&&typeof driveTestPage==='function')driveTestPage();
   syncNavActive();
 }
 function navigate(page){
@@ -2174,6 +2286,8 @@ function applyAccessUI(){
 function toggleTheme(){
   if(window.__origToggleTheme)window.__origToggleTheme();
   if(PAGE==='dashboard'){try{renderDashboardExtras();}catch(e){}}
+  var dt=document.querySelector('[data-page="driveTest"]');
+  if(dt)dt.style.display=(APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('driveTest')))?'':'none';
   var t=$('sideToggle');
   if(t)t.setAttribute('aria-expanded',document.body.classList.contains('side-collapsed')?'false':'true');
 }
@@ -2181,6 +2295,521 @@ function toggleTheme(){
 document.addEventListener('click',function(e){
   if(e.target.closest('#nav button[data-page]'))closeMobileNav();
 },true);
+
+/* ===== speed, honesty and housekeeping (round 2) ===== */
+var CACHE_KEY='londonCabCache1', CACHE_MAX_AGE=7*86400000, NOTICE_KEY='londonCabInterviewNotices1';
+
+/* ---- local cache of the last good payload ---- */
+function readCache(){
+  try{var raw=localStorage.getItem(CACHE_KEY);if(!raw)return null;var o=JSON.parse(raw);
+    if(!o||!o.DATA||!o.ts)return null;if(Date.now()-o.ts>CACHE_MAX_AGE)return null;return o;}catch(e){return null;}
+}
+function writeCache(){
+  try{if(!DATA)return;localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),DATA:DATA,LIFECYCLE_DATA:LIFECYCLE_DATA||null}));}catch(e){}
+}
+function agoText(ts){
+  var s=Math.max(0,Math.round((Date.now()-ts)/1000));
+  if(s<60)return 'just now';
+  var m=Math.round(s/60);if(m<60)return m+(m===1?' minute ago':' minutes ago');
+  var h=Math.round(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+  var d=Math.round(h/24);return d+(d===1?' day ago':' days ago');
+}
+function cacheBanner(){
+  var el=$('cacheBanner');
+  if(!el){
+    el=document.createElement('div');el.id='cacheBanner';el.className='cache-banner hidden';
+    var main=document.querySelector('.main'),content=$('content');
+    if(main&&content)main.insertBefore(el,content);
+  }
+  return el;
+}
+function showCacheBanner(ts){
+  var el=cacheBanner();if(!el)return;
+  el.innerHTML='<span class="cb-dot"></span><span>Showing the last saved copy from '+esc(agoText(ts))+'. Checking for updates…</span>';
+  el.classList.remove('hidden');
+}
+function hideCacheBanner(){var el=$('cacheBanner');if(el)el.classList.add('hidden');}
+
+/* ---- skeletons instead of blank space ---- */
+function renderSkeleton(){
+  var c=$('content');if(!c||!c.isConnected)return;
+  var bar='<section class="panel"><div class="skel skel-bar"></div></section>';
+  var cards='<div class="cards">';
+  for(var i=0;i<4;i++)cards+='<div class="metric skel-card"><div class="skel skel-line w40"></div><div class="skel skel-line tall w60"></div><div class="skel skel-line w50"></div></div>';
+  cards+='</div>';
+  var rows='<section class="panel"><div class="skel skel-line w30"></div>';
+  for(var j=0;j<9;j++)rows+='<div class="skel skel-row"></div>';
+  rows+='</section>';
+  c.innerHTML=bar+cards+rows;
+}
+
+/* ---- refresh: paint the cached copy first, then the network ---- */
+function refreshData(force){
+  if(force===undefined)force=true;
+  var legacyPages=['dashboard','interviews','profiles','reports'];
+  var hasLegacy=APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.some(function(p){return legacyPages.indexOf(p)>-1;}));
+  if(APP_USER&&!hasLegacy){
+    /* a tester with only drive-test access has no interview data to fetch */
+    if(!DATA)DATA={interviews:[],candidates:[],summary:{},filters:{sources:[],feedback:[],ages:[],licenses:[]}};
+    return Promise.resolve();
+  }
+  if(!DATA){
+    var cached=readCache();
+    if(cached){
+      DATA=cached.DATA;
+      if(cached.LIFECYCLE_DATA)LIFECYCLE_DATA=cached.LIFECYCLE_DATA;
+      try{renderPage();}catch(e){}
+      showCacheBanner(cached.ts);
+    }else{
+      renderSkeleton();
+    }
+  }
+  var before=DATA;
+  var p=window.__origRefreshData?window.__origRefreshData.call(window,force):Promise.resolve();
+  return Promise.resolve(p).then(function(r){
+    if(DATA&&DATA!==before){writeCache();hideCacheBanner();}
+    return r;
+  });
+}
+
+/* ---- row-level save feedback ---- */
+function markRowSaving(rowNumber,label){
+  var tr=document.querySelector('#content tr[data-row="'+rowNumber+'"]');
+  if(!tr)return function(){};
+  tr.classList.add('row-saving');
+  var cell=tr.lastElementChild,prev=cell?cell.innerHTML:'';
+  if(cell)cell.innerHTML='<span class="saving-tag">'+esc(label||'Saving…')+'</span>';
+  return function(){tr.classList.remove('row-saving');if(cell)cell.innerHTML=prev;};
+}
+function lifeWarning(msg){
+  if(!['pipeline','notInterested','hired'].includes(PAGE)){notify(msg);return;}
+  var c=$('content');if(!c)return;
+  var el=$('lifeWarn');
+  if(!el){el=document.createElement('div');el.id='lifeWarn';el.className='cache-banner warn';c.insertBefore(el,c.firstChild);}
+  el.innerHTML='<span class="cb-dot"></span><span>'+esc(msg)+'</span>';
+}
+
+/* ---- lifecycle moves: reload from the server instead of patching row numbers ---- */
+function lifecycleRemoveLocal(stage,row){
+  var restore=markRowSaving(row,'Moving…');
+  LIFECYCLE_STALE_STAGES.add('all');
+  loadLifecycle(true).then(function(){
+    writeCache();
+    if(['pipeline','notInterested','hired'].includes(PAGE))renderLifecycleStage(PAGE,LIFECYCLE_DATA);
+  }).catch(function(e){
+    restore();
+    lifeWarning('Saved on the server, but this list could not refresh: '+(e.message||'network error')+'. Reload the page before acting on these rows.');
+  });
+}
+function lifecyclePatchLocal(stage,row,patch){
+  var x=(LIFECYCLE_DATA&&LIFECYCLE_DATA[stage]||[]).find(function(v){return v.rowNumber===row;});
+  if(x)Object.assign(x,patch);
+  writeCache();
+  if(PAGE===stage)filterLifecycle(stage,true);
+}
+
+/* ---- flag change: update the row in place, roll back on failure ---- */
+async function updateFlagFromSelect(row,flag,el){
+  var record=(DATA.interviews||[]).find(function(x){return x.rowNumber===row;});
+  var prev=(record&&record.candidateFlag)||'',note=(record&&record.flagNote)||'';
+  if(flag==='Blacklisted'&&!await confirmDialog('Blacklist this driver?',(record&&record.name||'This driver')+' will be blocked from new interviews.','Blacklist')){el.value=prev;return;}
+  el.disabled=true;el.classList.add('saving');
+  try{
+    await call('updateCandidateFlag',row,flag,note);
+    var key=record&&(record.normalizedPhone||record.phoneKey||record.phone);
+    DATA.interviews.forEach(function(x){if(x.rowNumber===row||((x.normalizedPhone||x.phoneKey||x.phone)===key)){x.candidateFlag=flag;x.flagNote=note;}});
+    var cell=el.closest('td');
+    if(cell)cell.innerHTML=flagControl(row,flag);
+    writeCache();
+    notify('Flag updated.');
+  }catch(e){
+    el.value=prev;el.disabled=false;el.classList.remove('saving');
+    notify(e.message||'Could not update the flag. Nothing was changed.');
+  }
+}
+
+/* ---- sources: drop empty and "not specified" everywhere ---- */
+function isBlankSource(v){
+  var s=String(v==null?'':v).trim();
+  return !s||/^(not specified|not specified\.|unspecified|unknown|n\/a|na|-|—|blank|غير محدد|غيرمحدد)$/i.test(s);
+}
+function countBy(rows,key,fallback){
+  var list=rows||[];
+  if(key==='source')list=list.filter(function(r){return !isBlankSource(r.source);});
+  return window.__origCountBy?window.__origCountBy.call(window,list,key,fallback):[];
+}
+function drawCharts(){
+  if(window.__origDrawCharts)window.__origDrawCharts();
+  fixSourceCharts();
+}
+function fixSourceCharts(){
+  if(!chartsReady)return;
+  var arr=(typeof dashboardFiltered!=='undefined'&&dashboardFiltered)||(DATA&&DATA.interviews)||[];
+  var counts={};
+  arr.forEach(function(x){if(isBlankSource(x.source))return;var k=L(x.source)||String(x.source).trim();counts[k]=(counts[k]||0)+1;});
+  var rows=Object.keys(counts).map(function(k){return [k,counts[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,9);
+  var el=$('sourceChart');
+  if(el&&!el.closest('.hidden')){
+    if(!rows.length){el.innerHTML='<div class="empty">No source recorded in this period.</div>';}
+    else{
+      el.innerHTML='';
+      new google.visualization.BarChart(el).draw(google.visualization.arrayToDataTable([['Source','Interviews']].concat(rows)),
+        chartTheme({legend:{position:'none'},bars:'horizontal',chartArea:{width:'72%',height:'82%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10}}}));
+    }
+  }
+  var ins=window.dashboardInsights,sqEl=$('sourceQualityChart');
+  if(ins&&sqEl&&!sqEl.closest('.hidden')){
+    var sq=(ins.sourceQualityRows||[]).filter(function(r){return !isBlankSource(r.source);});
+    if(!sq.length){sqEl.innerHTML='<div class="empty">No source recorded in this period.</div>';}
+    else{
+      sqEl.innerHTML='';
+      var sqOpt=chartTheme({legend:{position:'bottom',textStyle:{fontSize:11}},chartArea:{width:'78%',height:'72%'},hAxis:{textStyle:{fontSize:10}},vAxis:{minValue:0,textStyle:{fontSize:10}}});
+      sqOpt.colors=['#94a3b8','#3b82f6','#16a34a'];
+      new google.visualization.ColumnChart(sqEl).draw(google.visualization.arrayToDataTable([['Source','Total','Technical Passed','Qualified']].concat(sq.slice(0,9).map(function(r){return [r.source,r.total,r.technicalPassed,r.qualified];}))),sqOpt);
+    }
+  }
+}
+
+/* ---- interviews page: dismissible notices instead of dashboard cards ---- */
+function readNotices(){try{return JSON.parse(localStorage.getItem(NOTICE_KEY)||'{}')||{};}catch(e){return {};}}
+function saveNotices(o){try{localStorage.setItem(NOTICE_KEY,JSON.stringify(o));}catch(e){}}
+function interviewNoticeData(){
+  var arr=(DATA&&DATA.interviews)||[];
+  var noFeedback=arr.filter(function(x){return !x.feedback||x.feedback==='No Feedback';});
+  var incomplete=arr.filter(function(x){return !x.phone||isBlankSource(x.source)||!x.dateTimestamp;});
+  return {
+    noFeedback:{count:noFeedback.length,title:noFeedback.length+' interviews have no result yet',text:'Record a result so the funnel and the pass rates stay accurate.',action:"filterNoFeedback()",actionLabel:'Show them'},
+    incomplete:{count:incomplete.length,title:incomplete.length+(incomplete.length===1?' record is':' records are')+' missing a phone, source or date',text:'These rows cannot be counted in source or date reporting until they are completed.',action:"",actionLabel:''}
+  };
+}
+function filterNoFeedback(){
+  var sel=$('f_feedback');
+  if(sel){
+    var opt=Array.from(sel.options).find(function(o){return o.value==='No Feedback';});
+    if(opt){sel.value='No Feedback';tablePage=1;filterCandidates();return;}
+  }
+  notify('No "No Feedback" option in this data set.');
+}
+function dismissNotice(id,count){
+  var o=readNotices();o[id]={count:count,ts:Date.now()};saveNotices(o);renderInterviewNotices();
+}
+function renderInterviewNotices(){
+  var host=$('interviewNotices');if(!host)return;
+  var d=interviewNoticeData(),o=readNotices(),items=[];
+  Object.keys(d).forEach(function(id){
+    var n=d[id];if(!n||!n.count)return;
+    var dis=o[id];if(dis&&dis.count>=n.count)return;
+    items.push('<div class="notice-card"><span class="n-dot"></span><div class="n-body"><div class="n-title">'+esc(n.title)+'</div><div class="n-text">'+esc(n.text)+'</div></div><div class="n-actions">'+
+      (n.actionLabel?'<button class="btn small light" onclick="'+n.action+'">'+esc(n.actionLabel)+'</button>':'')+
+      '<button class="btn small light" onclick="dismissNotice(\''+id+'\','+n.count+')">Dismiss</button></div></div>');
+  });
+  host.innerHTML=items.join('');
+  host.classList.toggle('hidden',!items.length);
+}
+function candidatesPage(){
+  if(window.__origCandidatesPage)window.__origCandidatesPage.call(window);
+  var c=$('content');if(!c)return;
+  var host=document.createElement('div');host.id='interviewNotices';host.className='notice-stack';
+  c.insertBefore(host,c.firstChild);
+  renderInterviewNotices();
+}
+
+/* reports page: the source breakdown must not show blank rows either */
+function reportsPage(){
+  if(window.__origReportsPage)window.__origReportsPage.call(window);
+  var panels=document.querySelectorAll('#content .panel');
+  for(var i=0;i<panels.length;i++){
+    var h=panels[i].querySelector('h3');
+    if(!h||!/recruitment sources/i.test(h.textContent||''))continue;
+    var wrap=panels[i].querySelector('.table-wrap');
+    if(!wrap)continue;
+    var rows=countBy(DATA.interviews,'source');
+    wrap.innerHTML=rows.length?'<table><thead><tr><th>Category</th><th>Interviews</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td dir="auto">'+esc(r[0])+'</td><td>'+fmt(r[1])+'</td></tr>';}).join('')+'</tbody></table>'
+      :'<div class="empty">No source recorded.</div>';
+  }
+}
+
+/* ===== drive test page (tester, mobile-first) ===== */
+var DT_QUEUE=null, DT_LOADING=false, DT_ACTIVE=null, DT_SAVING=false, DT_ERROR='', DT_DONE=0;
+var DT_CRITERIA=[
+  ['mirrors','Mirrors and horn','Mirrors, signals and horn used correctly'],
+  ['awareness','Awareness and steadiness','Observation, mirrors checks and a steady car'],
+  ['signals','Signals and manoeuvres','Signals given early, clean lane changes and turns'],
+  ['speed','Speed','Speed kept to the road and traffic'],
+  ['brakes','Brake use','Smooth, early braking without harsh stops']
+];
+function dtPerm(){return !!(APP_USER&&(APP_USER.isAdmin||APP_USER.permissions.includes('driveTest')));}
+function canOpenPage(page){
+  if(page==='driveTest')return dtPerm();
+  return window.__origCanOpenPage?window.__origCanOpenPage.call(window,page):false;
+}
+async function loadDriveTestQueue(force){
+  if(DT_LOADING)return DT_QUEUE;
+  if(DT_QUEUE&&!force)return DT_QUEUE;
+  DT_LOADING=true;DT_ERROR='';
+  try{
+    DT_QUEUE=window.__TESTQUEUE__?window.__TESTQUEUE__:await call('getDriveTestQueue');
+    return DT_QUEUE;
+  }catch(e){
+    DT_ERROR=e.message||String(e);
+    return DT_QUEUE;
+  }finally{DT_LOADING=false;}
+}
+function dtItems(){
+  if(!DT_QUEUE)return [];
+  return (DT_QUEUE.today||[]).concat(DT_QUEUE.expired||[]);
+}
+function driveTestPage(){
+  title('Drive tests','Record a drive test result');
+  DT_ACTIVE=null;
+  var c=$('content');
+  c.innerHTML='<section class="panel dt-panel"><div class="dt-head"><div><h3>Waiting for a drive test</h3><div class="subtitle" id="dtSub">Loading the queue…</div></div><button class="btn light small" onclick="reloadDriveTestQueue()">Refresh</button></div><div id="dtBody"><div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div></div></section>';
+  loadDriveTestQueue(true).then(function(){
+    var pending=window.__dtPendingRow;
+    window.__dtPendingRow=null;
+    if(pending&&dtFind(pending)){openDriveTestForm(pending);return;}
+    renderDriveTestList();
+    if(pending)notify('That candidate is not in the drive test queue any more. Reload the list if it should be.');
+  });
+}
+function openDriveTestFor(row){
+  if(!dtPerm()){notify('You do not have drive test access.');return;}
+  window.__dtPendingRow=row;
+  navigate('driveTest');
+}
+function reloadDriveTestQueue(){
+  var btn=event&&event.currentTarget?event.currentTarget:null;
+  loadDriveTestQueue(true).then(function(){renderDriveTestList();});
+}
+function renderDriveTestList(){
+  var body=$('dtBody');if(!body)return;
+  var sub=$('dtSub');
+  if(DT_ERROR&&!DT_QUEUE){
+    body.innerHTML='<div class="error">'+esc(DT_ERROR)+'</div><button class="btn light" onclick="reloadDriveTestQueue()">Try again</button>';
+    if(sub)sub.textContent='Could not load the queue.';
+    return;
+  }
+  var today=(DT_QUEUE&&DT_QUEUE.today)||[],expired=(DT_QUEUE&&DT_QUEUE.expired)||[];
+  if(sub)sub.textContent=(DT_QUEUE&&DT_QUEUE.date?formatSheetDateFromISO(DT_QUEUE.date)+' · ':'')+today.length+' waiting today'+(expired.length?' · '+expired.length+' past midnight':'')+(DT_DONE?' · '+DT_DONE+' saved this session':'');
+  if(!today.length&&!expired.length){
+    body.innerHTML='<div class="empty">Nobody is waiting for a drive test right now.</div>';
+    return;
+  }
+  var card=function(it,isExpired){
+    var wd=Number(it.waitingDays)||0;
+    return '<button type="button" class="dt-card'+(isExpired?' expired':'')+'" onclick="openDriveTestForm('+it.rowNumber+','+(isExpired?'1':'0')+')">'+
+      '<span class="dt-avatar">'+esc((it.name||'?').trim().slice(0,2).toUpperCase())+'</span>'+
+      '<span class="dt-main"><span class="dt-name" dir="auto">'+esc(it.name||'—')+'</span>'+
+      '<span class="dt-meta">'+esc(it.phone||'—')+(it.hub?' · '+esc(it.hub):'')+(it.license?' · '+esc(it.license):'')+'</span></span>'+
+      '<span class="dt-wait">'+(isExpired?'past midnight':(wd?wd+'d waiting':'today'))+'</span></button>';
+  };
+  body.innerHTML=(today.length?'<div class="dt-list">'+today.map(function(it){return card(it,false);}).join('')+'</div>':'<div class="empty">Nobody left for today.</div>')+
+    (expired.length?'<div class="dt-expired"><div class="dt-expired-head">'+expired.length+' still marked waiting from earlier days</div>'+expired.map(function(it){return card(it,true);}).join('')+'</div>':'');
+}
+function dtFind(row){
+  var all=dtItems();
+  for(var i=0;i<all.length;i++)if(Number(all[i].rowNumber)===Number(row))return all[i];
+  return null;
+}
+function openDriveTestForm(row){
+  var it=dtFind(row);if(!it)return;
+  DT_ACTIVE=it;DT_ERROR='';DT_SAVING=false;
+  var body=$('dtBody');if(!body)return;
+  var crit=DT_CRITERIA.map(function(cr){
+    return '<div class="dt-crit"><div class="dt-crit-head"><label for="dtc_'+cr[0]+'">'+esc(cr[1])+'</label><span class="dt-crit-val" id="dtv_'+cr[0]+'">0</span></div>'+
+      '<input type="range" id="dtc_'+cr[0]+'" min="0" max="20" step="1" value="0" oninput="dtSet(\''+cr[0]+'\',this.value)">'+
+      '<div class="dt-crit-hint">'+esc(cr[2])+'</div></div>';
+  }).join('');
+  var seg=function(id,opts,label){
+    return '<div class="dt-field"><label>'+esc(label)+'</label><div class="dt-seg" id="'+id+'">'+opts.map(function(o){
+      return '<button type="button" class="dt-seg-btn" data-val="'+esc(o[0])+'" onclick="dtSeg(\''+id+'\',\''+esc(o[0])+'\')">'+esc(o[1])+'</button>';
+    }).join('')+'</div></div>';
+  };
+  body.innerHTML='<div class="dt-form">'+
+    '<button type="button" class="dt-back" onclick="renderDriveTestList()">‹ Back to the list</button>'+
+    '<div class="dt-person"><span class="dt-avatar big">'+esc((it.name||'?').trim().slice(0,2).toUpperCase())+'</span><div><div class="dt-name big" dir="auto">'+esc(it.name||'—')+'</div><div class="dt-meta">'+esc(it.phone||'—')+(it.hub?' · '+esc(it.hub):'')+(it.acceptedAs?' · '+esc(it.acceptedAs):'')+'</div></div></div>'+
+    '<div class="dt-score"><div class="dt-score-num" id="dtTotal">0</div><div class="dt-score-label">out of 100</div></div>'+
+    '<div class="dt-crits">'+crit+'</div>'+
+    '<div class="dt-two">'+seg('dtLeftFoot',[['yes','Yes'],['no','No']],'Left foot used?')+seg('dtSeatbelt',[['yes','Yes'],['no','No']],'Seatbelt worn?')+'</div>'+
+    '<div class="dt-field"><label>Overall result</label><div class="dt-seg stack" id="dtOverall">'+
+      [['لائق','لائق — Pass'],['يوجد ملاحظات وتنبيهات','ملاحظات وتنبيهات — Pass with notes'],['غير لائق','غير لائق — Fail']].map(function(o){
+        return '<button type="button" class="dt-seg-btn" data-val="'+esc(o[0])+'" onclick="dtSeg(\'dtOverall\',\''+esc(o[0])+'\')">'+esc(o[1])+'</button>';
+      }).join('')+'</div></div>'+
+    '<div class="dt-field"><label for="dtNotes">Notes</label><textarea id="dtNotes" rows="3" maxlength="2000" dir="auto" placeholder="What happened on the test"></textarea></div>'+
+    '<div id="dtFormError" class="error hidden"></div>'+
+    '<div class="dt-savebar"><button class="btn gold" id="dtSave" onclick="saveDriveTestAssessment()">Save result</button></div>'+
+    '</div>';
+  window.scrollTo(0,0);
+  dtUpdateTotal();
+}
+function dtSet(key,value){
+  var v=Math.max(0,Math.min(20,Math.round(Number(value)||0)));
+  var el=$('dtc_'+key);if(el)el.value=v;
+  var lab=$('dtv_'+key);if(lab)lab.textContent=v;
+  dtUpdateTotal();
+}
+function dtSeg(id,val){
+  var host=$(id);if(!host)return;
+  host.querySelectorAll('.dt-seg-btn').forEach(function(b){b.classList.toggle('active',b.dataset.val===val);});
+  dtUpdateTotal();
+}
+function dtSegValue(id){
+  var host=$(id);if(!host)return '';
+  var on=host.querySelector('.dt-seg-btn.active');
+  return on?on.dataset.val:'';
+}
+function dtValues(){
+  var out={};
+  DT_CRITERIA.forEach(function(cr){out[cr[0]]=Number(($('dtc_'+cr[0])||{}).value||0);});
+  return out;
+}
+function dtUpdateTotal(){
+  var t=0;DT_CRITERIA.forEach(function(cr){t+=Number(($('dtc_'+cr[0])||{}).value||0);});
+  var el=$('dtTotal');if(el)el.textContent=t;
+  var btn=$('dtSave');
+  if(btn){
+    var ready=!!dtSegValue('dtOverall');
+    btn.disabled=!ready||DT_SAVING;
+    btn.title=ready?'':'Choose an overall result first';
+  }
+}
+async function saveDriveTestAssessment(){
+  if(DT_SAVING||!DT_ACTIVE)return;
+  var it=DT_ACTIVE,errEl=$('dtFormError'),btn=$('dtSave');
+  var criteria=dtValues();
+  var bad=DT_CRITERIA.filter(function(cr){return !(Number.isInteger(criteria[cr[0]])&&criteria[cr[0]]>=0&&criteria[cr[0]]<=20);});
+  var overall=dtSegValue('dtOverall'),left=dtSegValue('dtLeftFoot'),belt=dtSegValue('dtSeatbelt');
+  var fail=function(m){if(errEl){errEl.textContent=m;errEl.classList.remove('hidden');}notify(m);};
+  if(bad.length)return fail('Every criterion needs a whole number from 0 to 20.');
+  if(!overall)return fail('Choose an overall result.');
+  if(!left)return fail('Say whether the candidate used the left foot.');
+  if(!belt)return fail('Say whether the candidate wore a seatbelt.');
+  DT_SAVING=true;
+  var progress=startProgress(btn,'Saving…');
+  if(errEl)errEl.classList.add('hidden');
+  try{
+    var res=await call('saveDriveTestAssessment',{
+      rowNumber:it.rowNumber,
+      phone:it.phoneKey||it.phone,
+      criteria:criteria,
+      leftFoot:left,
+      seatbelt:belt,
+      overall:overall,
+      notes:($('dtNotes')&&$('dtNotes').value||'').slice(0,2000)
+    });
+    await progress.done('Saved ✓');
+    DT_DONE++;
+    DT_SAVING=false;
+    DT_ACTIVE=null;
+    var total=(res&&typeof res.total==='number')?res.total:null;
+    notify((it.name||'Candidate')+' saved'+(total!==null?' · '+total+'/100':'')+(res&&res.finalStatus?' · '+res.finalStatus:''));
+    /* the server owns row numbers now: reload instead of reusing this list */
+    loadDriveTestQueue(true).then(function(){renderDriveTestList();});
+  }catch(e){
+    DT_SAVING=false;
+    progress.fail();
+    fail(e.message||'The result was not saved.');
+  }
+}
+
+/* a tester whose only permission is drive tests should land on the queue */
+function startAuthenticatedApp(){
+  var p=window.__origStartAuthenticatedApp?window.__origStartAuthenticatedApp.call(window):Promise.resolve();
+  return Promise.resolve(p).then(function(){
+    if(APP_USER&&!canOpenPage(PAGE)&&canOpenPage('driveTest'))navigate('driveTest');
+  }).catch(function(){});
+}
+
+/* ===== backend contract round: phones on lifecycle calls, interviewRows, drive test data ===== */
+
+/* 1. send the phone with every lifecycle call so the server's wrong-row guard engages */
+var PHONE_ARGS={
+  updateInterview:[0,2], updateDriveTest:[0,3], updatePipelineCandidate:[0,2],
+  movePipelineToNotInterested:[0,2], moveHiredToNotInterested:[0,2], hirePipelineCandidate:[0,2],
+  returnHiredToPipeline:[0,3], reactivateNotInterested:[0,4],
+  updateLifecycleHub:[1,4], updateInterviewHub:[0,3]
+};
+function phoneForRow(row){
+  var r=(DATA&&DATA.interviews||[]).find(function(x){return x.rowNumber===row;});
+  if(r&&(r.phoneKey||r.normalizedPhone||r.phone))return r.phoneKey||r.normalizedPhone||r.phone;
+  var stages=['pipeline','notInterested','hired'];
+  for(var i=0;i<stages.length;i++){
+    var list=(LIFECYCLE_DATA&&LIFECYCLE_DATA[stages[i]])||[];
+    for(var j=0;j<list.length;j++){
+      if(list[j].rowNumber===row)return list[j].phoneKey||list[j].phone||'';
+    }
+  }
+  return '';
+}
+function call(method){
+  var args=Array.prototype.slice.call(arguments,1);
+  var spec=PHONE_ARGS[method];
+  if(spec&&args.length===spec[1]){
+    var phone=phoneForRow(args[spec[0]]);
+    if(phone)args.push(phone);
+  }
+  window.__lastCall={method:method,args:args};
+  return window.__origCall.apply(null,[method].concat(args));
+}
+
+/* 2. new sheet values in plain words */
+try{
+  LABELS['لم يتم الاختبار']='Not tested (expired)';
+  LABELS['تم التوظيف مباشرة']='Hired directly';
+}catch(e){}
+
+/* 3. candidates[].interviews is gone: rebuild it from interviewRows */
+function normalizeCandidates(){
+  if(!DATA||!DATA.candidates||DATA.__normalized)return;
+  var byRow={};
+  (DATA.interviews||[]).forEach(function(x){byRow[x.rowNumber]=x;});
+  DATA.candidates.forEach(function(c){
+    if(!Array.isArray(c.names))c.names=c.displayName?[c.displayName]:[];
+    if((!c.interviews||!c.interviews.length)&&Array.isArray(c.interviewRows)&&c.interviewRows.length){
+      c.interviews=c.interviewRows.map(function(r){return byRow[r];}).filter(Boolean);
+    }
+    if(!Array.isArray(c.interviews))c.interviews=[];
+    if(!c.latestInterview)c.latestInterview=c.interviews[c.interviews.length-1]||{};
+  });
+  DATA.__normalized=true;
+}
+
+/* 4. profile: interview history from the rebuilt list, plus the drive test assessment */
+function driveTestPanelHtml(x){
+  if(!x||(x.driveTestScore===undefined||x.driveTestScore===null||x.driveTestScore===''))return '';
+  var cr=x.driveTestCriteria||{};
+  var names=[['mirrors','Mirrors and horn'],['awareness','Awareness and steadiness'],['signals','Signals and manoeuvres'],['speed','Speed'],['brakes','Brake use']];
+  var rows=names.map(function(n){
+    var v=cr[n[0]];
+    return '<tr><td>'+esc(n[1])+'</td><td style="text-align:right;font-variant-numeric:tabular-nums">'+esc(v===undefined||v===null||v===''?'—':v)+' <span class="dt-of">/ 20</span></td></tr>';
+  }).join('');
+  var overallMap={'لائق':'لائق — Pass','يوجد ملاحظات وتنبيهات':'ملاحظات وتنبيهات — Pass with notes','غير لائق':'غير لائق — Fail'};
+  var overallText=overallMap[String(x.driveTestOverall||'').trim()]||x.driveTestOverall||'—';
+  var yn=function(v){var s=String(v||'').trim().toLowerCase();return s==='yes'||s==='نعم'?'Yes':s==='no'||s==='لا'?'No':'—';};
+  return '<div class="panel-head"><h3>Drive test</h3><span class="subtitle">'+esc(x.driveTestTestedBy?'Tested by '+x.driveTestTestedBy:'Recorded assessment')+(x.driveTestTestedAt?' · '+esc(x.driveTestTestedAt):'')+'</span></div>'+
+    '<div class="cards"><div class="metric"><div class="label">Score</div><div class="value">'+esc(x.driveTestScore)+' <span class="dt-of">/ 100</span></div></div>'+
+    '<div class="metric"><div class="label">Overall</div><div class="value" dir="auto" style="font-size:15px">'+esc(overallText)+'</div></div>'+
+    '<div class="metric"><div class="label">Left foot</div><div class="value" style="font-size:15px">'+esc(yn(x.driveTestLeftFoot))+'</div></div>'+
+    '<div class="metric"><div class="label">Seatbelt</div><div class="value" style="font-size:15px">'+esc(yn(x.driveTestSeatbelt))+'</div></div></div>'+
+    '<div class="table-wrap plain" style="margin-top:12px"><table><thead><tr><th>Criterion</th><th style="text-align:right">Score</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function showProfile(phone,sourcePage){
+  normalizeCandidates();
+  if(window.__origShowProfile)window.__origShowProfile.call(window,phone,sourcePage);
+  var c=(DATA&&DATA.candidates||[]).find(function(x){return x.normalizedPhone===phone;});
+  if(!c)return;
+  var html=driveTestPanelHtml(c.latestInterview||{});
+  if(!html)return;
+  var panel=document.createElement('section');panel.className='panel';panel.innerHTML=html;
+  var panels=document.querySelectorAll('#content .panel'),target=null;
+  for(var i=0;i<panels.length;i++){
+    var h=panels[i].querySelector('h3');
+    if(h&&/all interviews/i.test(h.textContent||'')){target=panels[i];break;}
+  }
+  if(target&&target.parentNode)target.parentNode.insertBefore(panel,target);
+  else if($('content'))$('content').appendChild(panel);
+}
 
 </script>
 </body>
