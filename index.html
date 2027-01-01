@@ -508,6 +508,248 @@
     .funnel-row.branch .f-conv{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
     .dt-of{font-size:11px;color:var(--muted);font-weight:600}
 
+/* ===== drive test waiting list numbering ===== */
+.dt-card{position:relative}
+.dt-idx{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--surface-2,#f1f5f9);border:1px solid var(--line)}
+.dt-card.expired .dt-idx{color:#b45309}
+@media (max-width:560px){.dt-idx{width:20px;height:20px;font-size:10px}}
+
+/* ===== drive test history ===== */
+.dt-history{margin-top:14px}
+.dt-hist-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dt-hist-list{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.dt-hist-row{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--surface,#fff)}
+.dt-hist-line{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.dt-hist-date{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dt-hist-name{font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.dt-hist-score{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.dt-hist-line2{display:flex;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:3px}
+.dt-hist-edited{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#b45309}
+.dt-hist-comment{margin-top:7px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.dt-hist-comment.empty-comment{color:var(--muted);font-style:italic}
+.dt-hist-actions{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.dt-hist-note{font-size:11.5px;color:var(--muted)}
+.dt-edit-banner{margin:12px 0 0;padding:9px 12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12.5px;line-height:1.45}
+.dt-panel-comment{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dt-panel-comment-label{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.dt-panel-comment p{margin:0;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dt-panel-comment-meta{margin-top:6px;font-size:11.5px;color:var(--muted)}
+.dt-comment-inline{font-size:11.5px;color:var(--muted);margin-top:3px;max-width:260px;white-space:normal;line-height:1.4}
+.panel-foot{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* ==========================================================================
+   iOS glass direction: floating rails, translucent panels, rounded controls.
+   Performance: backdrop-filter only on the surfaces that carry the design
+   (sidebar, topbar, menus, modal, toast, sync pill). Cards use a translucent
+   fill and a hairline border instead, so a page of 40 cards still scrolls.
+   Every blurred surface also has a solid fallback and motion is honoured.
+   ========================================================================== */
+:root{
+  --glass:rgba(255,255,255,.82);
+  --glass-2:rgba(255,255,255,.62);
+  --glass-line:rgba(255,255,255,.72);
+  --glass-line-2:rgba(16,19,24,.06);
+  --glass-shadow:0 10px 30px rgba(16,19,24,.08),0 2px 8px rgba(16,19,24,.04);
+  --glass-shadow-lg:0 28px 70px rgba(16,19,24,.22),0 8px 24px rgba(16,19,24,.10);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.85);
+  --rail-bg:rgba(13,15,19,.88);
+  --rail-line:rgba(255,255,255,.10);
+}
+.dark-mode{
+  --glass:rgba(28,32,39,.66);
+  --glass-2:rgba(24,28,34,.5);
+  --glass-line:rgba(255,255,255,.08);
+  --glass-line-2:rgba(255,255,255,.05);
+  --glass-shadow:0 10px 30px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.28);
+  --glass-shadow-lg:0 28px 70px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.4);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --rail-bg:rgba(14,16,20,.72);
+  --rail-line:rgba(255,255,255,.08);
+}
+
+/* ---------- page wash: something for the glass to sit on ---------- */
+body::before{background:
+  radial-gradient(1100px 680px at 4% -16%,rgba(232,121,36,.34),transparent 58%),
+  radial-gradient(900px 560px at 96% -6%,rgba(37,99,235,.28),transparent 56%),
+  radial-gradient(900px 640px at 54% 116%,rgba(18,128,90,.24),transparent 60%),
+  radial-gradient(680px 460px at 38% 44%,rgba(147,51,234,.13),transparent 64%),
+  radial-gradient(520px 360px at 78% 62%,rgba(232,121,36,.12),transparent 66%)}
+.dark-mode::before{background:
+  radial-gradient(1000px 620px at 8% -12%,rgba(232,121,36,.16),transparent 60%),
+  radial-gradient(820px 520px at 92% -2%,rgba(37,99,235,.16),transparent 58%),
+  radial-gradient(760px 560px at 62% 112%,rgba(18,128,90,.10),transparent 62%)}
+
+/* ---------- sidebar: floating glass rail ---------- */
+.sidebar{
+  inset:12px auto 12px 12px;
+  width:calc(var(--side-w) - 12px);
+  border-radius:26px;
+  background:var(--rail-bg);
+  border:1px solid var(--rail-line);
+  box-shadow:var(--glass-shadow-lg),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+  padding:12px 10px;
+}
+.sidebar::after{display:none}
+.side-collapsed .sidebar{width:calc(var(--side-w-collapsed) - 12px);padding-left:8px;padding-right:8px}
+.side-collapsed .side-top{flex-direction:column;align-items:center;gap:7px;padding:4px 0 10px;min-height:0}
+.side-collapsed .side-toggle{position:static;width:22px;height:22px;transform:rotate(180deg);border-radius:8px}
+.side-collapsed .brand-mark{width:30px;height:30px;border-radius:11px;font-size:13px}
+.main{margin-left:var(--side-w)}
+.side-collapsed .main{margin-left:var(--side-w-collapsed)}
+.sidebar .brand{padding-right:20px}
+.sidebar .brand small{font-size:8px;letter-spacing:.045em;line-height:1.35;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar .side-toggle{width:24px;height:24px;right:0;top:6px}
+.brand-mark{border-radius:12px;box-shadow:0 8px 20px rgba(232,121,36,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.nav button{border-radius:14px}
+.nav button.active{
+  background:linear-gradient(180deg,rgba(232,121,36,.34),rgba(232,121,36,.18));
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 18px rgba(232,121,36,.20);
+}
+.nav button.active::before{display:none}
+.nav button:hover{background:rgba(255,255,255,.09)}
+.nav-icon svg{stroke-width:1.8}
+.side-foot{border-top:1px solid rgba(255,255,255,.08)}
+.side-action{border-radius:12px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10)}
+.side-profile{border-radius:14px}
+
+/* ---------- topbar: sticky glass bar ---------- */
+.topbar{
+  position:sticky;top:10px;z-index:20;
+  padding:12px 16px;
+  margin:-2px 0 18px;
+  border-radius:22px;
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow),var(--glass-inset);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+}
+.page-eyebrow{font-size:10px;letter-spacing:.12em}
+.icon-btn,.mobile-menu{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--glass-2);
+  border:1px solid var(--glass-line);
+  box-shadow:0 4px 14px rgba(16,19,24,.07),var(--glass-inset);
+  color:var(--ink-2);
+}
+.icon-btn:hover,.mobile-menu:hover{background:var(--surface);transform:translateY(-1px)}
+.icon-btn svg,.mobile-menu svg{width:16px;height:16px}
+
+/* ---------- buttons and chips as floating pills ---------- */
+.btn{border-radius:999px;padding:8px 16px}
+.btn.gold{background:linear-gradient(180deg,#f08a35,var(--accent));box-shadow:0 8px 20px rgba(232,121,36,.30),inset 0 1px 0 rgba(255,255,255,.32)}
+.btn.light{background:var(--glass-2);border:1px solid var(--glass-line);color:var(--ink-2);box-shadow:0 3px 10px rgba(16,19,24,.05),var(--glass-inset)}
+.btn.light:hover{background:var(--surface);border-color:var(--line)}
+.chip{border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line);box-shadow:0 2px 8px rgba(16,19,24,.04)}
+.chip.active,.dashboard-tabs .chip.active,.preset-chips .chip.active{background:linear-gradient(180deg,#f08a35,var(--accent))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 18px rgba(232,121,36,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.search-expand{border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.search-expand.expanded{border-color:rgba(232,121,36,.5);box-shadow:0 0 0 4px rgba(232,121,36,.12)}
+.field select,.field input,.field textarea{border-radius:12px}
+
+/* ---------- cards and panels: translucent, not blurred ---------- */
+.panel{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:22px;
+  box-shadow:var(--glass-shadow),var(--glass-inset);
+}
+.metric{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:18px;
+  box-shadow:0 6px 20px rgba(16,19,24,.06),var(--glass-inset);
+}
+.metric:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(16,19,24,.09),var(--glass-inset)}
+.metric .value{letter-spacing:-.035em}
+.panel-head h3,.panel>h3{letter-spacing:-.01em}
+.table-wrap{border-radius:16px;border:1px solid var(--glass-line-2);background:rgba(255,255,255,.72)}
+.dark-mode .table-wrap{background:rgba(255,255,255,.02)}
+table thead th{background:rgba(246,247,249,.7)}
+.dark-mode table thead th{background:rgba(255,255,255,.03)}
+tbody tr:hover{background:rgba(232,121,36,.05)}
+.notice,.error,.empty{border-radius:14px}
+.insight-row{border-radius:14px}
+.health-item{border-radius:16px}
+
+/* ---------- floating surfaces that do carry blur ---------- */
+.modal{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  border-radius:26px;
+  box-shadow:var(--glass-shadow-lg),var(--glass-inset);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);
+  backdrop-filter:blur(30px) saturate(180%);
+}
+.modal-backdrop{background:rgba(10,13,18,.42)}
+.filter-menu,.glass-menu{
+  border-radius:18px;
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow-lg),var(--glass-inset);
+}
+.toast{
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow-lg),var(--glass-inset);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
+}
+.sync-pill{
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-shadow-lg),var(--glass-inset);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
+}
+
+/* ---------- drive test cards get the same language ---------- */
+.dt-card{border-radius:18px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.dt-card:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(16,19,24,.10)}
+.dt-hist-row{border-radius:18px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.dt-panel{border-radius:24px}
+.dt-savebar{border-radius:18px}
+.dt-seg{border-radius:14px}
+.dt-seg-btn{border-radius:11px}
+
+/* ---------- charts sit on the glass, so keep them transparent ---------- */
+.chart{background:transparent}
+.chart>div,.chart svg{background:transparent!important}
+
+/* ---------- mobile: the rail becomes a glass drawer ---------- */
+@media(max-width:820px){
+  .sidebar{inset:8px auto 8px 8px;width:min(288px,84vw);border-radius:24px;transform:translateX(calc(-100% - 16px))}
+  .sidebar.nav-open{transform:none}
+  .main,.side-collapsed .main{margin-left:0;width:100%}
+  .topbar{top:8px;border-radius:20px;padding:11px 13px}
+  .side-scrim{background:rgba(10,13,18,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+}
+@media(max-width:560px){
+  .topbar{padding:10px 12px;border-radius:18px;position:static;margin-bottom:14px}
+  .panel{border-radius:18px;padding:15px 14px 13px}
+  .metric{border-radius:16px}
+  .top-actions{gap:6px;flex-wrap:wrap}
+  .icon-btn,.mobile-menu{width:34px;height:34px}
+  .btn{padding:8px 13px;font-size:12px}
+  .top-actions .btn.gold{padding:8px 14px}
+}
+
+/* ---------- solid fallback when blur is unavailable ---------- */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .sidebar{background:var(--side)!important}
+  .topbar,.modal,.toast,.sync-pill,.filter-menu,.glass-menu{background:var(--surface)!important}
+  .panel,.metric{background:var(--surface)!important}
+  .side-scrim{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* ---------- motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .metric:hover,.dt-card:hover,.icon-btn:hover,.btn:hover,.dt-card:hover{transform:none!important}
+  .nav button,.btn,.chip,.metric,.panel,.dt-card{transition:none!important}
+}
+
   </style>
 </head>
 <body>
@@ -1764,6 +2006,10 @@
   window.__origCandidatesPage=window.candidatesPage;
   window.__origCountBy=window.countBy;
   window.__origDrawCharts=window.drawCharts;
+  window.__origDrawDashboardLifecycleCharts=window.drawDashboardLifecycleCharts;
+  window.__origRenderLifecycleStage=window.renderLifecycleStage;
+  window.__origInterviewExportColumns=window.interviewExportColumns;
+  window.__origExportLifecycle=window.exportLifecycle;
   window.__origUpdateFlagFromSelect=window.updateFlagFromSelect;
   window.__origCanOpenPage=window.canOpenPage;
   window.__origReportsPage=window.reportsPage;
@@ -1988,20 +2234,21 @@ function interviewTable(arr){
     arr.map(function(x){
       var repeat=!!x.normalizedPhone&&repeatPhones.has(x.normalizedPhone);
       var canEdit=can('interviews')||can('driveTest')||can('pipeline')||can('flags');
-      return '<tr data-row="'+x.rowNumber+'" class="'+(repeat?'repeat-row':'')+'"><td><input class="row-select interview-row-select" type="checkbox" data-row="'+x.rowNumber+'" '+(bulkSelection.has('i:'+x.rowNumber)?'checked':'')+' onchange="toggleInterviewSelection('+x.rowNumber+',this.checked)" aria-label="Select '+esc(x.name||'candidate')+'"></td><td>'+esc(x.date)+'</td><td>'+(x.normalizedPhone?'<button class="link" onclick="showProfile(\''+esc(x.normalizedPhone)+'\')">'+esc(x.name||'—')+'</button>':esc(x.name||'—'))+'</td><td>'+esc(x.phone||'—')+'</td><td class="x" dir="auto">'+esc(x.secondPhone||'—')+'</td><td>'+flagBadge(x.candidateFlag)+'</td><td class="x" dir="auto">'+esc(x.address||'—')+'</td><td>'+esc(L(x.source)||'—')+'</td><td class="x" dir="auto">'+esc(L(x.degree)||'—')+'</td><td class="x" dir="auto">'+esc(L(normalizeLicense(x.license))||'—')+'</td><td class="x" dir="auto">'+esc(x.sapCode||'—')+'</td><td class="x" dir="auto">'+esc(x.comment||'—')+'</td><td class="x" dir="auto">'+esc(x.age||'—')+'</td><td class="x" dir="auto">'+esc(x.ageScore||'—')+'</td><td class="x" dir="auto">'+esc(x.englishScore||'—')+'</td><td class="x" dir="auto">'+esc(x.appearanceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.behaviorScore||'—')+'</td><td class="x" dir="auto">'+esc(x.navigationScore||'—')+'</td><td class="x" dir="auto">'+esc(x.experienceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.licenseScore||'—')+'</td><td class="x" dir="auto">'+esc(x.educationScore||'—')+'</td><td class="x">'+esc(x.totalScore||'—')+'</td><td class="x" dir="auto">'+status(x.originalFeedback||x.feedback)+'</td><td>'+esc(L(x.driveTest)||'—')+'</td><td>'+status(x.feedback)+'</td><td class="x" dir="auto">'+esc(x.rejectionReason||'—')+'</td><td class="x">'+esc(x.acceptedAs||'—')+'</td><td><div class="row-actions">'+(canEdit?kebabButton({row:x.rowNumber,stage:'interviews',phone:x.normalizedPhone||x.phone,name:x.name}):'—')+'</div></td></tr>';
+      return '<tr data-row="'+x.rowNumber+'" class="'+(repeat?'repeat-row':'')+'"><td><input class="row-select interview-row-select" type="checkbox" data-row="'+x.rowNumber+'" '+(bulkSelection.has('i:'+x.rowNumber)?'checked':'')+' onchange="toggleInterviewSelection('+x.rowNumber+',this.checked)" aria-label="Select '+esc(x.name||'candidate')+'"></td><td>'+esc(x.date)+'</td><td>'+(x.normalizedPhone?'<button class="link" onclick="showProfile(\''+esc(x.normalizedPhone)+'\')">'+esc(x.name||'—')+'</button>':esc(x.name||'—'))+'</td><td>'+esc(x.phone||'—')+'</td><td class="x" dir="auto">'+esc(x.secondPhone||'—')+'</td><td>'+flagBadge(x.candidateFlag)+'</td><td class="x" dir="auto">'+esc(x.address||'—')+'</td><td>'+esc(L(x.source)||'—')+'</td><td class="x" dir="auto">'+esc(L(x.degree)||'—')+'</td><td class="x" dir="auto">'+esc(L(normalizeLicense(x.license))||'—')+'</td><td class="x" dir="auto">'+esc(x.sapCode||'—')+'</td><td class="x" dir="auto">'+esc(x.comment||'—')+'</td><td class="x" dir="auto">'+esc(x.age||'—')+'</td><td class="x" dir="auto">'+esc(x.ageScore||'—')+'</td><td class="x" dir="auto">'+esc(x.englishScore||'—')+'</td><td class="x" dir="auto">'+esc(x.appearanceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.behaviorScore||'—')+'</td><td class="x" dir="auto">'+esc(x.navigationScore||'—')+'</td><td class="x" dir="auto">'+esc(x.experienceScore||'—')+'</td><td class="x" dir="auto">'+esc(x.licenseScore||'—')+'</td><td class="x" dir="auto">'+esc(x.educationScore||'—')+'</td><td class="x">'+esc(x.totalScore||'—')+'</td><td class="x" dir="auto">'+status(x.originalFeedback||x.feedback)+'</td><td>'+esc(L(x.driveTest)||'—')+(String(x.driveTestComment||'').trim()?'<div class="dt-comment-inline" dir="auto">'+esc(String(x.driveTestComment).trim())+'</div>':'')+'</td><td>'+status(x.feedback)+'</td><td class="x" dir="auto">'+esc(x.rejectionReason||'—')+'</td><td class="x">'+esc(x.acceptedAs||'—')+'</td><td><div class="row-actions">'+(canEdit?kebabButton({row:x.rowNumber,stage:'interviews',phone:x.normalizedPhone||x.phone,name:x.name}):'—')+'</div></td></tr>';
     }).join('')+'</tbody></table></div>';
 }
 function lifecycleTable(rows,stage){
   if(!rows.length)return '<div class="empty">No records found.</div>';
   return '<div class="table-wrap"><table class="actions-table stage-'+stage+'"><thead><tr><th><input class="row-select" type="checkbox" aria-label="Select visible candidates" onchange="toggleVisibleLifecycleSelection(\''+stage+'\',this.checked)"></th><th>Name</th><th>Phone</th><th>Hub</th><th>Type</th>'+
-    (stage==='pipeline'?'<th>Acceptance Date</th><th>Aging</th><th>Status</th><th>Expected Joining</th>':'')+
+    (stage==='pipeline'?'<th>Acceptance Date</th><th>Aging (from interview)</th><th>Status</th><th>Expected Joining</th>':'')+
     (stage==='notInterested'?'<th>Reason</th><th>Acceptance / Follow-up</th>':'')+
     (stage==='hired'?'<th>Joining Date</th><th>Referral</th>':'')+
     '<th style="text-align:right">Actions</th></tr></thead><tbody>'+
     rows.map(function(r){
-      var days=r.acceptanceTimestamp?Math.max(0,Math.floor((Date.now()-r.acceptanceTimestamp)/86400000)):null;
-      var aging=days===null?'—':'<span class="status'+(days>21?' Waiting-List':'')+'">'+days+' days</span>';
-      return '<tr data-row="'+r.rowNumber+'"><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="'+r.rowNumber+'" data-phone-key="'+esc(r.phoneKey)+'" '+(bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':'')+' onchange="toggleLifecycleSelection(\''+stage+'\','+r.rowNumber+',\''+esc(r.phoneKey)+'\',this.checked)" aria-label="Select '+esc(r.name||'candidate')+'"></td><td dir="auto">'+esc(r.name||'—')+'</td><td>'+esc(r.phone||'—')+'</td><td>'+esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))+'</td><td>'+esc(r.type||'—')+'</td>'+
+      var days=typeof pipelineAgingDays==='function'?pipelineAgingDays(r):(r.acceptanceTimestamp?Math.max(0,Math.floor((Date.now()-r.acceptanceTimestamp)/86400000)):null);
+      var fromInterview=typeof interviewTsForLifecycleRow==='function'&&interviewTsForLifecycleRow(r);
+      var aging=days===null?'—':'<span class="status'+(days>21?' Waiting-List':'')+'" title="'+(fromInterview?'Counted from the interview date':'No interview date found - counted from the acceptance date')+'">'+days+' days</span>';
+      return '<tr data-row="'+r.rowNumber+'"><td><input class="row-select lifecycle-row-select" type="checkbox" data-row="'+r.rowNumber+'" data-phone-key="'+esc(r.phoneKey)+'" '+(bulkSelection.has('l:'+stage+':'+r.phoneKey)?'checked':'')+' onchange="toggleLifecycleSelection(\''+stage+'\','+r.rowNumber+',\''+esc(r.phoneKey)+'\',this.checked)" aria-label="Select '+esc(r.name||'candidate')+'"></td><td dir="auto">'+(stage==='pipeline'&&(r.phoneKey||r.phone)?'<button class="link" onclick="showProfile(\''+esc(normalizeEgyptPhone(r.phoneKey||r.phone))+'\',\'pipeline\')">'+esc(r.name||'—')+'</button>':esc(r.name||'—'))+'</td><td>'+esc(r.phone||'—')+'</td><td>'+esc((r.hub||'—')+(r.hub==='Other'&&r.hubNotes?' — '+r.hubNotes:''))+'</td><td>'+esc(r.type||'—')+'</td>'+
         (stage==='pipeline'?'<td>'+esc(r.acceptanceDate||'—')+'</td><td>'+aging+'</td><td>'+esc(r.status||'—')+'</td><td>'+esc(r.expectedJoiningDate||'—')+'</td>':'')+
         (stage==='notInterested'?'<td dir="auto">'+esc(r.reason||'—')+'</td><td style="white-space:normal;min-width:220px">'+esc(r.acceptanceDate||'—')+'</td>':'')+
         (stage==='hired'?'<td>'+esc(r.joiningDate||'—')+'</td><td>'+esc(r.referral||'—')+'</td>':'')+
@@ -2063,9 +2310,8 @@ function dashboard(){
       '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Source performance</h3></div><span class="panel-note">Pipeline and hires matched by phone number</span></div><div id="dashSourceTable"></div></section>'+
       '<div class="grid2"><section class="panel"><div class="panel-head"><div class="panel-title"><h3>Interview volume by source</h3></div></div><div id="sourceChart" class="chart"></div></section>'+
       '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Source quality</h3></div></div><div id="sourceQualityChart" class="chart"></div></section></div>'+
-      '<div class="grid2"><section class="panel"><div class="panel-head"><div class="panel-title"><h3>Awaiting drive tests — aging</h3></div></div><div id="agingChart" class="chart"></div></section>'+
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Latest interviews</h3></div></div><div id="latestInterviewTable"></div></section></div></section>'+
-    '<section data-dash-panel="pipeline" class="hidden"><div class="cards" id="pipelineMetrics"></div><div class="grid2"><section class="panel"><h3>Acceptance trend</h3><div id="pipelineTrendChart" class="chart"></div></section><section class="panel"><h3>Pipeline status</h3><div id="pipelineStatusChart" class="chart"></div></section></div><div class="grid2"><section class="panel"><h3>Pipeline by hub</h3><div id="pipelineHubChart" class="chart"></div></section><section class="panel"><h3>Expected joining dates</h3><div id="pipelineExpectedJoiningTable"></div></section></div></section>'+
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Latest interviews</h3></div></div><div id="latestInterviewTable"></div></section></section>'+
+    '<section data-dash-panel="pipeline" class="hidden"><div class="cards" id="pipelineMetrics"></div><div class="grid2"><section class="panel"><h3>Acceptance trend (by interview month)</h3><div id="pipelineTrendChart" class="chart"></div></section><section class="panel"><h3>Pipeline status</h3><div id="pipelineStatusChart" class="chart"></div></section></div><div class="grid2"><section class="panel"><h3>Pipeline by hub</h3><div id="pipelineHubChart" class="chart"></div></section><section class="panel"><h3>Expected joining dates</h3><div id="pipelineExpectedJoiningTable"></div></section></div></section>'+
     '<section data-dash-panel="hiring" class="hidden"><div class="cards" id="hiringMetrics"></div><div class="grid2"><section class="panel"><h3>Hiring trend</h3><div id="hiringTrendChart" class="chart"></div></section><section class="panel"><h3>Hires by hub</h3><div id="hiringHubChart" class="chart"></div></section></div><section class="panel"><h3>Hires by type</h3><div id="hiringTypeChart" class="chart"></div></section></section>'+
     '<section data-dash-panel="notInterested" class="hidden"><div class="cards" id="notInterestedMetrics"></div><div class="grid2"><section class="panel"><h3>Not interested trend</h3><div id="notInterestedTrendChart" class="chart"></div></section><section class="panel"><h3>Most common reasons</h3><div id="notInterestedReasonChart" class="chart"></div></section></div><section class="panel"><h3>Not interested by type</h3><div id="notInterestedTypeChart" class="chart"></div></section></section>';
   applyDashboardFilters();
@@ -2131,8 +2377,7 @@ function renderDashboardExtras(){
       '</div>';
   }
   /* funnel */
-  var directHired=arr.filter(function(x){return String(x.driveTest||'').trim()==='تم التوظيف مباشرة';}).length;
-  var stages=[['Interviews',arr.length],['Unique candidates',unique.size],['Technical pass',techPassed],['Drive test pass',drivePassed],['Hired directly, no drive test',directHired,true],['Accepted to pipeline',acceptedTotal],['Hired',life.hired.length]];
+  var stages=[['Interviews',arr.length],['Unique candidates',unique.size],['Technical pass',techPassed],['Drive test pass',drivePassed],['Hired',life.hired.length]];
   var max=Math.max(1,arr.length);
   var funnel=$('lifecycleFunnel');
   if(funnel){
@@ -2178,9 +2423,9 @@ function renderDashboardExtras(){
     var stale=waiting.filter(function(x){return x.dateTimestamp&&Date.now()-x.dateTimestamp>14*86400000;});
     var noFeedback=arr.filter(function(x){return !x.feedback||x.feedback==='No Feedback';});
     var missing=arr.filter(function(x){return !x.phone||isBlankSource(x.source)||!x.dateTimestamp;});
-    var longStage=life.pipeline.filter(function(r){return r.acceptanceTimestamp&&Date.now()-r.acceptanceTimestamp>30*86400000;});
+    var longStage=life.pipeline.filter(function(r){var d=(typeof pipelineAgingDays==='function')?pipelineAgingDays(r):(r.acceptanceTimestamp?Math.floor((Date.now()-r.acceptanceTimestamp)/86400000):null);return d!==null&&d>30;});
     var soon=life.pipeline.filter(function(r){var d=Date.parse(r.expectedJoiningDate||'');return !Number.isNaN(d)&&d-Date.now()<14*86400000&&d-Date.now()>-86400000;});
-    var cards=[['Waiting for drive test',waiting.length,stale.length+' over 14 days'],['30+ days in pipeline',longStage.length,'of '+life.pipeline.length+' pipeline candidates'],['Joining within 14 days',soon.length,'expected joining dates']];
+    var cards=[['Waiting for drive test',waiting.length,stale.length+' over 14 days'],['30+ days since interview',longStage.length,'of '+life.pipeline.length+' pipeline candidates'],['Joining within 14 days',soon.length,'expected joining dates']];
     health.innerHTML='<div class="health-grid">'+cards.map(function(c){
       return '<div class="health-item"><div class="h-label">'+esc(c[0])+'</div><div class="h-value">'+fmt(c[1])+'</div><div class="h-note">'+esc(c[2])+'</div></div>';
     }).join('')+'</div>';
@@ -2190,7 +2435,7 @@ function renderDashboardExtras(){
   if(waiting.length)insights.push(['warn',waiting.length+' candidates waiting for a drive test',stale.length?stale.length+' of them have been waiting more than 14 days':'All within the last 14 days']);
   var worst=rows.filter(function(r){return r.total>=5;}).sort(function(a,b){return (a.tech/a.total)-(b.tech/b.total);})[0];
   if(worst&&worst.total>=5&&pct(worst.tech,worst.total)<35)insights.push(['bad','Low qualification rate from '+worst.name,pct(worst.tech,worst.total)+'% of '+worst.total+' interviews passed the technical interview']);
-  if(longStage.length)insights.push(['info',longStage.length+' pipeline candidates over 30 days','Review status and expected joining dates']);
+  if(longStage.length)insights.push(['info',longStage.length+' pipeline candidates over 30 days since interview','Review status and expected joining dates']);
   if(noFeedback.length)insights.push(['info',noFeedback.length+' interviews without a result','Record a result to keep the funnel accurate']);
   if(missing.length)insights.push(['bad',missing.length+' incomplete records','Missing phone, source or interview date']);
   if(!insights.length)insights.push(['ok','No open issues in this period','All records have results and no candidate is stuck']);
@@ -2206,6 +2451,7 @@ function renderDashboardExtras(){
     var b2c=hires.filter(function(r){return String(r.type||'').toUpperCase()==='B2C';}).length;
     var other=hires.length-b2b-b2c;
     var dated=hires.filter(function(r){return r.joiningTimestamp&&r.acceptanceTimestamp&&r.joiningTimestamp>=r.acceptanceTimestamp;});
+    /* acceptanceTimestamp is the interview date now; the sheet's own value is kept as sheetAcceptanceTimestamp */
     var avg=dated.length?Math.round(dated.reduce(function(s,r){return s+(r.joiningTimestamp-r.acceptanceTimestamp)/86400000;},0)/dated.length):null;
     var hcard=function(label,value,hint){
       return '<div class="metric"><div class="label">'+esc(label)+'</div><div class="value">'+(typeof value==='number'?fmt(value):esc(value))+'</div><div class="hint">'+esc(hint)+'</div></div>';
@@ -2214,10 +2460,12 @@ function renderDashboardExtras(){
       hcard('Hired in period',hires.length,'Joining date inside the selected period')+
       hcard('B2B hires',b2b,hires.length?Math.round(b2b/hires.length*100)+'% of hires':'No hires in period')+
       hcard('B2C hires',b2c,hires.length?Math.round(b2c/hires.length*100)+'% of hires':'No hires in period')+
-      (other?hcard('Unspecified type',other,'No B2B or B2C recorded'):'')+
-      hcard('Average time to hire',avg===null?'—':avg+' days',avg===null?'Needs both an acceptance and a joining date':dated.length+' of '+hires.length+' hires have both dates')+
+
+      hcard('Average time to hire',avg===null?'—':avg+' days',avg===null?'Needs both an interview and a joining date':'Interview date to joining date · '+dated.length+' of '+hires.length+' hires')+
       '</div>';
   }
+  var pm=$('pipelineMetrics');
+  if(pm){var pl=pm.querySelector('.label');if(pl&&/pipeline records/i.test(pl.textContent||''))pl.textContent='Pipeline records (by interview date)';}
   drawTrendCombo(arr,life);
 }
 function drawTrendCombo(arr,life){
@@ -2531,7 +2779,8 @@ function reportsPage(){
 }
 
 /* ===== drive test page (tester, mobile-first) ===== */
-var DT_QUEUE=null, DT_LOADING=false, DT_ACTIVE=null, DT_SAVING=false, DT_ERROR='', DT_DONE=0;
+var DT_QUEUE=null, DT_LOADING=false, DT_ACTIVE=null, DT_SAVING=false, DT_ERROR='', DT_DONE=0, DT_EDITING=false;
+var DT_HIST={open:false,days:30,data:null,loading:false,error:''};
 var DT_CRITERIA=[
   ['mirrors','Mirrors and horn','Mirrors, signals and horn used correctly'],
   ['awareness','Awareness and steadiness','Observation, mirrors checks and a steady car'],
@@ -2556,6 +2805,13 @@ async function loadDriveTestQueue(force){
     return DT_QUEUE;
   }finally{DT_LOADING=false;}
 }
+function dtWaitDays(it){
+  if(!it)return 0;
+  var raw=it.waitingDays;
+  if(raw!==undefined&&raw!==null&&raw!==''){var n=Number(raw);if(!isNaN(n))return Math.max(0,Math.round(n));}
+  var t=Number(it.dateTimestamp)||0;
+  return t?Math.max(0,Math.floor((Date.now()-t)/86400000)):0;
+}
 function dtItems(){
   if(!DT_QUEUE)return [];
   return (DT_QUEUE.today||[]).concat(DT_QUEUE.expired||[]);
@@ -2564,7 +2820,9 @@ function driveTestPage(){
   title('Drive tests','Record a drive test result');
   DT_ACTIVE=null;
   var c=$('content');
-  c.innerHTML='<section class="panel dt-panel"><div class="dt-head"><div><h3>Waiting for a drive test</h3><div class="subtitle" id="dtSub">Loading the queue…</div></div><button class="btn light small" onclick="reloadDriveTestQueue()">Refresh</button></div><div id="dtBody"><div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div></div></section>';
+  c.innerHTML='<section class="panel dt-panel"><div class="dt-head"><div><h3>Waiting for a drive test</h3><div class="subtitle" id="dtSub">Loading the queue…</div></div><button class="btn light small" onclick="reloadDriveTestQueue()">Refresh</button></div><div id="dtBody"><div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div></div></section>'+
+    '<div id="dtHistoryHost"></div>';
+  renderDriveTestHistory();
   loadDriveTestQueue(true).then(function(){
     var pending=window.__dtPendingRow;
     window.__dtPendingRow=null;
@@ -2590,22 +2848,31 @@ function renderDriveTestList(){
     if(sub)sub.textContent='Could not load the queue.';
     return;
   }
-  var today=(DT_QUEUE&&DT_QUEUE.today)||[],expired=(DT_QUEUE&&DT_QUEUE.expired)||[];
-  if(sub)sub.textContent=(DT_QUEUE&&DT_QUEUE.date?formatSheetDateFromISO(DT_QUEUE.date)+' · ':'')+today.length+' waiting today'+(expired.length?' · '+expired.length+' past midnight':'')+(DT_DONE?' · '+DT_DONE+' saved this session':'');
+  var today=((DT_QUEUE&&DT_QUEUE.today)||[]).slice(),expired=((DT_QUEUE&&DT_QUEUE.expired)||[]).slice();
+  var oldestFirst=function(a,b){
+    var wa=dtWaitDays(a),wb=dtWaitDays(b);
+    if(wb!==wa)return wb-wa;
+    var da=Number(a.dateTimestamp)||0,db=Number(b.dateTimestamp)||0;
+    if(da!==db)return da-db;
+    return (Number(a.rowNumber)||0)-(Number(b.rowNumber)||0);
+  };
+  today.sort(oldestFirst);expired.sort(oldestFirst);
+  if(sub)sub.textContent=(DT_QUEUE&&DT_QUEUE.date?formatSheetDateFromISO(DT_QUEUE.date)+' · ':'')+today.length+' waiting today'+(expired.length?' · '+expired.length+' past midnight':'')+(DT_DONE?' · '+DT_DONE+' saved this session':'')+' · oldest first';
   if(!today.length&&!expired.length){
     body.innerHTML='<div class="empty">Nobody is waiting for a drive test right now.</div>';
     return;
   }
-  var card=function(it,isExpired){
-    var wd=Number(it.waitingDays)||0;
+  var card=function(it,isExpired,n){
+    var wd=dtWaitDays(it);
     return '<button type="button" class="dt-card'+(isExpired?' expired':'')+'" onclick="openDriveTestForm('+it.rowNumber+','+(isExpired?'1':'0')+')">'+
+      '<span class="dt-idx">'+n+'</span>'+
       '<span class="dt-avatar">'+esc((it.name||'?').trim().slice(0,2).toUpperCase())+'</span>'+
       '<span class="dt-main"><span class="dt-name" dir="auto">'+esc(it.name||'—')+'</span>'+
       '<span class="dt-meta">'+esc(it.phone||'—')+(it.hub?' · '+esc(it.hub):'')+(it.license?' · '+esc(it.license):'')+'</span></span>'+
       '<span class="dt-wait">'+(isExpired?'past midnight':(wd?wd+'d waiting':'today'))+'</span></button>';
   };
-  body.innerHTML=(today.length?'<div class="dt-list">'+today.map(function(it){return card(it,false);}).join('')+'</div>':'<div class="empty">Nobody left for today.</div>')+
-    (expired.length?'<div class="dt-expired"><div class="dt-expired-head">'+expired.length+' still marked waiting from earlier days</div>'+expired.map(function(it){return card(it,true);}).join('')+'</div>':'');
+  body.innerHTML=(today.length?'<div class="dt-list">'+today.map(function(it,i){return card(it,false,i+1);}).join('')+'</div>':'<div class="empty">Nobody left for today.</div>')+
+    (expired.length?'<div class="dt-expired"><div class="dt-expired-head">'+expired.length+' still marked waiting from earlier days</div>'+expired.map(function(it,i){return card(it,true,today.length+i+1);}).join('')+'</div>':'');
 }
 function dtFind(row){
   var all=dtItems();
@@ -2614,7 +2881,10 @@ function dtFind(row){
 }
 function openDriveTestForm(row){
   var it=dtFind(row);if(!it)return;
-  DT_ACTIVE=it;DT_ERROR='';DT_SAVING=false;
+  dtRenderForm(it,null);
+}
+function dtRenderForm(it,prefill){
+  DT_ACTIVE=it;DT_ERROR='';DT_SAVING=false;DT_EDITING=!!prefill;
   var body=$('dtBody');if(!body)return;
   var crit=DT_CRITERIA.map(function(cr){
     return '<div class="dt-crit"><div class="dt-crit-head"><label for="dtc_'+cr[0]+'">'+esc(cr[1])+'</label><span class="dt-crit-val" id="dtv_'+cr[0]+'">0</span></div>'+
@@ -2627,7 +2897,7 @@ function openDriveTestForm(row){
     }).join('')+'</div></div>';
   };
   body.innerHTML='<div class="dt-form">'+
-    '<button type="button" class="dt-back" onclick="renderDriveTestList()">‹ Back to the list</button>'+
+    '<button type="button" class="dt-back" onclick="'+(prefill?'renderDriveTestList()':'renderDriveTestList()')+'">‹ Back to the list</button>'+
     '<div class="dt-person"><span class="dt-avatar big">'+esc((it.name||'?').trim().slice(0,2).toUpperCase())+'</span><div><div class="dt-name big" dir="auto">'+esc(it.name||'—')+'</div><div class="dt-meta">'+esc(it.phone||'—')+(it.hub?' · '+esc(it.hub):'')+(it.acceptedAs?' · '+esc(it.acceptedAs):'')+'</div></div></div>'+
     '<div class="dt-score"><div class="dt-score-num" id="dtTotal">0</div><div class="dt-score-label">out of 100</div></div>'+
     '<div class="dt-crits">'+crit+'</div>'+
@@ -2638,8 +2908,18 @@ function openDriveTestForm(row){
       }).join('')+'</div></div>'+
     '<div class="dt-field"><label for="dtNotes">Notes</label><textarea id="dtNotes" rows="3" maxlength="2000" dir="auto" placeholder="What happened on the test"></textarea></div>'+
     '<div id="dtFormError" class="error hidden"></div>'+
-    '<div class="dt-savebar"><button class="btn gold" id="dtSave" onclick="saveDriveTestAssessment()">Save result</button></div>'+
+    (prefill?'<div class="dt-edit-banner">Editing the result recorded '+esc(prefill.testedAt||'')+(prefill.testedBy?' by '+esc(prefill.testedBy):'')+'. The 24-hour window does not move when you save.</div>':'')+
+    '<div class="dt-savebar"><button class="btn gold" id="dtSave" onclick="saveDriveTestAssessment()">'+(prefill?'Update result':'Save result')+'</button></div>'+
     '</div>';
+  if(prefill){
+    var cr0=prefill.criteria||{};
+    DT_CRITERIA.forEach(function(cr){dtSet(cr[0],Number(cr0[cr[0]])||0);});
+    var yn=function(v){var t=String(v==null?'':v).trim().toLowerCase();return (t==='yes'||t==='نعم')?'yes':((t==='no'||t==='لا')?'no':'');};
+    if(yn(prefill.leftFoot))dtSeg('dtLeftFoot',yn(prefill.leftFoot));
+    if(yn(prefill.seatbelt))dtSeg('dtSeatbelt',yn(prefill.seatbelt));
+    if(prefill.overall)dtSeg('dtOverall',String(prefill.overall));
+    var notes=$('dtNotes');if(notes)notes.value=prefill.comment||'';
+  }
   window.scrollTo(0,0);
   dtUpdateTotal();
 }
@@ -2703,9 +2983,20 @@ async function saveDriveTestAssessment(){
     DT_SAVING=false;
     DT_ACTIVE=null;
     var total=(res&&typeof res.total==='number')?res.total:null;
-    notify((it.name||'Candidate')+' saved'+(total!==null?' · '+total+'/100':'')+(res&&res.finalStatus?' · '+res.finalStatus:''));
+    var mode=(res&&res.mode)||'create';
+    var prev=(res&&res.previous)||null;
+    if(mode==='edit'){
+      var was=(prev&&prev.score!==undefined&&prev.score!==null)?prev.score+'/100':'';
+      var wasOverall=prev&&prev.overall?prev.overall:'';
+      notify((it.name||'Candidate')+' updated'+(was||wasOverall?' · was '+[was,wasOverall].filter(Boolean).join(' '):'')+(total!==null?' · now '+total+'/100':''));
+      DT_HIST.data=null;
+    }else{
+      notify((it.name||'Candidate')+' saved'+(total!==null?' · '+total+'/100':'')+(res&&res.finalStatus?' · '+res.finalStatus:''));
+    }
+    DT_EDITING=false;
     /* the server owns row numbers now: reload instead of reusing this list */
     loadDriveTestQueue(true).then(function(){renderDriveTestList();});
+    if(DT_HIST.open)loadDriveTestHistory(true);
   }catch(e){
     DT_SAVING=false;
     progress.fail();
@@ -2792,11 +3083,14 @@ function driveTestPanelHtml(x){
     '<div class="metric"><div class="label">Overall</div><div class="value" dir="auto" style="font-size:15px">'+esc(overallText)+'</div></div>'+
     '<div class="metric"><div class="label">Left foot</div><div class="value" style="font-size:15px">'+esc(yn(x.driveTestLeftFoot))+'</div></div>'+
     '<div class="metric"><div class="label">Seatbelt</div><div class="value" style="font-size:15px">'+esc(yn(x.driveTestSeatbelt))+'</div></div></div>'+
-    '<div class="table-wrap plain" style="margin-top:12px"><table><thead><tr><th>Criterion</th><th style="text-align:right">Score</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    '<div class="table-wrap plain" style="margin-top:12px"><table><thead><tr><th>Criterion</th><th style="text-align:right">Score</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    (String(x.driveTestComment||'').trim()?'<div class="dt-panel-comment"><div class="dt-panel-comment-label">Tester\'s comment</div><p dir="auto">'+esc(String(x.driveTestComment).trim())+'</p>'+(x.driveTestEditedAt?'<div class="dt-panel-comment-meta">Edited '+esc(x.driveTestEditedAt)+(x.driveTestEditedBy?' by '+esc(x.driveTestEditedBy):'')+'</div>':'')+'</div>':'');
 }
 function showProfile(phone,sourcePage){
   normalizeCandidates();
   if(window.__origShowProfile)window.__origShowProfile.call(window,phone,sourcePage);
+  var back=document.querySelector('#content .profile-head .btn.light');
+  if(back&&['pipeline','hired','notInterested'].indexOf(sourcePage)>-1)back.setAttribute('onclick','navigate(\''+sourcePage+'\')');
   var c=(DATA&&DATA.candidates||[]).find(function(x){return x.normalizedPhone===phone;});
   if(!c)return;
   var html=driveTestPanelHtml(c.latestInterview||{});
@@ -2809,6 +3103,271 @@ function showProfile(phone,sourcePage){
   }
   if(target&&target.parentNode)target.parentNode.insertBefore(panel,target);
   else if($('content'))$('content').appendChild(panel);
+}
+
+/* ===== interview-date aging, pipeline page insights, hub buckets ===== */
+var __ivMaps=null;
+function normName(v){return String(v==null?'':v).trim().toLowerCase().replace(/\s+/g,' ');}
+function interviewDateMaps(){
+  var arr=(DATA&&DATA.interviews)||[];
+  if(__ivMaps&&__ivMaps.ref===arr)return __ivMaps;
+  var byPhone={},byName={};
+  arr.forEach(function(x){
+    var ts=Number(x.dateTimestamp)||0;if(!ts)return;
+    var p=normalizeEgyptPhone(x.normalizedPhone||x.phone);
+    if(p&&(!byPhone[p]||ts>byPhone[p]))byPhone[p]=ts;
+    var n=normName(x.name);
+    if(n&&(!byName[n]||ts>byName[n]))byName[n]=ts;
+  });
+  __ivMaps={ref:arr,byPhone:byPhone,byName:byName};
+  return __ivMaps;
+}
+/* the latest interview date for this lifecycle row: phone first, then name */
+function interviewTsForLifecycleRow(r){
+  if(!r)return 0;
+  var m=interviewDateMaps();
+  var p=normalizeEgyptPhone(r.phoneKey||r.phone);
+  if(p&&m.byPhone[p])return m.byPhone[p];
+  var n=normName(r.name);
+  if(n&&m.byName[n])return m.byName[n];
+  return 0;
+}
+function pipelineAgingDays(r){
+  var ts=interviewTsForLifecycleRow(r)||Number(r.acceptanceTimestamp)||0;
+  if(!ts)return null;
+  return Math.max(0,Math.floor((Date.now()-ts)/86400000));
+}
+function hubSafe(list){
+  return (list||[]).filter(function(r){return !isBlankSource(r[0]);});
+}
+
+/* ---- pipeline page: current-state insight, no history ---- */
+function renderLifecycleStage(stage,data){
+  if(window.__origRenderLifecycleStage)window.__origRenderLifecycleStage.call(window,stage,data);
+  if(stage!=='pipeline'||PAGE!=='pipeline')return;
+  try{renderPipelineInsights((data&&data.pipeline)||[]);}catch(e){console.warn(e);}
+}
+function renderPipelineInsights(rows){
+  var host=$('content');if(!host)return;
+  var old=$('pipeInsights');if(old&&old.parentNode)old.parentNode.removeChild(old);
+  rows=rows||[];
+  var days=rows.map(pipelineAgingDays).filter(function(d){return d!==null;});
+  var avg=days.length?Math.round(days.reduce(function(a,b){return a+b;},0)/days.length):null;
+  var over21=days.filter(function(d){return d>21;}).length;
+  var soon=rows.filter(function(r){var d=Date.parse(r.expectedJoiningDate||'');return !isNaN(d)&&d-Date.now()<14*86400000&&d-Date.now()>-86400000;}).length;
+  var card=function(label,value,hint){
+    return '<div class="metric"><div class="label">'+esc(label)+'</div><div class="value">'+(typeof value==='number'?fmt(value):esc(value))+'</div><div class="hint">'+esc(hint)+'</div></div>';
+  };
+  var sec=document.createElement('div');
+  sec.id='pipeInsights';
+  sec.innerHTML='<section class="panel"><div class="cards">'+
+      card('In pipeline',rows.length,'Accepted and waiting to join')+
+      card('Average days since interview',avg===null?'—':avg+' days',days.length+' of '+rows.length+' have an interview date')+
+      card('Over 21 days',over21,'Interviewed more than three weeks ago')+
+      card('Joining within 14 days',soon,'Expected joining date')+
+    '</div></section>'+
+    '<div class="grid2">'+
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Aging from interview date</h3></div><span class="panel-note">Current pipeline</span></div><div id="pipeAgingChart" class="chart"></div><div class="panel-foot" id="pipeAgingNote"></div></section>'+
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Pipeline status</h3></div></div><div id="pipeStatusChart" class="chart"></div></section>'+
+    '</div>'+
+    '<div class="grid2">'+
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Pipeline by hub</h3></div></div><div id="pipeHubChart" class="chart"></div></section>'+
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><h3>Expected joining</h3></div><span class="panel-note" id="pipeJoiningNote">By month</span></div><div id="pipeJoiningChart" class="chart"></div></section>'+
+    '</div>';
+  host.insertBefore(sec,host.firstChild);
+  pipeDrawCharts(rows,0);
+}
+function pipeDrawCharts(rows,attempt){
+  if(typeof chartsReady==='undefined'||!chartsReady){
+    if((attempt||0)<10)setTimeout(function(){pipeDrawCharts(rows,(attempt||0)+1);},600);
+    return;
+  }
+  var buckets=[['0-7',0],['8-14',0],['15-21',0],['22-30',0],['31+',0]];
+  rows.forEach(function(r){
+    var d=pipelineAgingDays(r);if(d===null)return;
+    var i=d<=7?0:d<=14?1:d<=21?2:d<=30?3:4;
+    buckets[i][1]++;
+  });
+  pipeDraw('pipeAgingChart','ColumnChart',[['Days since interview','Candidates']].concat(buckets),{colors:['#e87924']});
+  var note=$('pipeAgingNote');
+  if(note){
+    var long=buckets[4][1];
+    var longDays=rows.map(pipelineAgingDays).filter(function(d){return d!==null&&d>30;});
+    var oldest=longDays.length?Math.max.apply(null,longDays):null;
+    var longAvg=longDays.length?Math.round(longDays.reduce(function(a,b){return a+b;},0)/longDays.length):null;
+    note.textContent=long?(long+' of '+rows.length+' were interviewed more than 30 days ago'+(oldest!==null?' · oldest '+oldest+' days · these average '+longAvg+' days':'')):'Nobody in the pipeline is more than 30 days past their interview.';
+  }
+  var st=hubSafe(countBy(rows,'status')).map(function(r){return [shortStatus(r[0]),r[1]];});
+  pipeDraw('pipeStatusChart','BarChart',[['Status','Candidates']].concat(st.length?st:[['No status recorded',0]]),{bars:'horizontal',chartArea:{width:'58%',height:'78%'}});
+  var hubs=hubSafe(countBy(rows,'hub'));
+  pipeDraw('pipeHubChart','BarChart',[['Hub','Candidates']].concat(hubs.length?hubs:[['No hub recorded',0]]),{bars:'horizontal'});
+  var months={};
+  rows.forEach(function(r){
+    var t=Date.parse(r.expectedJoiningDate||'');if(isNaN(t))return;
+    var d=new Date(t),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    months[k]=(months[k]||0)+1;
+  });
+  var mk=Object.keys(months).sort(),joined;
+  if(mk.length>8){
+    var q={};
+    mk.forEach(function(k){
+      var y=k.slice(0,4),m=Number(k.slice(5,7)),kk=y+' Q'+(Math.floor((m-1)/3)+1);
+      q[kk]=(q[kk]||0)+months[k];
+    });
+    joined=Object.keys(q).sort().map(function(k){return [k,q[k]];});
+  }else{
+    var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    joined=mk.map(function(k){return [MN[Number(k.slice(5,7))-1]+' '+k.slice(2,4),months[k]];});
+  }
+  pipeDraw('pipeJoiningChart','ColumnChart',[['Period','Candidates']].concat(joined.length?joined:[['No dates',0]]),{colors:['#2563eb']});
+  var jn=$('pipeJoiningNote');if(jn)jn.textContent=mk.length>8?'By quarter':'By month';
+}
+var STATUS_SHORT={'pending ( Still Preparing )':'Pending','Waiting for hiring docs to be sent':'Waiting docs','Might be Ready':'Might be ready','Ready to Sign':'Ready to sign','No status':'No status'};
+function shortStatus(v){
+  var s=String(v==null?'':v).trim();
+  if(STATUS_SHORT[s])return STATUS_SHORT[s];
+  if(!s)return 'No status';
+  return s.length>18?s.slice(0,17)+'…':s;
+}
+function pipeDraw(id,kind,rows,extra){
+  var el=$(id);if(!el)return;
+  var opts=chartTheme({legend:{position:'none'},chartArea:{width:'78%',height:'74%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10},minValue:0}});
+  opts.animation={startup:true,duration:400,easing:'out'};
+  if(extra)for(var k in extra)opts[k]=extra[k];
+  var C=google.visualization[kind];
+  if(!C)return;
+  el.innerHTML='';
+  new C(el).draw(google.visualization.arrayToDataTable(rows),opts);
+}
+
+/* ---- dashboard: hires per hub without the unspecified bucket ---- */
+function drawDashboardLifecycleCharts(){
+  if(window.__origDrawDashboardLifecycleCharts)window.__origDrawDashboardLifecycleCharts.call(window);
+  if(!chartsReady)return;
+  if(DASH_CATEGORY==='pipeline'){
+    var pf=window.dashboardLifecycleFiltered||{},pl=pf.pipeline||(LIFECYCLE_DATA&&LIFECYCLE_DATA.pipeline)||[];
+    drawLineChart('pipelineTrendChart','Accepted to pipeline (by interview month)',monthlyCounts(pl,'acceptanceTimestamp'));
+    var sel=$('pipelineStatusChart');
+    if(sel&&!sel.closest('.hidden')){
+      var stRows=hubSafe(countBy(pl,'status')).map(function(r){return [shortStatus(r[0]),r[1]];});
+      if(stRows.length){
+        sel.innerHTML='';
+        new google.visualization.BarChart(sel).draw(google.visualization.arrayToDataTable([['Status','Candidates']].concat(stRows)),
+          chartTheme({legend:{position:'none'},bars:'horizontal',chartArea:{width:'58%',height:'78%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10}}}));
+      }
+    }
+    return;
+  }
+  if(DASH_CATEGORY!=='hiring')return;
+  var f=window.dashboardLifecycleFiltered||{},life=LIFECYCLE_DATA||{};
+  var hired=f.hired||life.hired||[];
+  var el=$('hiringHubChart');
+  if(!el||el.closest('.hidden'))return;
+  var rows=hubSafe(countBy(hired,'hub'));
+  el.innerHTML='';
+  if(!rows.length){el.innerHTML='<div class="empty">No hub recorded for these hires.</div>';return;}
+  new google.visualization.BarChart(el).draw(google.visualization.arrayToDataTable([['Hub','Hires']].concat(rows)),
+    chartTheme({legend:{position:'none'},bars:'horizontal',chartArea:{width:'75%',height:'82%'},hAxis:{minValue:0,textStyle:{fontSize:10}},vAxis:{textStyle:{fontSize:10}}}));
+}
+
+/* ===== round two: drive test history, 24-hour edit window, drive test comment ===== */
+
+/* ---- the 24-hour window, read from the row itself ---- */
+function dtHistoryWindow(a){
+  if(!a)return -1;
+  var t=Number(a.testedAtTimestamp)||0;
+  if(!t&&a.testedAt)t=Date.parse(a.testedAt)||0;
+  return t?t+24*3600000-Date.now():-1;
+}
+function dtCanEdit(a){return dtHistoryWindow(a)>0;}
+function dtHoursLeft(ms){var h=Math.floor(ms/3600000);return h>=1?h+'h':'under 1h';}
+function dtHistFind(row){
+  var list=(DT_HIST.data&&DT_HIST.data.assessments)||[];
+  for(var i=0;i<list.length;i++)if(Number(list[i].rowNumber)===Number(row))return list[i];
+  return null;
+}
+
+/* ---- the history section: separate from the waiting list, loaded on demand ---- */
+function renderDriveTestHistory(){
+  var host=$('dtHistoryHost');if(!host)return;
+  var d=DT_HIST;
+  if(!d.open){
+    host.innerHTML='<section class="panel dt-panel dt-history"><div class="dt-head"><div><h3>History</h3><div class="subtitle">Everyone assessed in the last '+d.days+' days</div></div><button class="btn light small" onclick="openDriveTestHistory()">Show history</button></div></section>';
+    return;
+  }
+  var sub=d.loading?'Loading the history…':(d.data?((d.data.count===undefined?(d.data.assessments||[]).length:d.data.count)+' assessments · '+(d.data.from?formatSheetDateFromISO(d.data.from)+' → ':'last ')+d.days+' days'):'Last '+d.days+' days');
+  var head='<div class="dt-head"><div><h3>History</h3><div class="subtitle" id="dtHistSub">'+esc(sub)+'</div></div><div class="dt-hist-tools">'+
+    '<select id="dtHistDays" onchange="dtHistSetDays(this.value)" aria-label="History range">'+[30,60,90].map(function(n){return '<option value="'+n+'"'+(n===d.days?' selected':'')+'>Last '+n+' days</option>';}).join('')+'</select>'+
+    '<button class="btn light small" onclick="closeDriveTestHistory()">Hide</button></div></div>';
+  var bodyHtml;
+  if(d.loading)bodyHtml='<div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div>';
+  else if(d.error)bodyHtml='<div class="error">'+esc(d.error)+'</div><button class="btn light" onclick="loadDriveTestHistory(true)">Try again</button>';
+  else if(!d.data||!(d.data.assessments||[]).length)bodyHtml='<div class="empty">No drive tests recorded in the last '+d.days+' days.</div>';
+  else bodyHtml='<div class="dt-hist-list">'+d.data.assessments.map(dtHistRow).join('')+'</div>';
+  host.innerHTML='<section class="panel dt-panel dt-history">'+head+'<div id="dtHistBody">'+bodyHtml+'</div></section>';
+}
+function dtHistRow(a){
+  var ms=dtHistoryWindow(a),canEdit=ms>0;
+  var reason=canEdit?('Edits close in '+dtHoursLeft(ms)+' (24 hours after the test)'):('Read-only: edits close 24 hours after the test'+(a.testedAt?' (tested '+a.testedAt+')':''));
+  var edited=a.editedAt||a.editedBy;
+  return '<div class="dt-hist-row">'+
+    '<div class="dt-hist-line"><span class="dt-hist-date">'+esc(a.testedAt||'—')+'</span>'+
+      '<span class="dt-hist-name" dir="auto">'+esc(a.name||'—')+'</span>'+
+      '<span class="dt-hist-score">'+esc(a.score===undefined||a.score===null?'—':a.score)+'<span class="dt-of">/'+esc(a.maxTotal||100)+'</span></span></div>'+
+    '<div class="dt-hist-line2"><span class="dt-hist-overall" dir="auto">'+esc(a.overall||'—')+'</span>'+
+      '<span class="dt-hist-by">'+esc(a.testedBy?'Tested by '+a.testedBy:'Tester not recorded')+'</span>'+
+      (edited?'<span class="dt-hist-edited">edited'+(a.editedAt?' '+esc(a.editedAt):'')+'</span>':'')+'</div>'+
+    (a.comment?'<div class="dt-hist-comment" dir="auto">'+esc(a.comment)+'</div>':'<div class="dt-hist-comment empty-comment">No comment recorded</div>')+
+    '<div class="dt-hist-actions"><button class="btn light small" '+(canEdit?'onclick="openDriveTestEdit('+Number(a.rowNumber)+')"':'disabled title="'+esc(reason)+'"')+'>Edit</button>'+
+      '<span class="dt-hist-note">'+esc(reason)+'</span></div>'+
+  '</div>';
+}
+function openDriveTestHistory(){
+  DT_HIST.open=true;
+  renderDriveTestHistory();
+  loadDriveTestHistory(false);
+}
+function closeDriveTestHistory(){
+  DT_HIST.open=false;
+  renderDriveTestHistory();
+}
+function dtHistSetDays(v){
+  var n=Number(v)||30;
+  DT_HIST.days=Math.min(90,Math.max(1,n));
+  DT_HIST.data=null;
+  loadDriveTestHistory(true);
+}
+async function loadDriveTestHistory(force){
+  if(DT_HIST.loading)return;
+  if(DT_HIST.data&&!force)return;
+  DT_HIST.loading=true;DT_HIST.error='';
+  renderDriveTestHistory();
+  try{
+    if(window.__TESTHISTORY__)DT_HIST.data=window.__TESTHISTORY__;
+    else DT_HIST.data=await call('getDriveTestHistory',DT_HIST.days);
+  }catch(e){
+    DT_HIST.error=e.message||String(e);
+  }finally{
+    DT_HIST.loading=false;
+    renderDriveTestHistory();
+  }
+}
+function openDriveTestEdit(row){
+  var a=dtHistFind(row);
+  if(!a){notify('That assessment is not in the history list any more. Reload the history.');return;}
+  if(!dtCanEdit(a)){notify('Edits close 24 hours after the test. This one is read-only.');return;}
+  dtRenderForm({rowNumber:a.rowNumber,name:a.name,phone:a.phone,phoneKey:a.phoneKey||a.phone,hub:'',acceptedAs:''},a);
+}
+
+/* ---- the drive test comment, everywhere it belongs ---- */
+function interviewExportColumns(){
+  var base=window.__origInterviewExportColumns?window.__origInterviewExportColumns():{headers:[],keys:[]};
+  var headers=(base.headers||[]).slice(),keys=(base.keys||[]).slice();
+  var at=keys.indexOf('driveTest');
+  var put=at>-1?at+1:headers.length;
+  if(keys.indexOf('driveTestComment')===-1){headers.splice(put,0,'Drive test comment');keys.splice(put,0,'driveTestComment');}
+  if(keys.indexOf('driveTestTestedBy')===-1){headers.push('Drive test tested by','Drive test tested at');keys.push('driveTestTestedBy','driveTestTestedAt');}
+  return {headers:headers,keys:keys};
 }
 
 </script>
