@@ -3014,21 +3014,27 @@ function startAuthenticatedApp(){
 
 /* ===== backend contract round: phones on lifecycle calls, interviewRows, drive test data ===== */
 
-/* 1. send the phone with every lifecycle call so the server's wrong-row guard engages */
+/* 1. send the phone with every lifecycle call so the server's wrong-row guard engages.
+   Interview rows and lifecycle rows are independent sequences that both start at 2, so a
+   row number only means something inside the list that owns it: never look across lists. */
 var PHONE_ARGS={
-  updateInterview:[0,2], updateDriveTest:[0,3], updatePipelineCandidate:[0,2],
-  movePipelineToNotInterested:[0,2], moveHiredToNotInterested:[0,2], hirePipelineCandidate:[0,2],
-  returnHiredToPipeline:[0,3], reactivateNotInterested:[0,4],
-  updateLifecycleHub:[1,4], updateInterviewHub:[0,3]
+  updateInterview:[0,2,'interviews'], updateDriveTest:[0,3,'interviews'], updateInterviewHub:[0,3,'interviews'],
+  updatePipelineCandidate:[0,2,'pipeline'], movePipelineToNotInterested:[0,2,'pipeline'], hirePipelineCandidate:[0,2,'pipeline'],
+  moveHiredToNotInterested:[0,2,'hired'], returnHiredToPipeline:[0,3,'hired'],
+  reactivateNotInterested:[0,4,'notInterested'],
+  updateLifecycleHub:[1,4,'stage']
 };
-function phoneForRow(row){
-  var r=(DATA&&DATA.interviews||[]).find(function(x){return x.rowNumber===row;});
-  if(r&&(r.phoneKey||r.normalizedPhone||r.phone))return r.phoneKey||r.normalizedPhone||r.phone;
-  var stages=['pipeline','notInterested','hired'];
-  for(var i=0;i<stages.length;i++){
-    var list=(LIFECYCLE_DATA&&LIFECYCLE_DATA[stages[i]])||[];
-    for(var j=0;j<list.length;j++){
-      if(list[j].rowNumber===row)return list[j].phoneKey||list[j].phone||'';
+function rowsForSource(source){
+  if(source==='interviews')return (DATA&&DATA.interviews)||[];
+  if(source==='pipeline'||source==='hired'||source==='notInterested')return (LIFECYCLE_DATA&&LIFECYCLE_DATA[source])||[];
+  return [];
+}
+/* '' when the owning list has no such row: the guard then skips, which is the safe side */
+function phoneForRow(row,source){
+  var list=rowsForSource(source);
+  for(var i=0;i<list.length;i++){
+    if(Number(list[i].rowNumber)===Number(row)){
+      return list[i].phoneKey||list[i].normalizedPhone||list[i].phone||'';
     }
   }
   return '';
@@ -3037,7 +3043,8 @@ function call(method){
   var args=Array.prototype.slice.call(arguments,1);
   var spec=PHONE_ARGS[method];
   if(spec&&args.length===spec[1]){
-    var phone=phoneForRow(args[spec[0]]);
+    var source=spec[2]==='stage'?String(args[0]||''):spec[2];
+    var phone=phoneForRow(args[spec[0]],source);
     if(phone)args.push(phone);
   }
   window.__lastCall={method:method,args:args};
@@ -3368,6 +3375,34 @@ function interviewExportColumns(){
   if(keys.indexOf('driveTestComment')===-1){headers.splice(put,0,'Drive test comment');keys.splice(put,0,'driveTestComment');}
   if(keys.indexOf('driveTestTestedBy')===-1){headers.push('Drive test tested by','Drive test tested at');keys.push('driveTestTestedBy','driveTestTestedAt');}
   return {headers:headers,keys:keys};
+}
+
+/* ===== rejecting an interview: drop the lifecycle cache so Pipeline refetches ===== */
+async function saveInterviewEdit(row){
+  const get=id=>$(`edit_${id}`)?.value||'';
+  const payload={name:get('name'),phone:get('phone'),date:get('date'),age:get('age'),address:get('address'),secondPhone:get('secondPhone'),
+    source:get('source'),degree:get('degree'),education:get('education'),license:get('license'),acceptedAs:get('acceptedAs'),technicalResult:get('technicalResult'),
+    englishScore:get('englishScore'),appearanceScore:get('appearanceScore'),behaviorScore:get('behaviorScore'),
+    navigationScore:get('navigationScore'),experienceScore:get('experienceScore'),sapCode:get('sapCode'),
+    rejectionReason:get('rejectionReason'),comment:get('comment'),recalculateScore:$('edit_recalculateScore')?.checked===true};
+  const progress=startProgress($('saveEdit'));modalBusy=true;
+  try{
+    const editResult=await call('updateInterview',row,payload);
+    const x=DATA.interviews.find(v=>v.rowNumber===row);
+    if(x){Object.assign(x,{name:payload.name,phone:payload.phone,normalizedPhone:normalizeEgyptPhone(payload.phone),date:formatSheetDateFromISO(payload.date),dateTimestamp:dateInputTimestamp(payload.date),phone:normalizeEgyptPhone(payload.phone),
+      age:payload.age,address:payload.address,secondPhone:payload.secondPhone,source:payload.source,degree:payload.degree,education:payload.education,
+      license:payload.license,acceptedAs:payload.technicalResult==='لائق'?payload.acceptedAs:'',technicalComment:payload.rejectionReason,
+      rejectionReason:payload.rejectionReason,comment:payload.comment,englishScore:payload.englishScore,appearanceScore:payload.appearanceScore,
+      behaviorScore:payload.behaviorScore,navigationScore:payload.navigationScore,experienceScore:payload.experienceScore,ageScore:editResult.scores?.ageScore??x.ageScore,licenseScore:editResult.scores?.licenseScore??x.licenseScore,educationScore:editResult.scores?.educationScore??x.educationScore,totalScore:editResult.weightedScore??x.totalScore,
+      originalFeedback:payload.technicalResult});
+      if(payload.technicalResult!=='لائق')Object.assign(x,{driveTest:'لم يجتاز الاختبار التقني',finalResult:'غير لائق',feedback:'Not Qualified'});
+      else if(x.driveTest==='لم يجتاز الاختبار التقني')Object.assign(x,{driveTest:DRIVE_WAITING[0],finalResult:'لائق مؤقتاً لحين اختبار القيادة',feedback:'Waiting for Drive Test'});}
+    await progress.done();modalBusy=false;closeModal();if(PAGE==='candidates')filterCandidates(true);else renderPage();
+    /* a rejected interview takes the candidate out of the pipeline on the server */
+    var movedFromPipeline=!!(editResult&&editResult.removedFromPipeline);
+    if(payload.technicalResult!=='لائق')LIFECYCLE_STALE_STAGES.add('all');
+    notify(movedFromPipeline?'Interview updated · removed from Pipeline.':'Interview updated.');
+  }catch(e){progress.fail();modalBusy=false;$('editError').textContent=e.message;$('editError').classList.remove('hidden');}
 }
 
 </script>
